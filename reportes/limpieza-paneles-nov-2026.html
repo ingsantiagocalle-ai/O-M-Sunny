@@ -61,6 +61,7 @@ p{margin:0}
 .cn{position:absolute;top:11px;height:2px;border-radius:1px}
 .dot{position:absolute;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
 .ab{position:absolute;top:7px;height:10px}
+.nb{position:absolute;top:0;bottom:0;background:rgba(239,239,239,.07)}
 .av{text-align:right;font-family:var(--disp);font-weight:600;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
@@ -116,6 +117,36 @@ td.w{min-width:22em;color:#c9c9c9}
 .tip .t2{color:var(--muted)}
 .tip .t3{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .tip .t3 i{width:12px;height:2px;flex:none}
+.legend a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.x10{display:inline-block;font-style:normal;font-size:12px;font-weight:600;line-height:1;padding:3px 5px;border:1px solid var(--quiet);border-radius:4px;color:var(--ink);vertical-align:1px;white-space:nowrap}
+.ls{border-bottom:1px solid var(--line)}
+.lr{display:grid;grid-template-columns:4.4em 13em minmax(0,1fr);grid-template-areas:"d c p";gap:6px 18px;align-items:center;padding:8px 4px;border-top:1px solid var(--line)}
+.lr .ld{grid-area:d;font-family:var(--disp);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lr .lc{grid-area:c}
+.lr .lc b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .lc span{display:block;color:var(--muted);font-size:13px;line-height:1.25}
+.lp{grid-area:p;display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:inherit;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--quiet)}
+.pill:focus-visible{outline:2px solid var(--before);outline-offset:2px}
+.pill b{font-weight:600}
+.pill span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.pill span.v{color:var(--ink)}
+.pill span.up{color:var(--after);font-weight:600}
+.card.hl{animation:hl 2s ease-out}
+@keyframes hl{0%,45%{box-shadow:0 0 0 2px var(--after)}100%{box-shadow:0 0 0 2px transparent}}
+.zr{display:grid;grid-template-columns:12.5em minmax(0,1fr) 15em;gap:0 18px;align-items:center;padding:6px 4px;border-top:1px solid var(--line);border-radius:4px}
+.zr:not(.dh):hover,.zr:not(.dh):focus-visible{background:#111317;outline:none}
+.zr:focus-visible{box-shadow:0 0 0 2px var(--before)}
+.zn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zn em{display:none;font-style:normal;color:var(--muted)}
+.dh .zn span{color:var(--muted);font-size:13px;line-height:1.2;white-space:normal}
+.zg{padding:14px 4px 4px;font:600 15px/1.2 var(--disp);color:var(--muted);border-top:1px solid var(--line)}
+.dot.big{top:6px;width:12px;height:12px;margin-left:-6px}
+.dot.sml{top:8px;width:8px;height:8px;margin-left:-4px;box-shadow:none}
+.dot.ring{top:6px;width:12px;height:12px;margin-left:-6px;background:transparent;border:2px solid var(--ink);box-shadow:none}
+.sw.ring{background:transparent;border:2px solid var(--ink)}
+.zfoot{color:var(--muted);font-size:14px;margin-top:14px;max-width:85ch}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
 .dr{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 4.2em;grid-template-areas:"l l v" "d a v";gap:4px 12px}
@@ -126,6 +157,11 @@ td.w{min-width:22em;color:#c9c9c9}
 .k .v{font-size:30px}
 table{font-size:13px}
 .tlr .n em{display:none}
+.lr{grid-template-columns:3.8em minmax(0,1fr);grid-template-areas:"d c" "p p";gap:6px 10px}
+.zr{grid-template-columns:minmax(0,1fr);gap:4px}
+.zr.dh .dl,.zr.dh .zn{display:none}
+.zn{text-align:left;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 14px;font-size:14px}
+.zn em{display:inline}
 }
 @media(prefers-reduced-motion:no-preference){.dot,.ab,.cn{transition:left .5s ease-out,width .5s ease-out}}
 </style>
@@ -135,39 +171,52 @@ table{font-size:13px}
 <header class="band top">
  <div class="wrap hgrid">
   <div>
-   <h1>La limpieza solo se notó en 7 de las 20 casas de Cali</h1>
-   <p class="lede">Generación diaria del inversor (Metrum), 7 días antes contra 7 días después de cada visita, con el efecto del clima descontado. Sin descontarlo, el grupo parecía subir +10,0 %, porque la semana después de las visitas tuvo mejor clima. En Barranquilla y Turbaco todavía faltan días para medir.</p>
+   <h1>La limpieza solo se notó claramente en 5 de las 21 casas de Cali</h1>
+   <p class="lede">Generación diaria del inversor (Metrum), 7 días antes contra 7 días después de cada visita, con el efecto del clima descontado. Sin descontarlo, el grupo parecía subir +9,9 %, porque la semana después de las visitas tuvo mejor clima. En Barranquilla y Turbaco todavía faltan días para medir. Cinco inversores DEYE de la lista guardan en Metrum una décima parte de lo que generan; aquí ya están corregidos.</p>
   </div>
   <div class="kpis">
    <div class="k hero" id="kpi-real">
     <div class="l">Ganancia real del grupo, con el clima descontado</div>
-    <div class="v">+4,3 %</div>
-    <div class="s">≈&nbsp;14,5&nbsp;kWh/día más entre las 20 casas<br>≈&nbsp;430&nbsp;kWh al mes</div>
+    <div class="v">+5,0 %</div>
+    <div class="s">≈&nbsp;17,4&nbsp;kWh/día más entre las 21 casas<br>≈&nbsp;520&nbsp;kWh al mes · margen ±3,3&nbsp;puntos</div>
    </div>
    <div class="k" id="kpi-bruto">
     <div class="l">Sin descontar el clima</div>
-    <div class="v">+10,0 %</div>
-    <div class="s">334,1 → 367,4 kWh/día</div>
+    <div class="v">+9,9 %</div>
+    <div class="s">348,7 → 383,1 kWh/día</div>
    </div>
    <div class="k" id="kpi-casas">
     <div class="l">Las 35 casas visitadas</div>
-    <div class="seg" role="img" aria-label="20 con resultado, 8 pendientes, 7 a revisar">
-     <i style="flex:20;background:var(--after);color:#0b0b0b">20</i><i style="flex:8;background:var(--quiet);color:#fff">8</i><i style="flex:7;background:var(--bad);color:#fff">7</i>
+    <div class="seg" role="img" aria-label="21 con resultado, 12 pendientes, 2 no evaluables">
+     <i style="flex:21;background:var(--after);color:#0b0b0b">21</i><i style="flex:12;background:var(--quiet);color:#fff">12</i><i style="flex:2;background:var(--bad);color:#fff">2</i>
     </div>
-    <div class="legend"><span><i class="sq" style="background:var(--after)"></i>con resultado</span><span><i class="sq" style="background:var(--quiet)"></i>pendientes</span><span><i class="sq" style="background:var(--bad)"></i>a revisar</span></div>
+    <div class="legend"><span><i class="sq" style="background:var(--after)"></i>con resultado</span><span><i class="sq" style="background:var(--quiet)"></i>pendientes</span><span><i class="sq" style="background:var(--bad)"></i>no evaluables</span></div>
    </div>
   </div>
  </div>
 </header>
 
+<section class="band" id="lista">
+ <div class="wrap">
+  <div class="sechead">
+   <div>
+    <h2>Las 35 casas de la lista de visitas</h2>
+    <p class="sub">En el mismo orden de la lista, revisadas una por una contra Metrum: casa, conjunto, ciudad y fecha coinciden. 21 ya tienen resultado, 12 esperan completar su semana y 2 no se pueden evaluar. El porcentaje es el cambio con el clima descontado; en dorado, las 5 con mejora de más de 15&nbsp;%. Selecciona una casa para ver su día a día.</p>
+   </div>
+   <div class="legend"><span><i class="sq" style="background:var(--after)"></i>con resultado</span><span><i class="sq" style="background:var(--quiet)"></i>pendiente</span><span><i class="sq" style="background:var(--bad)"></i>no evaluable</span><span><em class="x10">×10</em><a href="#contador-deye">contador DEYE corregido</a></span></div>
+  </div>
+  <div class="ls" id="ls" role="list" aria-label="Las 35 casas de la lista de visitas, agrupadas por fecha y conjunto"></div>
+ </div>
+</section>
+
 <section class="band" id="casa-por-casa">
  <div class="wrap">
   <div class="sechead">
    <div>
-    <h2>Siete casas explican toda la ganancia del grupo</h2>
-    <p class="sub">Aportan +19,3&nbsp;kWh/día. En las otras 13, el cambio con el clima descontado va de −10,5 % a +6,0 %, dentro de lo que varía una casa de una semana a otra.</p>
+    <h2>Cinco casas aportan el 89 % de la ganancia del grupo</h2>
+    <p class="sub">Suben más de 15&nbsp;% con el clima descontado y suman +15,5&nbsp;kWh/día. En las otras 16 el cambio va de −9,9 % a +12,5 %, dentro de la franja gris: lo que varía una casa de una semana a otra sin limpieza.</p>
    </div>
-   <div class="legend"><span><i class="sw" style="background:var(--before)"></i>antes</span><span><i class="sw" style="background:var(--after)"></i>después</span><span><i class="sq" style="background:var(--after)"></i>mejora de 10&nbsp;% o más</span><span><i class="sq" style="background:var(--quiet)"></i>menor</span></div>
+   <div class="legend"><span><i class="sw" style="background:var(--before)"></i>antes</span><span><i class="sw" style="background:var(--after)"></i>después</span><span><i class="sq" style="background:var(--after)"></i>mejora de más de 15&nbsp;%</span><span><i class="sq" style="background:var(--quiet)"></i>menor</span><span><i class="sq" style="background:rgba(239,239,239,.14)"></i>variación normal sin limpieza</span></div>
   </div>
   <div class="db" id="db" role="list" aria-label="Generación antes y después y cambio con el clima descontado, por casa"></div>
  </div>
@@ -181,11 +230,26 @@ table{font-size:13px}
     <p class="sub">kWh por día del día −7 al +7, cada casa con su propia escala. Las líneas gruesas son el promedio de cada semana; los círculos vacíos son días que no se usaron.</p>
    </div>
    <div class="chips" role="group" aria-label="Qué casas mostrar">
-    <button class="chip" type="button" id="chip-resultado" data-g="resultado" aria-pressed="true">Con resultado (20)</button>
-    <button class="chip" type="button" id="chip-pendiente" data-g="pendiente" aria-pressed="false">Pendientes (8)</button>
+    <button class="chip" type="button" id="chip-resultado" data-g="resultado" aria-pressed="true">Con resultado (21)</button>
+    <button class="chip" type="button" id="chip-pendiente" data-g="pendiente" aria-pressed="false">Pendientes (12)</button>
+    <button class="chip" type="button" id="chip-revisar" data-g="revisar" aria-pressed="false">No evaluables (2)</button>
    </div>
   </div>
   <div class="sm" id="sm"></div>
+ </div>
+</section>
+
+<section class="band" id="contador-deye">
+ <div class="wrap">
+  <div class="sechead">
+   <div>
+    <h2>Nueve inversores DEYE guardan en Metrum una décima parte de lo que generan</h2>
+    <p class="sub">Cinco están en la lista de limpieza (marcados ×10) y cuatro en otras casas de la flota. La nube de DEYE marca unas 10 veces más y, en las cinco de la lista, los medidores de la casa lo confirman; en la 48PC la nube también tiene el error. Por eso la Casa 99 parecía casi sin generación. Aquí se usó la lectura de Metrum × 10, pero cualquier otro reporte de generación de estas casas sale 10 veces bajo hasta que se corrija la escala en Metrum.</p>
+   </div>
+   <div class="legend"><span><i class="sw" style="background:var(--bad);width:8px;height:8px"></i>Metrum</span><span><i class="sw" style="background:var(--ink);width:12px;height:12px"></i>nube DEYE</span><span><i class="sw ring" style="width:12px;height:12px"></i>medidores de la casa</span></div>
+  </div>
+  <div class="db" id="dz" role="list" aria-label="Generación diaria promedio según Metrum, la nube de DEYE y los medidores de la casa"></div>
+  <p class="zfoot">De los 18 inversores DEYE con datos en Metrum y en la nube, los otros 9 cuadran. Medidores = consumo − importación + exportación de la casa; por pérdidas y batería suele dar entre 0,7 y 0,9 de lo que marca el inversor, también en estas casas una vez corregidas.</p>
  </div>
 </section>
 
@@ -193,8 +257,8 @@ table{font-size:13px}
  <div class="wrap">
   <div class="sechead">
    <div>
-    <h2>En 16 de las 20 casas, la semana después de la visita tuvo mejor clima</h2>
-    <p class="sub">En promedio, un 5,5 % más favorable para generar: por eso la comparación sin ajustar exagera la ganancia. El factor de clima compara cada día con un día normal (9 al 17/11 = 100&nbsp;%) y se calcula con todas las casas de cada ciudad.</p>
+    <h2>En 16 de las 21 casas, la semana después de la visita tuvo mejor clima</h2>
+    <p class="sub">En promedio, un 4,8 % más favorable para generar: por eso la comparación sin ajustar exagera la ganancia. El factor de clima compara cada día con un día normal (9 al 17/11 = 100&nbsp;%) y se calcula con todas las casas de cada ciudad.</p>
    </div>
    <div class="legend"><span><i class="sq" style="background:rgba(210,142,5,.25)"></i>período de visitas</span></div>
   </div>
@@ -215,18 +279,6 @@ table{font-size:13px}
  </div>
 </section>
 
-<section class="band" id="revisar">
- <div class="wrap">
-  <div class="sechead">
-   <div>
-    <h2>Siete casas no se pueden evaluar: su generación no depende de la suciedad</h2>
-    <p class="sub">Generan muy poco y casi plano, o cambiaron en fechas que no coinciden con la visita. Conviene enviarlas a diagnóstico.</p>
-   </div>
-  </div>
-  <div class="rv" id="rv"></div>
- </div>
-</section>
-
 <section class="band" id="datos">
  <div class="wrap">
   <details id="tabla">
@@ -234,64 +286,67 @@ table{font-size:13px}
    <div class="scroll">
     <table>
      <thead><tr><th>Casa</th><th>Conjunto</th><th>Ciudad</th><th>Visita</th><th>Inversor</th><th class="n">Días antes</th><th class="n">Días después</th><th class="n">kWh/día antes</th><th class="n">kWh/día después</th><th class="n">Sin ajustar</th><th class="n">Clima descontado</th><th>Estado</th><th>Nota</th></tr></thead>
-     <tbody><tr><td>Casa 11</td><td>Reserva de Pance</td><td>Cali</td><td>19/11</td><td>Livoltek HP315K2HWC290016</td><td class="n">7</td><td class="n">7</td><td class="n">10,4</td><td class="n">15,1</td><td class="n">+45,3 %</td><td class="n">+32,1 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
-<tr><td>Casa 23</td><td>Reserva de Pance</td><td>Cali</td><td>20/11</td><td>Livoltek HP310K2HWC290007</td><td class="n">7</td><td class="n">6</td><td class="n">16,8</td><td class="n">23,4</td><td class="n">+39,2 %</td><td class="n">+25,0 %</td><td>Con resultado · confianza alta</td><td class="w">El 27/11 generó 5,1 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.</td></tr>
-<tr><td>Casa 74</td><td>Reserva de Pance</td><td>Cali</td><td>26/11</td><td>Deye 2412240050</td><td class="n">7</td><td class="n">7</td><td class="n">13,6</td><td class="n">15,6</td><td class="n">+15,0 %</td><td class="n">+22,3 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 108</td><td>Reserva de Pance</td><td>Cali</td><td>27/11</td><td>Livoltek HP310K2HWC290027</td><td class="n">7</td><td class="n">6</td><td class="n">12,5</td><td class="n">14,1</td><td class="n">+12,7 %</td><td class="n">+17,5 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 70</td><td>Reserva de Pance</td><td>Cali</td><td>25/11</td><td>Deye 2412240077</td><td class="n">7</td><td class="n">7</td><td class="n">13,6</td><td class="n">16,8</td><td class="n">+23,5 %</td><td class="n">+16,1 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 76</td><td>Reserva de Pance</td><td>Cali</td><td>26/11</td><td>Livoltek HP315K2HWC290018</td><td class="n">5</td><td class="n">7</td><td class="n">22,6</td><td class="n">24,5</td><td class="n">+8,3 %</td><td class="n">+12,3 %</td><td>Con resultado · confianza media</td><td class="w">El 20/11 generó 5,5 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 21/11 generó 4,7 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 77</td><td>Reserva de Pance</td><td>Cali</td><td>26/11</td><td>Livoltek HP310K2HWC290003</td><td class="n">7</td><td class="n">7</td><td class="n">14,2</td><td class="n">15,2</td><td class="n">+7,6 %</td><td class="n">+11,1 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 18</td><td>Reserva de Pance</td><td>Cali</td><td>20/11</td><td>Livoltek HP310K2HWC290004</td><td class="n">7</td><td class="n">7</td><td class="n">13,9</td><td class="n">16,2</td><td class="n">+16,4 %</td><td class="n">+6,0 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
-<tr><td>Casa 48</td><td>Reserva de Pance</td><td>Cali</td><td>24/11</td><td>Livoltek HP310K2HWC290010</td><td class="n">7</td><td class="n">7</td><td class="n">11,3</td><td class="n">12,5</td><td class="n">+10,1 %</td><td class="n">+2,7 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 30</td><td>Reserva de Pance</td><td>Cali</td><td>23/11</td><td>Livoltek HP310K2HWC290036</td><td class="n">7</td><td class="n">7</td><td class="n">12,4</td><td class="n">14,3</td><td class="n">+15,0 %</td><td class="n">+2,5 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 57</td><td>Reserva de Pance</td><td>Cali</td><td>25/11</td><td>Livoltek HP310K2HWC290032</td><td class="n">7</td><td class="n">7</td><td class="n">14,3</td><td class="n">15,2</td><td class="n">+5,9 %</td><td class="n">+1,0 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 12</td><td>Abedules</td><td>Cali</td><td>18/11</td><td>Livoltek HP315K2HWC290025</td><td class="n">7</td><td class="n">6</td><td class="n">43,1</td><td class="n">43,2</td><td class="n">+0,4 %</td><td class="n">−0,5 %</td><td>Con resultado · confianza alta</td><td class="w">El 20/11 el contador marcó 315 kWh (dato erróneo): ese día no se usó.</td></tr>
-<tr><td>Casa 56</td><td>Reserva de Pance</td><td>Cali</td><td>24/11</td><td>Livoltek HP310K2HWC290012</td><td class="n">7</td><td class="n">7</td><td class="n">13,7</td><td class="n">14,7</td><td class="n">+7,4 %</td><td class="n">−0,5 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 63</td><td>Reserva de Pance</td><td>Cali</td><td>25/11</td><td>Deye 2504093125</td><td class="n">7</td><td class="n">7</td><td class="n">12,5</td><td class="n">13,1</td><td class="n">+4,6 %</td><td class="n">−0,5 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 15</td><td>Reserva de Pance</td><td>Cali</td><td>20/11</td><td>Livoltek HP315K2HWC290037</td><td class="n">7</td><td class="n">7</td><td class="n">25,4</td><td class="n">27,3</td><td class="n">+7,2 %</td><td class="n">−2,2 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
-<tr><td>Casa 35</td><td>Reserva de Pance</td><td>Cali</td><td>23/11</td><td>Livoltek HP310K2HWC290020</td><td class="n">7</td><td class="n">7</td><td class="n">12,3</td><td class="n">13,1</td><td class="n">+6,5 %</td><td class="n">−3,8 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 42</td><td>Reserva de Pance</td><td>Cali</td><td>24/11</td><td>Livoltek HP310K2HWC290014</td><td class="n">7</td><td class="n">7</td><td class="n">11,9</td><td class="n">12,1</td><td class="n">+1,1 %</td><td class="n">−5,0 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 2</td><td>Reserva de Pance</td><td>Cali</td><td>19/11</td><td>Deye 2412240071</td><td class="n">7</td><td class="n">7</td><td class="n">25,8</td><td class="n">26,2</td><td class="n">+1,5 %</td><td class="n">−5,1 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
-<tr><td>Casa 10</td><td>Reserva de Pance</td><td>Cali</td><td>19/11</td><td>Deye 2412240078</td><td class="n">5</td><td class="n">7</td><td class="n">17,7</td><td class="n">19,0</td><td class="n">+7,4 %</td><td class="n">−8,4 %</td><td>Con resultado · confianza alta</td><td class="w">El 15/11 generó 5,6 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 16/11 generó 5,9 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.</td></tr>
-<tr><td>Casa 29</td><td>Reserva de Pance</td><td>Cali</td><td>23/11</td><td>Livoltek HP310K2HWC290029</td><td class="n">7</td><td class="n">7</td><td class="n">15,9</td><td class="n">15,7</td><td class="n">−1,1 %</td><td class="n">−10,5 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
-<tr><td>Casa 18Ap</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Livoltek HP310K2HWC290034</td><td class="n">7</td><td class="n">1</td><td class="n">14,7</td><td class="n">14,6</td><td class="n">−0,5 %</td><td class="n">+5,3 %</td><td>Pendiente</td><td class="w">Solo 1 día con datos después de la visita.</td></tr>
-<tr><td>Casa 102p</td><td>Primavera</td><td>Turbaco</td><td>1/12</td><td>Livoltek HP310K2HWC290023</td><td class="n">7</td><td class="n">2</td><td class="n">13,2</td><td class="n">12,7</td><td class="n">−4,0 %</td><td class="n">+1,5 %</td><td>Pendiente</td><td class="w">Solo 2 días con datos después de la visita.</td></tr>
-<tr><td>Casa 23p</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Livoltek HP310K2HWC290016</td><td class="n">7</td><td class="n">1</td><td class="n">14,7</td><td class="n">14,0</td><td class="n">−4,8 %</td><td class="n">+0,8 %</td><td>Pendiente</td><td class="w">Solo 1 día con datos después de la visita.</td></tr>
-<tr><td>Casa 155</td><td>Terra</td><td>Barranquilla</td><td>30/11</td><td>Livoltek HP315K2HWC290021</td><td class="n">7</td><td class="n">3</td><td class="n">28,9</td><td class="n">29,4</td><td class="n">+1,7 %</td><td class="n">−3,6 %</td><td>Pendiente</td><td class="w">Solo 3 días con datos después de la visita.</td></tr>
-<tr><td>Casa 18PR</td><td>Portón de la Rivera</td><td>Cali</td><td>1/12</td><td>Deye 2412240075</td><td class="n">7</td><td class="n">2</td><td class="n">12,6</td><td class="n">10,9</td><td class="n">−13,3 %</td><td class="n">−4,9 %</td><td>Pendiente</td><td class="w">Solo 2 días con datos después de la visita.</td></tr>
-<tr><td>Casa 435p</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Livoltek HP310K2HWC290015</td><td class="n">7</td><td class="n">1</td><td class="n">14,9</td><td class="n">13,2</td><td class="n">−11,4 %</td><td class="n">−6,3 %</td><td>Pendiente</td><td class="w">Solo 1 día con datos después de la visita.</td></tr>
-<tr><td>Casa 24</td><td>Terra</td><td>Barranquilla</td><td>30/11</td><td>Livoltek HP315K2HWC290046</td><td class="n">7</td><td class="n">3</td><td class="n">40,0</td><td class="n">39,3</td><td class="n">−1,6 %</td><td class="n">−7,1 %</td><td>Pendiente</td><td class="w">Solo 3 días con datos después de la visita.</td></tr>
-<tr><td>Casa 287</td><td>Terra</td><td>Barranquilla</td><td>30/11</td><td>Livoltek HP310K2HWC290033</td><td class="n">7</td><td class="n">3</td><td class="n">11,6</td><td class="n">10,4</td><td class="n">−10,2 %</td><td class="n">−15,4 %</td><td>Pendiente</td><td class="w">Solo 3 días con datos después de la visita.</td></tr>
-<tr><td>Casa 73</td><td>Llanos de Pance</td><td>Cali</td><td>1/12</td><td>Livoltek HP315K2HWC290038</td><td class="n">7</td><td class="n">2</td><td class="n">8,3</td><td class="n">12,0</td><td class="n">+43,8 %</td><td class="n">+55,4 %</td><td>A revisar</td><td class="w">La generación pasó de ~4,5 a ~12 kWh/día el 27/11, cuatro días antes de la visita: no lo explica la limpieza.</td></tr>
-<tr><td>Casa 104</td><td>Reserva de Pance</td><td>Cali</td><td>18/11</td><td>Livoltek HP310K2HWC290005</td><td class="n">7</td><td class="n">6</td><td class="n">4,5</td><td class="n">6,3</td><td class="n">+40,8 %</td><td class="n">+37,7 %</td><td>A revisar</td><td class="w">Día en cero el 22/11 y salto de ~3 a ~13 kWh/día entre el 23 y el 25/11, días después de la visita: no lo explica la limpieza.</td></tr>
-<tr><td>Casa 99</td><td>Reserva de Pance</td><td>Cali</td><td>18/11</td><td>Deye 2412240064</td><td class="n">7</td><td class="n">7</td><td class="n">1,5</td><td class="n">1,6</td><td class="n">+7,8 %</td><td class="n">+8,7 %</td><td>A revisar</td><td class="w">Genera ~1,5 kWh/día con un inversor de 15 kW, plano antes y después. Parece recorte por exportación cero o falla, no suciedad.</td></tr>
-<tr><td>Casa 93p</td><td>Primavera</td><td>Turbaco</td><td>1/12</td><td>Deye 2412240074</td><td class="n">7</td><td class="n">2</td><td class="n">2,0</td><td class="n">1,9</td><td class="n">−2,9 %</td><td class="n">+2,3 %</td><td>A revisar</td><td class="w">Genera ~2 kWh/día plano con un inversor de 15 kW: sigue el consumo de la casa, no el sol.</td></tr>
-<tr><td>Casa 48PC</td><td>Pance Campestre</td><td>Cali</td><td>30/11</td><td>Deye 2412240062</td><td class="n">7</td><td class="n">3</td><td class="n">4,5</td><td class="n">3,6</td><td class="n">−19,7 %</td><td class="n">−8,1 %</td><td>A revisar</td><td class="w">Genera ~4 kWh/día con un inversor de 15 kW, plano. Revisar recorte o falla.</td></tr>
-<tr><td>Casa 55p</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Deye 2605041689</td><td class="n">7</td><td class="n">1</td><td class="n">1,8</td><td class="n">1,5</td><td class="n">−14,6 %</td><td class="n">−9,4 %</td><td>A revisar</td><td class="w">Genera ~1,6 kWh/día plano con un inversor de 15 kW: sigue el consumo de la casa, no el sol.</td></tr>
-<tr><td>Casa 111</td><td>Reserva de Pance</td><td>Cali</td><td>2/12</td><td>Deye 2412240067</td><td class="n">7</td><td class="n">1</td><td class="n">2,3</td><td class="n">2,0</td><td class="n">−14,1 %</td><td class="n">−14,2 %</td><td>A revisar</td><td class="w">Genera ~2 kWh/día con un inversor de 15 kW, sin seguir al clima. Revisar recorte o falla.</td></tr></tbody>
+     <tbody><tr><td>Casa 11</td><td>Reserva de Pance</td><td>Cali</td><td>19/11</td><td>Livoltek HP315K2HWC290016</td><td class="n">7</td><td class="n">7</td><td class="n">10,4</td><td class="n">15,1</td><td class="n">+45,3 %</td><td class="n">+32,7 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 23</td><td>Reserva de Pance</td><td>Cali</td><td>20/11</td><td>Livoltek HP310K2HWC290007</td><td class="n">7</td><td class="n">6</td><td class="n">16,8</td><td class="n">23,4</td><td class="n">+39,2 %</td><td class="n">+25,3 %</td><td>Con resultado · confianza alta</td><td class="w">El 27/11 generó 5,1 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.</td></tr>
+<tr><td>Casa 74</td><td>Reserva de Pance</td><td>Cali</td><td>26/11</td><td>Deye 2412240050</td><td class="n">7</td><td class="n">7</td><td class="n">13,6</td><td class="n">15,6</td><td class="n">+15,0 %</td><td class="n">+23,0 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 108</td><td>Reserva de Pance</td><td>Cali</td><td>27/11</td><td>Livoltek HP310K2HWC290027</td><td class="n">7</td><td class="n">6</td><td class="n">12,5</td><td class="n">14,1</td><td class="n">+12,7 %</td><td class="n">+19,0 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 70</td><td>Reserva de Pance</td><td>Cali</td><td>25/11</td><td>Deye 2412240077</td><td class="n">7</td><td class="n">7</td><td class="n">13,6</td><td class="n">16,8</td><td class="n">+23,5 %</td><td class="n">+16,9 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 76</td><td>Reserva de Pance</td><td>Cali</td><td>26/11</td><td>Livoltek HP315K2HWC290018</td><td class="n">5</td><td class="n">7</td><td class="n">22,6</td><td class="n">24,5</td><td class="n">+8,3 %</td><td class="n">+12,5 %</td><td>Con resultado · confianza media</td><td class="w">El 20/11 generó 5,5 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 21/11 generó 4,7 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 77</td><td>Reserva de Pance</td><td>Cali</td><td>26/11</td><td>Livoltek HP310K2HWC290003</td><td class="n">7</td><td class="n">7</td><td class="n">14,2</td><td class="n">15,2</td><td class="n">+7,6 %</td><td class="n">+11,8 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 99</td><td>Reserva de Pance</td><td>Cali</td><td>18/11</td><td>Deye 2412240064 · ×10</td><td class="n">7</td><td class="n">7</td><td class="n">14,6</td><td class="n">15,7</td><td class="n">+7,8 %</td><td class="n">+8,8 %</td><td>Con resultado · confianza alta</td><td class="w">Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10.</td></tr>
+<tr><td>Casa 18</td><td>Reserva de Pance</td><td>Cali</td><td>20/11</td><td>Livoltek HP310K2HWC290004</td><td class="n">7</td><td class="n">7</td><td class="n">13,9</td><td class="n">16,2</td><td class="n">+16,4 %</td><td class="n">+5,9 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 30</td><td>Reserva de Pance</td><td>Cali</td><td>23/11</td><td>Livoltek HP310K2HWC290036</td><td class="n">7</td><td class="n">7</td><td class="n">12,4</td><td class="n">14,3</td><td class="n">+15,0 %</td><td class="n">+3,3 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 48</td><td>Reserva de Pance</td><td>Cali</td><td>24/11</td><td>Livoltek HP310K2HWC290010</td><td class="n">7</td><td class="n">7</td><td class="n">11,3</td><td class="n">12,5</td><td class="n">+10,1 %</td><td class="n">+3,3 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 57</td><td>Reserva de Pance</td><td>Cali</td><td>25/11</td><td>Livoltek HP310K2HWC290032</td><td class="n">7</td><td class="n">7</td><td class="n">14,3</td><td class="n">15,2</td><td class="n">+5,9 %</td><td class="n">+1,6 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 56</td><td>Reserva de Pance</td><td>Cali</td><td>24/11</td><td>Livoltek HP310K2HWC290012</td><td class="n">7</td><td class="n">7</td><td class="n">13,7</td><td class="n">14,7</td><td class="n">+7,4 %</td><td class="n">+0,3 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 63</td><td>Reserva de Pance</td><td>Cali</td><td>25/11</td><td>Deye 2504093125</td><td class="n">7</td><td class="n">7</td><td class="n">12,5</td><td class="n">13,1</td><td class="n">+4,6 %</td><td class="n">+0,2 %</td><td>Con resultado · confianza media</td><td class="w">Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.</td></tr>
+<tr><td>Casa 12</td><td>Abedules</td><td>Cali</td><td>18/11</td><td>Livoltek HP315K2HWC290025</td><td class="n">7</td><td class="n">6</td><td class="n">43,1</td><td class="n">43,2</td><td class="n">+0,4 %</td><td class="n">−0,1 %</td><td>Con resultado · confianza alta</td><td class="w">El 20/11 el contador marcó 315 kWh (dato erróneo): ese día no se usó.</td></tr>
+<tr><td>Casa 15</td><td>Reserva de Pance</td><td>Cali</td><td>20/11</td><td>Livoltek HP315K2HWC290037</td><td class="n">7</td><td class="n">7</td><td class="n">25,4</td><td class="n">27,3</td><td class="n">+7,2 %</td><td class="n">−1,7 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 35</td><td>Reserva de Pance</td><td>Cali</td><td>23/11</td><td>Livoltek HP310K2HWC290020</td><td class="n">7</td><td class="n">7</td><td class="n">12,3</td><td class="n">13,1</td><td class="n">+6,5 %</td><td class="n">−3,1 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 42</td><td>Reserva de Pance</td><td>Cali</td><td>24/11</td><td>Livoltek HP310K2HWC290014</td><td class="n">7</td><td class="n">7</td><td class="n">11,9</td><td class="n">12,1</td><td class="n">+1,1 %</td><td class="n">−4,4 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 2</td><td>Reserva de Pance</td><td>Cali</td><td>19/11</td><td>Deye 2412240071</td><td class="n">7</td><td class="n">7</td><td class="n">25,8</td><td class="n">26,2</td><td class="n">+1,5 %</td><td class="n">−4,9 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 10</td><td>Reserva de Pance</td><td>Cali</td><td>19/11</td><td>Deye 2412240078</td><td class="n">5</td><td class="n">7</td><td class="n">17,7</td><td class="n">19,0</td><td class="n">+7,4 %</td><td class="n">−8,5 %</td><td>Con resultado · confianza alta</td><td class="w">El 15/11 generó 5,6 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 16/11 generó 5,9 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.</td></tr>
+<tr><td>Casa 29</td><td>Reserva de Pance</td><td>Cali</td><td>23/11</td><td>Livoltek HP310K2HWC290029</td><td class="n">7</td><td class="n">7</td><td class="n">15,9</td><td class="n">15,7</td><td class="n">−1,1 %</td><td class="n">−9,9 %</td><td>Con resultado · confianza alta</td><td class="w"></td></tr>
+<tr><td>Casa 18Ap</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Livoltek HP310K2HWC290034</td><td class="n">7</td><td class="n">1</td><td class="n">14,7</td><td class="n">14,6</td><td class="n">−0,5 %</td><td class="n">+4,7 %</td><td>Pendiente</td><td class="w">Solo 1 día con datos después de la visita; la semana se completa el 10/12.</td></tr>
+<tr><td>Casa 93p</td><td>Primavera</td><td>Turbaco</td><td>1/12</td><td>Deye 2412240074 · ×10</td><td class="n">7</td><td class="n">2</td><td class="n">19,6</td><td class="n">19,0</td><td class="n">−2,9 %</td><td class="n">+2,4 %</td><td>Pendiente</td><td class="w">Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10. Solo 2 días con datos después de la visita; la semana se completa el 9/12.</td></tr>
+<tr><td>Casa 102p</td><td>Primavera</td><td>Turbaco</td><td>1/12</td><td>Livoltek HP310K2HWC290023</td><td class="n">7</td><td class="n">2</td><td class="n">13,2</td><td class="n">12,7</td><td class="n">−4,0 %</td><td class="n">+1,5 %</td><td>Pendiente</td><td class="w">Solo 2 días con datos después de la visita; la semana se completa el 9/12.</td></tr>
+<tr><td>Casa 23p</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Livoltek HP310K2HWC290016</td><td class="n">7</td><td class="n">1</td><td class="n">14,7</td><td class="n">14,0</td><td class="n">−4,8 %</td><td class="n">+0,2 %</td><td>Pendiente</td><td class="w">Solo 1 día con datos después de la visita; la semana se completa el 10/12.</td></tr>
+<tr><td>Casa 155</td><td>Terra</td><td>Barranquilla</td><td>30/11</td><td>Livoltek HP315K2HWC290021</td><td class="n">7</td><td class="n">3</td><td class="n">28,9</td><td class="n">29,4</td><td class="n">+1,7 %</td><td class="n">−3,6 %</td><td>Pendiente</td><td class="w">Solo 3 días con datos después de la visita; la semana se completa el 8/12.</td></tr>
+<tr><td>Casa 18PR</td><td>Portón de la Rivera</td><td>Cali</td><td>1/12</td><td>Deye 2412240075</td><td class="n">7</td><td class="n">2</td><td class="n">12,6</td><td class="n">10,9</td><td class="n">−13,3 %</td><td class="n">−3,8 %</td><td>Pendiente</td><td class="w">Solo 2 días con datos después de la visita; la semana se completa el 9/12.</td></tr>
+<tr><td>Casa 435p</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Livoltek HP310K2HWC290015</td><td class="n">7</td><td class="n">1</td><td class="n">14,9</td><td class="n">13,2</td><td class="n">−11,4 %</td><td class="n">−6,7 %</td><td>Pendiente</td><td class="w">Solo 1 día con datos después de la visita; la semana se completa el 10/12.</td></tr>
+<tr><td>Casa 48PC</td><td>Pance Campestre</td><td>Cali</td><td>30/11</td><td>Deye 2412240062 · ×10</td><td class="n">7</td><td class="n">3</td><td class="n">44,9</td><td class="n">36,0</td><td class="n">−19,7 %</td><td class="n">−6,9 %</td><td>Pendiente</td><td class="w">Metrum y la nube de DEYE guardan una décima parte de lo que genera este inversor: los medidores de la casa muestran unas 10 veces más. Se usó la lectura de Metrum × 10. Solo 3 días con datos después de la visita; la semana se completa el 8/12.</td></tr>
+<tr><td>Casa 24</td><td>Terra</td><td>Barranquilla</td><td>30/11</td><td>Livoltek HP315K2HWC290046</td><td class="n">7</td><td class="n">3</td><td class="n">40,0</td><td class="n">39,3</td><td class="n">−1,6 %</td><td class="n">−7,1 %</td><td>Pendiente</td><td class="w">Solo 3 días con datos después de la visita; la semana se completa el 8/12.</td></tr>
+<tr><td>Casa 55p</td><td>Primavera</td><td>Turbaco</td><td>2/12</td><td>Deye 2605041689 · ×10</td><td class="n">7</td><td class="n">1</td><td class="n">17,6</td><td class="n">15,0</td><td class="n">−14,6 %</td><td class="n">−9,6 %</td><td>Pendiente</td><td class="w">Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10. Solo 1 día con datos después de la visita; la semana se completa el 10/12.</td></tr>
+<tr><td>Casa 111</td><td>Reserva de Pance</td><td>Cali</td><td>2/12</td><td>Deye 2412240067 · ×10</td><td class="n">7</td><td class="n">1</td><td class="n">23,3</td><td class="n">20,0</td><td class="n">−14,1 %</td><td class="n">−13,1 %</td><td>Pendiente</td><td class="w">Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10. Solo 1 día con datos después de la visita; la semana se completa el 10/12.</td></tr>
+<tr><td>Casa 287</td><td>Terra</td><td>Barranquilla</td><td>30/11</td><td>Livoltek HP310K2HWC290033</td><td class="n">7</td><td class="n">3</td><td class="n">11,6</td><td class="n">10,4</td><td class="n">−10,2 %</td><td class="n">−15,4 %</td><td>Pendiente</td><td class="w">Solo 3 días con datos después de la visita; la semana se completa el 8/12.</td></tr>
+<tr><td>Casa 73</td><td>Llanos de Pance</td><td>Cali</td><td>1/12</td><td>Livoltek HP315K2HWC290038</td><td class="n">7</td><td class="n">2</td><td class="n">8,3</td><td class="n">12,0</td><td class="n">+43,8 %</td><td class="n">+57,3 %</td><td>No evaluable</td><td class="w">Exporta cero. Del 21 al 26/11 la casa casi no consumió (3,6 kWh/día, contra unos 15 normales) y el inversor bajó a 4,6 kWh/día; tres de esos días caen en la semana antes de la visita. Antes del 21/11 generaba unos 13 kWh/día y después de la visita unos 12: no se ve cambio.</td></tr>
+<tr><td>Casa 104</td><td>Reserva de Pance</td><td>Cali</td><td>18/11</td><td>Livoltek HP310K2HWC290005</td><td class="n">7</td><td class="n">6</td><td class="n">4,5</td><td class="n">6,3</td><td class="n">+40,8 %</td><td class="n">+37,4 %</td><td>No evaluable</td><td class="w">Exporta cero: el inversor solo produce lo que la casa usa y lo que cabe en la batería. La casa casi no consumió hasta el 22/11 (unos 3 kWh/día la semana antes de la visita, y el 22/11 en cero); desde el 23/11 consume de 8 a 21 kWh/día y la generación subió con el consumo. El cambio viene de la demanda, no de la limpieza.</td></tr></tbody>
     </table>
    </div>
   </details>
   <details id="metodo">
    <summary>Cómo se calculó</summary>
    <ul class="meth">
-    <li>Generación: diferencia diaria del contador CenergyAE de cada inversor en Metrum, con el cierre de las 00:00 hora Colombia. En estas casas coincide con la producción solar del día (energyPD).</li>
+    <li>Generación: diferencia diaria del contador CenergyAE de cada inversor en Metrum, con el cierre de las 00:00 hora Colombia. En estas casas coincide con la producción solar del día (energyPD). En las casas 99, 111, 48PC, 93p y 55p (inversores DEYE) ese contador guarda una décima parte de la generación: se multiplicó por 10.</li>
     <li>Comparación: promedio de los 7 días antes contra el de los 7 días después de la visita. El día de la visita no se usa, porque el sistema se apaga parte del día.</li>
     <li>Días que no se usaron: sin dato, en cero, lecturas imposibles (más de 3 veces lo normal de la casa, como los 315 kWh de la Casa 12 el 20/11) y días con menos del 40&nbsp;% de lo esperado para ese clima, que son cortes o recorte por exportación cero (Casa 10 el 15 y 16/11, Casa 76 el 20 y 21/11, Casa 23 el 27/11).</li>
     <li>Clima: un factor diario por ciudad, estimado con todas las casas de la ciudad a la vez (nivel propio de cada casa, clima del día y efecto de la limpieza en cada casa). La generación de cada día se divide por ese factor antes de comparar.</li>
-    <li>En Barranquilla y Turbaco hay casas que no se limpiaron y sirven de comparación. En Cali se limpiaron todas, en fechas distintas; desde el 26/11 quedaban pocas sin limpiar, por eso las visitas del 23 al 27/11 tienen confianza media.</li>
-    <li>Verificación: el factor de clima sigue a la irradiancia satelital de NASA POWER en Turbaco (correlación 0,92) y Barranquilla (0,73). En Cali la celda satelital, de unos 50 km en zona de montaña, no sigue a la generación (0,05), así que no se usa.</li>
+    <li>En Barranquilla y Turbaco hay casas que no se limpiaron y sirven de comparación. En Cali se limpiaron todas, en fechas distintas; a partir del 27/11 quedaban tres o menos sin limpiar, por eso las visitas del 25 al 27/11 tienen confianza media.</li>
+    <li>Verificación: el factor de clima sigue a la irradiancia satelital de NASA POWER en Turbaco (correlación 0,93) y Barranquilla (0,73). En Cali la celda satelital, de unos 50 km en zona de montaña, no sigue a la generación (0,13), así que no se usa.</li>
+    <li>No evaluables: las casas 104 y 73 exportan cero y su generación siguió al consumo de la casa, que cambió mucho en esas semanas; con esos datos no se puede separar el efecto de la limpieza.</li>
+    <li>Lista de visitas: las 35 casas se revisaron una por una contra Metrum (casa, conjunto, ciudad y fecha de la visita).</li>
+    <li>Variación normal: en 25 casas con dos semanas de datos antes de su visita se comparó la semana −2 con la −1, con el mismo método y sin limpieza de por medio. Cambiaron entre −14,8 % y +15,1 % (desviación típica 7,1 %). Por eso, para una casa sola, solo un cambio de más de 15&nbsp;% se distingue del ruido. Para el grupo el margen es de unos ±3,3 puntos: la ganancia real está entre +1,7 % y +8,3 %.</li>
     <li>Ganancia del grupo: suma, casa por casa, de la generación de antes por su cambio con el clima descontado.</li>
     <li>Con exportación cero, batería llena y poco consumo, el inversor recorta la producción y la limpieza no puede notarse. El beneficio real puede ser algo mayor que el medido.</li>
     <li>Las casas 99, 10, 48PC, 55p y 23p tienen dos inversores registrados en Metrum; se usó el que tiene datos.</li>
    </ul>
   </details>
-  <p class="foot">Fuente: Metrum (contador CenergyAE de cada inversor). Datos del 9/11 al 3/12/2026, preparados el 4/12/2026.</p>
+  <p class="foot">Fuente: Metrum (contador CenergyAE de cada inversor y medidores de cada casa) y nube de DEYE para verificar los inversores DEYE. Datos del 9/11 al 3/12/2026, preparados el 4/12/2026.</p>
  </div>
 </section>
 
 <div class="tip" id="tip" hidden></div>
-<script id="data" type="application/json">{"casas":[{"c":"Casa 12","conj":"Abedules","ciudad":"Cali","v":"2026-11-18","nb":7,"na":6,"b":43.06,"a":43.22,"raw":0.4,"adj":-0.5,"conf":"Alta","g":"resultado","nota":"El 20/11 el contador marcó 315 kWh (dato erróneo): ese día no se usó.","s":[38.2,37.2,39.6,40.9,57.8,43.0,44.7,14.9,36.4,null,43.4,38.3,46.2,44.1,50.9],"x":[]},{"c":"Casa 104","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-18","nb":7,"na":6,"b":4.49,"a":6.32,"raw":40.8,"adj":37.7,"conf":"Revisar","g":"revisar","nota":"Día en cero el 22/11 y salto de ~3 a ~13 kWh/día entre el 23 y el 25/11, días después de la visita: no lo explica la limpieza.","s":[9.1,6.4,5.8,3.3,2.6,2.6,1.6,4.7,3.4,3.5,3.9,null,6.0,8.2,12.9],"x":[]},{"c":"Casa 99","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-18","nb":7,"na":7,"b":1.46,"a":1.57,"raw":7.8,"adj":8.7,"conf":"Revisar","g":"revisar","nota":"Genera ~1,5 kWh/día con un inversor de 15 kW, plano antes y después. Parece recorte por exportación cero o falla, no suciedad.","s":[1.6,1.4,1.0,2.2,1.1,1.6,1.3,0.6,1.3,1.6,1.9,1.0,2.4,1.5,1.3],"x":[]},{"c":"Casa 2","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-19","nb":7,"na":7,"b":25.83,"a":26.23,"raw":1.5,"adj":-5.1,"conf":"Alta","g":"resultado","nota":"","s":[24.9,31.1,27.5,35.1,25.3,27.6,9.3,24.9,24.6,20.9,28.2,31.7,28.9,26.6,22.7],"x":[]},{"c":"Casa 10","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-19","nb":5,"na":7,"b":17.66,"a":18.97,"raw":7.4,"adj":-8.4,"conf":"Alta","g":"resultado","nota":"El 15/11 generó 5,6 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 16/11 generó 5,9 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.","s":[26.3,18.5,16.6,5.6,5.9,17.5,9.4,16.2,16.3,18.5,14.4,28.7,21.9,18.3,14.7],"x":[-4,-3]},{"c":"Casa 11","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-19","nb":7,"na":7,"b":10.41,"a":15.13,"raw":45.3,"adj":32.1,"conf":"Alta","g":"resultado","nota":"","s":[11.4,8.8,11.2,10.7,11.1,14.7,5.0,13.4,14.0,13.7,14.5,14.6,17.2,17.7,14.2],"x":[]},{"c":"Casa 23","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-20","nb":7,"na":6,"b":16.77,"a":23.35,"raw":39.2,"adj":25.0,"conf":"Alta","g":"resultado","nota":"El 27/11 generó 5,1 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.","s":[18.6,18.6,14.8,20.6,19.7,7.3,17.8,19.9,29.4,23.1,26.4,19.1,24.6,17.5,5.1],"x":[7]},{"c":"Casa 18","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-20","nb":7,"na":7,"b":13.91,"a":16.2,"raw":16.4,"adj":6.0,"conf":"Alta","g":"resultado","nota":"","s":[17.1,13.8,16.9,13.1,14.5,5.0,17.0,13.7,29.9,13.6,13.5,11.8,16.5,14.2,13.9],"x":[]},{"c":"Casa 15","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-20","nb":7,"na":7,"b":25.44,"a":27.27,"raw":7.2,"adj":-2.2,"conf":"Alta","g":"resultado","nota":"","s":[17.1,39.9,34.4,29.3,24.9,10.7,21.8,11.4,13.4,22.1,24.1,33.4,35.0,34.8,28.1],"x":[]},{"c":"Casa 30","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-23","nb":7,"na":7,"b":12.44,"a":14.31,"raw":15.0,"adj":2.5,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[13.2,16.2,4.8,13.6,14.3,14.0,11.0,16.9,15.6,12.5,11.9,16.4,18.1,17.1,8.6],"x":[]},{"c":"Casa 29","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-23","nb":7,"na":7,"b":15.91,"a":15.74,"raw":-1.1,"adj":-10.5,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[16.0,16.7,5.8,19.3,15.4,20.7,17.5,19.4,21.9,20.2,14.5,17.4,10.4,15.9,9.9],"x":[]},{"c":"Casa 35","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-23","nb":7,"na":7,"b":12.31,"a":13.11,"raw":6.5,"adj":-3.8,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[11.8,14.5,3.9,14.6,12.8,16.7,11.9,13.7,12.7,13.0,11.9,13.7,18.2,15.0,7.3],"x":[]},{"c":"Casa 56","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-24","nb":7,"na":7,"b":13.69,"a":14.7,"raw":7.4,"adj":-0.5,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[16.1,4.9,12.9,14.2,17.1,14.6,16.0,13.7,17.4,12.3,16.2,15.9,18.3,8.4,14.4],"x":[]},{"c":"Casa 42","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-24","nb":7,"na":7,"b":11.94,"a":12.07,"raw":1.1,"adj":-5.0,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[12.9,4.4,14.0,11.7,15.8,12.8,12.0,16.3,12.3,12.3,12.9,12.1,14.1,8.3,12.5],"x":[]},{"c":"Casa 48","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-24","nb":7,"na":7,"b":11.34,"a":12.49,"raw":10.1,"adj":2.7,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[12.5,4.5,16.8,11.0,12.9,10.1,11.6,12.0,11.8,14.7,12.3,14.6,13.8,7.9,12.3],"x":[]},{"c":"Casa 57","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-25","nb":7,"na":7,"b":14.31,"a":15.16,"raw":5.9,"adj":1.0,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[4.9,14.6,15.7,19.6,15.5,14.5,15.4,17.5,14.2,18.8,19.8,17.6,8.7,13.5,13.5],"x":[]},{"c":"Casa 63","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-25","nb":7,"na":7,"b":12.54,"a":13.11,"raw":4.6,"adj":-0.5,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[4.7,14.1,14.3,15.0,11.9,14.3,13.5,15.4,12.2,15.4,14.7,16.8,7.8,13.3,11.6],"x":[]},{"c":"Casa 70","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-25","nb":7,"na":7,"b":13.61,"a":16.81,"raw":23.5,"adj":16.1,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[7.0,15.5,14.4,20.1,7.3,16.2,14.8,16.2,15.5,19.3,22.4,19.0,12.0,14.3,15.2],"x":[]},{"c":"Casa 77","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-26","nb":7,"na":7,"b":14.17,"a":15.24,"raw":7.6,"adj":11.1,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[12.1,12.6,16.9,14.1,11.2,16.1,16.2,15.4,13.3,19.8,20.1,8.3,13.8,12.1,19.3],"x":[]},{"c":"Casa 76","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-26","nb":5,"na":7,"b":22.64,"a":24.51,"raw":8.3,"adj":12.3,"conf":"Media","g":"resultado","nota":"El 20/11 generó 5,5 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 21/11 generó 4,7 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[19.5,5.5,4.7,26.1,22.0,22.7,22.9,28.3,31.7,28.3,37.4,15.5,18.4,22.5,17.8],"x":[-6,-5]},{"c":"Casa 74","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-26","nb":7,"na":7,"b":13.59,"a":15.63,"raw":15.0,"adj":22.3,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[13.9,10.7,16.4,8.1,14.4,17.5,14.1,12.6,14.3,19.6,21.2,12.5,13.9,10.9,17.0],"x":[]},{"c":"Casa 108","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-27","nb":7,"na":6,"b":12.53,"a":14.12,"raw":12.7,"adj":17.5,"conf":"Media","g":"resultado","nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[9.8,7.8,15.1,19.7,15.7,11.5,8.1,9.3,12.4,20.9,8.2,17.0,12.9,13.3,null],"x":[]},{"c":"Casa 111","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-12-02","nb":7,"na":1,"b":2.33,"a":2.0,"raw":-14.1,"adj":-14.2,"conf":"Revisar","g":"revisar","nota":"Genera ~2 kWh/día con un inversor de 15 kW, sin seguir al clima. Revisar recorte o falla.","s":[2.8,2.3,2.4,2.8,2.1,1.8,2.1,2.1,2.0,null,null,null,null,null,null],"x":[]},{"c":"Casa 18PR","conj":"Portón de la Rivera","ciudad":"Cali","v":"2026-12-01","nb":7,"na":2,"b":12.63,"a":10.95,"raw":-13.3,"adj":-4.9,"conf":"Pendiente","g":"pendiente","nota":"Solo 2 días con datos después de la visita.","s":[10.7,13.3,10.8,14.0,14.9,16.9,7.8,12.0,12.2,9.7,null,null,null,null,null],"x":[]},{"c":"Casa 48PC","conj":"Pance Campestre","ciudad":"Cali","v":"2026-11-30","nb":7,"na":3,"b":4.49,"a":3.6,"raw":-19.7,"adj":-8.1,"conf":"Revisar","g":"revisar","nota":"Genera ~4 kWh/día con un inversor de 15 kW, plano. Revisar recorte o falla.","s":[4.4,3.8,5.1,4.2,4.9,4.6,4.4,2.6,3.1,4.0,3.7,null,null,null,null],"x":[]},{"c":"Casa 73","conj":"Llanos de Pance","ciudad":"Cali","v":"2026-12-01","nb":7,"na":2,"b":8.34,"a":12.0,"raw":43.8,"adj":55.4,"conf":"Revisar","g":"revisar","nota":"La generación pasó de ~4,5 a ~12 kWh/día el 27/11, cuatro días antes de la visita: no lo explica la limpieza.","s":[4.8,4.5,4.5,12.8,11.3,13.8,6.7,12.3,11.5,12.5,null,null,null,null,null],"x":[]},{"c":"Casa 24","conj":"Terra","ciudad":"Barranquilla","v":"2026-11-30","nb":7,"na":3,"b":39.97,"a":39.33,"raw":-1.6,"adj":-7.1,"conf":"Pendiente","g":"pendiente","nota":"Solo 3 días con datos después de la visita.","s":[38.5,38.4,40.7,37.6,40.6,41.2,42.8,41.6,40.9,36.9,40.2,null,null,null,null],"x":[]},{"c":"Casa 287","conj":"Terra","ciudad":"Barranquilla","v":"2026-11-30","nb":7,"na":3,"b":11.59,"a":10.4,"raw":-10.2,"adj":-15.4,"conf":"Pendiente","g":"pendiente","nota":"Solo 3 días con datos después de la visita.","s":[11.1,11.2,12.5,12.8,10.9,12.0,10.6,10.4,10.4,9.9,10.9,null,null,null,null],"x":[]},{"c":"Casa 155","conj":"Terra","ciudad":"Barranquilla","v":"2026-11-30","nb":7,"na":3,"b":28.9,"a":29.4,"raw":1.7,"adj":-3.6,"conf":"Pendiente","g":"pendiente","nota":"Solo 3 días con datos después de la visita.","s":[30.2,23.2,28.4,28.5,24.3,33.3,34.4,26.5,31.5,29.4,27.3,null,null,null,null],"x":[]},{"c":"Casa 93p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-01","nb":7,"na":2,"b":1.96,"a":1.9,"raw":-2.9,"adj":2.3,"conf":"Revisar","g":"revisar","nota":"Genera ~2 kWh/día plano con un inversor de 15 kW: sigue el consumo de la casa, no el sol.","s":[1.6,2.1,1.9,2.1,2.0,2.0,2.0,2.0,1.8,2.0,null,null,null,null,null],"x":[]},{"c":"Casa 102p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-01","nb":7,"na":2,"b":13.17,"a":12.65,"raw":-4.0,"adj":1.5,"conf":"Pendiente","g":"pendiente","nota":"Solo 2 días con datos después de la visita.","s":[9.5,14.7,14.7,14.2,11.6,13.8,13.7,13.0,12.0,13.3,null,null,null,null,null],"x":[]},{"c":"Casa 23p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":14.7,"a":14.0,"raw":-4.8,"adj":0.8,"conf":"Pendiente","g":"pendiente","nota":"Solo 1 día con datos después de la visita.","s":[15.6,15.7,14.8,14.1,13.6,15.0,14.1,11.0,14.0,null,null,null,null,null,null],"x":[]},{"c":"Casa 18Ap","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":14.67,"a":14.6,"raw":-0.5,"adj":5.3,"conf":"Pendiente","g":"pendiente","nota":"Solo 1 día con datos después de la visita.","s":[16.2,14.3,14.2,14.7,13.4,14.8,15.1,13.4,14.6,null,null,null,null,null,null],"x":[]},{"c":"Casa 55p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":1.76,"a":1.5,"raw":-14.6,"adj":-9.4,"conf":"Revisar","g":"revisar","nota":"Genera ~1,6 kWh/día plano con un inversor de 15 kW: sigue el consumo de la casa, no el sol.","s":[1.5,1.3,1.7,1.7,2.4,2.2,1.5,1.1,1.5,null,null,null,null,null,null],"x":[]},{"c":"Casa 435p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":14.9,"a":13.2,"raw":-11.4,"adj":-6.3,"conf":"Pendiente","g":"pendiente","nota":"Solo 1 día con datos después de la visita.","s":[14.8,15.9,14.6,14.7,14.4,15.3,14.6,13.1,13.2,null,null,null,null,null,null],"x":[]}],"fac":{"Cali":[0.972,1.005,1.07,0.982,0.934,1.052,1.047,0.913,1.037,0.368,0.987,0.894,1.045,0.888,1.04,1.047,1.059,0.896,1.026,1.108,1.155,0.612,0.925,0.867,0.954],"Barranquilla":[1.039,1.028,1.119,1.058,1.071,0.664,0.961,1.138,1.017,1.059,1.035,1.041,1.171,1.086,1.059,1.03,1.03,1.084,1.012,1.008,1.211,1.14,1.123,1.12,1.123],"Turbaco":[1.083,1.098,1.23,1.231,1.07,0.398,1.031,1.258,1.004,1.217,1.072,1.127,1.215,1.338,1.105,0.985,1.178,1.153,1.145,1.161,1.197,1.169,1.116,1.071,1.096]},"d0":"2026-11-09","corte":"2026-12-03"}</script>
+<script id="data" type="application/json">{"casas":[{"c":"Casa 12","conj":"Abedules","ciudad":"Cali","v":"2026-11-18","nb":7,"na":6,"b":43.06,"a":43.22,"raw":0.4,"adj":-0.1,"conf":"Alta","g":"resultado","fix":null,"nota":"El 20/11 el contador marcó 315 kWh (dato erróneo): ese día no se usó.","s":[38.2,37.2,39.6,40.9,57.8,43.0,44.7,14.9,36.4,null,43.4,38.3,46.2,44.1,50.9],"x":[]},{"c":"Casa 104","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-18","nb":7,"na":6,"b":4.49,"a":6.32,"raw":40.8,"adj":37.4,"conf":"Revisar","g":"revisar","fix":null,"nota":"Exporta cero: el inversor solo produce lo que la casa usa y lo que cabe en la batería. La casa casi no consumió hasta el 22/11 (unos 3 kWh/día la semana antes de la visita, y el 22/11 en cero); desde el 23/11 consume de 8 a 21 kWh/día y la generación subió con el consumo. El cambio viene de la demanda, no de la limpieza.","s":[9.1,6.4,5.8,3.3,2.6,2.6,1.6,4.7,3.4,3.5,3.9,null,6.0,8.2,12.9],"x":[]},{"c":"Casa 99","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-18","nb":7,"na":7,"b":14.57,"a":15.71,"raw":7.8,"adj":8.8,"conf":"Alta","g":"resultado","fix":"nube","nota":"Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10.","s":[16.0,14.0,10.0,22.0,11.0,16.0,13.0,6.0,13.0,16.0,19.0,10.0,24.0,15.0,13.0],"x":[]},{"c":"Casa 2","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-19","nb":7,"na":7,"b":25.83,"a":26.23,"raw":1.5,"adj":-4.9,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[24.9,31.1,27.5,35.1,25.3,27.6,9.3,24.9,24.6,20.9,28.2,31.7,28.9,26.6,22.7],"x":[]},{"c":"Casa 10","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-19","nb":5,"na":7,"b":17.66,"a":18.97,"raw":7.4,"adj":-8.5,"conf":"Alta","g":"resultado","fix":null,"nota":"El 15/11 generó 5,6 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 16/11 generó 5,9 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.","s":[26.3,18.5,16.6,5.6,5.9,17.5,9.4,16.2,16.3,18.5,14.4,28.7,21.9,18.3,14.7],"x":[-4,-3]},{"c":"Casa 11","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-19","nb":7,"na":7,"b":10.41,"a":15.13,"raw":45.3,"adj":32.7,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[11.4,8.8,11.2,10.7,11.1,14.7,5.0,13.4,14.0,13.7,14.5,14.6,17.2,17.7,14.2],"x":[]},{"c":"Casa 23","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-20","nb":7,"na":6,"b":16.77,"a":23.35,"raw":39.2,"adj":25.3,"conf":"Alta","g":"resultado","fix":null,"nota":"El 27/11 generó 5,1 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó.","s":[18.6,18.6,14.8,20.6,19.7,7.3,17.8,19.9,29.4,23.1,26.4,19.1,24.6,17.5,5.1],"x":[7]},{"c":"Casa 18","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-20","nb":7,"na":7,"b":13.91,"a":16.2,"raw":16.4,"adj":5.9,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[17.1,13.8,16.9,13.1,14.5,5.0,17.0,13.7,29.9,13.6,13.5,11.8,16.5,14.2,13.9],"x":[]},{"c":"Casa 15","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-20","nb":7,"na":7,"b":25.44,"a":27.27,"raw":7.2,"adj":-1.7,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[17.1,39.9,34.4,29.3,24.9,10.7,21.8,11.4,13.4,22.1,24.1,33.4,35.0,34.8,28.1],"x":[]},{"c":"Casa 30","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-23","nb":7,"na":7,"b":12.44,"a":14.31,"raw":15.0,"adj":3.3,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[13.2,16.2,4.8,13.6,14.3,14.0,11.0,16.9,15.6,12.5,11.9,16.4,18.1,17.1,8.6],"x":[]},{"c":"Casa 29","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-23","nb":7,"na":7,"b":15.91,"a":15.74,"raw":-1.1,"adj":-9.9,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[16.0,16.7,5.8,19.3,15.4,20.7,17.5,19.4,21.9,20.2,14.5,17.4,10.4,15.9,9.9],"x":[]},{"c":"Casa 35","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-23","nb":7,"na":7,"b":12.31,"a":13.11,"raw":6.5,"adj":-3.1,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[11.8,14.5,3.9,14.6,12.8,16.7,11.9,13.7,12.7,13.0,11.9,13.7,18.2,15.0,7.3],"x":[]},{"c":"Casa 56","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-24","nb":7,"na":7,"b":13.69,"a":14.7,"raw":7.4,"adj":0.3,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[16.1,4.9,12.9,14.2,17.1,14.6,16.0,13.7,17.4,12.3,16.2,15.9,18.3,8.4,14.4],"x":[]},{"c":"Casa 42","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-24","nb":7,"na":7,"b":11.94,"a":12.07,"raw":1.1,"adj":-4.4,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[12.9,4.4,14.0,11.7,15.8,12.8,12.0,16.3,12.3,12.3,12.9,12.1,14.1,8.3,12.5],"x":[]},{"c":"Casa 48","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-24","nb":7,"na":7,"b":11.34,"a":12.49,"raw":10.1,"adj":3.3,"conf":"Alta","g":"resultado","fix":null,"nota":"","s":[12.5,4.5,16.8,11.0,12.9,10.1,11.6,12.0,11.8,14.7,12.3,14.6,13.8,7.9,12.3],"x":[]},{"c":"Casa 57","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-25","nb":7,"na":7,"b":14.31,"a":15.16,"raw":5.9,"adj":1.6,"conf":"Media","g":"resultado","fix":null,"nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[4.9,14.6,15.7,19.6,15.5,14.5,15.4,17.5,14.2,18.8,19.8,17.6,8.7,13.5,13.5],"x":[]},{"c":"Casa 63","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-25","nb":7,"na":7,"b":12.54,"a":13.11,"raw":4.6,"adj":0.2,"conf":"Media","g":"resultado","fix":null,"nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[4.7,14.1,14.3,15.0,11.9,14.3,13.5,15.4,12.2,15.4,14.7,16.8,7.8,13.3,11.6],"x":[]},{"c":"Casa 70","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-25","nb":7,"na":7,"b":13.61,"a":16.81,"raw":23.5,"adj":16.9,"conf":"Media","g":"resultado","fix":null,"nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[7.0,15.5,14.4,20.1,7.3,16.2,14.8,16.2,15.5,19.3,22.4,19.0,12.0,14.3,15.2],"x":[]},{"c":"Casa 77","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-26","nb":7,"na":7,"b":14.17,"a":15.24,"raw":7.6,"adj":11.8,"conf":"Media","g":"resultado","fix":null,"nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[12.1,12.6,16.9,14.1,11.2,16.1,16.2,15.4,13.3,19.8,20.1,8.3,13.8,12.1,19.3],"x":[]},{"c":"Casa 76","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-26","nb":5,"na":7,"b":22.64,"a":24.51,"raw":8.3,"adj":12.5,"conf":"Media","g":"resultado","fix":null,"nota":"El 20/11 generó 5,5 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. El 21/11 generó 4,7 kWh, menos de la mitad de lo esperado con ese clima (corte o recorte): no se usó. Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[19.5,5.5,4.7,26.1,22.0,22.7,22.9,28.3,31.7,28.3,37.4,15.5,18.4,22.5,17.8],"x":[-6,-5]},{"c":"Casa 74","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-26","nb":7,"na":7,"b":13.59,"a":15.63,"raw":15.0,"adj":23.0,"conf":"Media","g":"resultado","fix":null,"nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[13.9,10.7,16.4,8.1,14.4,17.5,14.1,12.6,14.3,19.6,21.2,12.5,13.9,10.9,17.0],"x":[]},{"c":"Casa 108","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-11-27","nb":7,"na":6,"b":12.53,"a":14.12,"raw":12.7,"adj":19.0,"conf":"Media","g":"resultado","fix":null,"nota":"Después de su visita quedaban pocas casas sin limpiar en Cali para comparar el clima.","s":[9.8,7.8,15.1,19.7,15.7,11.5,8.1,9.3,12.4,20.9,8.2,17.0,12.9,13.3,null],"x":[]},{"c":"Casa 111","conj":"Reserva de Pance","ciudad":"Cali","v":"2026-12-02","nb":7,"na":1,"b":23.29,"a":20.0,"raw":-14.1,"adj":-13.1,"conf":"Pendiente","g":"pendiente","fix":"nube","nota":"Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10. Solo 1 día con datos después de la visita; la semana se completa el 10/12.","s":[28.0,23.0,24.0,28.0,21.0,18.0,21.0,21.0,20.0,null,null,null,null,null,null],"x":[]},{"c":"Casa 18PR","conj":"Portón de la Rivera","ciudad":"Cali","v":"2026-12-01","nb":7,"na":2,"b":12.63,"a":10.95,"raw":-13.3,"adj":-3.8,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 2 días con datos después de la visita; la semana se completa el 9/12.","s":[10.7,13.3,10.8,14.0,14.9,16.9,7.8,12.0,12.2,9.7,null,null,null,null,null],"x":[]},{"c":"Casa 48PC","conj":"Pance Campestre","ciudad":"Cali","v":"2026-11-30","nb":7,"na":3,"b":44.86,"a":36.0,"raw":-19.7,"adj":-6.9,"conf":"Pendiente","g":"pendiente","fix":"medidores","nota":"Metrum y la nube de DEYE guardan una décima parte de lo que genera este inversor: los medidores de la casa muestran unas 10 veces más. Se usó la lectura de Metrum × 10. Solo 3 días con datos después de la visita; la semana se completa el 8/12.","s":[44.0,38.0,51.0,42.0,49.0,46.0,44.0,26.0,31.0,40.0,37.0,null,null,null,null],"x":[]},{"c":"Casa 73","conj":"Llanos de Pance","ciudad":"Cali","v":"2026-12-01","nb":7,"na":2,"b":8.34,"a":12.0,"raw":43.8,"adj":57.3,"conf":"Revisar","g":"revisar","fix":null,"nota":"Exporta cero. Del 21 al 26/11 la casa casi no consumió (3,6 kWh/día, contra unos 15 normales) y el inversor bajó a 4,6 kWh/día; tres de esos días caen en la semana antes de la visita. Antes del 21/11 generaba unos 13 kWh/día y después de la visita unos 12: no se ve cambio.","s":[4.8,4.5,4.5,12.8,11.3,13.8,6.7,12.3,11.5,12.5,null,null,null,null,null],"x":[]},{"c":"Casa 24","conj":"Terra","ciudad":"Barranquilla","v":"2026-11-30","nb":7,"na":3,"b":39.97,"a":39.33,"raw":-1.6,"adj":-7.1,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 3 días con datos después de la visita; la semana se completa el 8/12.","s":[38.5,38.4,40.7,37.6,40.6,41.2,42.8,41.6,40.9,36.9,40.2,null,null,null,null],"x":[]},{"c":"Casa 287","conj":"Terra","ciudad":"Barranquilla","v":"2026-11-30","nb":7,"na":3,"b":11.59,"a":10.4,"raw":-10.2,"adj":-15.4,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 3 días con datos después de la visita; la semana se completa el 8/12.","s":[11.1,11.2,12.5,12.8,10.9,12.0,10.6,10.4,10.4,9.9,10.9,null,null,null,null],"x":[]},{"c":"Casa 155","conj":"Terra","ciudad":"Barranquilla","v":"2026-11-30","nb":7,"na":3,"b":28.9,"a":29.4,"raw":1.7,"adj":-3.6,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 3 días con datos después de la visita; la semana se completa el 8/12.","s":[30.2,23.2,28.4,28.5,24.3,33.3,34.4,26.5,31.5,29.4,27.3,null,null,null,null],"x":[]},{"c":"Casa 93p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-01","nb":7,"na":2,"b":19.57,"a":19.0,"raw":-2.9,"adj":2.4,"conf":"Pendiente","g":"pendiente","fix":"nube","nota":"Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10. Solo 2 días con datos después de la visita; la semana se completa el 9/12.","s":[16.0,21.0,19.0,21.0,20.0,20.0,20.0,20.0,18.0,20.0,null,null,null,null,null],"x":[]},{"c":"Casa 102p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-01","nb":7,"na":2,"b":13.17,"a":12.65,"raw":-4.0,"adj":1.5,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 2 días con datos después de la visita; la semana se completa el 9/12.","s":[9.5,14.7,14.7,14.2,11.6,13.8,13.7,13.0,12.0,13.3,null,null,null,null,null],"x":[]},{"c":"Casa 23p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":14.7,"a":14.0,"raw":-4.8,"adj":0.2,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 1 día con datos después de la visita; la semana se completa el 10/12.","s":[15.6,15.7,14.8,14.1,13.6,15.0,14.1,11.0,14.0,null,null,null,null,null,null],"x":[]},{"c":"Casa 18Ap","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":14.67,"a":14.6,"raw":-0.5,"adj":4.7,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 1 día con datos después de la visita; la semana se completa el 10/12.","s":[16.2,14.3,14.2,14.7,13.4,14.8,15.1,13.4,14.6,null,null,null,null,null,null],"x":[]},{"c":"Casa 55p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":17.57,"a":15.0,"raw":-14.6,"adj":-9.6,"conf":"Pendiente","g":"pendiente","fix":"nube","nota":"Metrum guarda una décima parte de lo que genera este inversor DEYE: la nube de DEYE marca 10 veces más y cuadra con los medidores de la casa. Se usó la lectura de Metrum × 10. Solo 1 día con datos después de la visita; la semana se completa el 10/12.","s":[15.0,13.0,17.0,17.0,24.0,22.0,15.0,11.0,15.0,null,null,null,null,null,null],"x":[]},{"c":"Casa 435p","conj":"Primavera","ciudad":"Turbaco","v":"2026-12-02","nb":7,"na":1,"b":14.9,"a":13.2,"raw":-11.4,"adj":-6.7,"conf":"Pendiente","g":"pendiente","fix":null,"nota":"Solo 1 día con datos después de la visita; la semana se completa el 10/12.","s":[14.8,15.9,14.6,14.7,14.4,15.3,14.6,13.1,13.2,null,null,null,null,null,null],"x":[]}],"lista":[{"v":"2026-11-18","conj":"Abedules","ciudad":"Cali","casas":["Casa 12"]},{"v":"2026-11-18","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 104","Casa 99"]},{"v":"2026-11-19","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 2","Casa 10","Casa 11"]},{"v":"2026-11-20","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 23","Casa 18","Casa 15"]},{"v":"2026-11-23","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 30","Casa 29","Casa 35"]},{"v":"2026-11-24","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 56","Casa 42","Casa 48"]},{"v":"2026-11-25","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 57","Casa 63","Casa 70"]},{"v":"2026-11-26","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 77","Casa 76","Casa 74"]},{"v":"2026-11-27","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 108"]},{"v":"2026-12-02","conj":"Reserva de Pance","ciudad":"Cali","casas":["Casa 111"]},{"v":"2026-12-01","conj":"Portón de la Rivera","ciudad":"Cali","casas":["Casa 18PR"]},{"v":"2026-11-30","conj":"Pance Campestre","ciudad":"Cali","casas":["Casa 48PC"]},{"v":"2026-12-01","conj":"Llanos de Pance","ciudad":"Cali","casas":["Casa 73"]},{"v":"2026-11-30","conj":"Terra","ciudad":"Barranquilla","casas":["Casa 24","Casa 287","Casa 155"]},{"v":"2026-12-01","conj":"Primavera","ciudad":"Turbaco","casas":["Casa 93p","Casa 102p"]},{"v":"2026-12-02","conj":"Primavera","ciudad":"Turbaco","casas":["Casa 23p","Casa 18Ap","Casa 55p","Casa 435p"]}],"deye":[{"c":"Casa 99","conj":"Reserva de Pance","sn":"2412240064","lista":true,"m":1.44,"n":13.88,"b":11.91,"nd":25},{"c":"Casa 111","conj":"Reserva de Pance","sn":"2412240067","lista":true,"m":2.29,"n":22.4,"b":20.41,"nd":25},{"c":"Casa 48PC","conj":"Pance Campestre","sn":"2412240062","lista":true,"m":4.11,"n":4.07,"b":36.91,"nd":25},{"c":"Casa 93p","conj":"Primavera","sn":"2412240074","lista":true,"m":1.92,"n":18.8,"b":16.9,"nd":25},{"c":"Casa 55p","conj":"Primavera","sn":"2605041689","lista":true,"m":1.68,"n":16.36,"b":13.91,"nd":25},{"c":"Casa 230","conj":"Terra","sn":"2605041678","lista":false,"m":1.49,"n":14.29,"b":null,"nd":14},{"c":"Casa 412p","conj":"Primavera","sn":"2605041685","lista":false,"m":1.84,"n":17.8,"b":null,"nd":25},{"c":"Casa 425p","conj":"Primavera","sn":"2605041691","lista":false,"m":2.37,"n":23.24,"b":null,"nd":25},{"c":"Casa 86p","conj":"Primavera","sn":"2605041682","lista":false,"m":1.44,"n":13.81,"b":null,"nd":21}],"th":15,"fac":{"Cali":[0.999,0.999,1.056,0.969,0.923,1.061,1.042,0.926,1.036,0.371,0.966,0.899,1.052,0.878,1.05,1.028,1.052,0.891,1.034,1.108,1.117,0.617,0.905,0.85,0.936],"Barranquilla":[1.039,1.028,1.119,1.058,1.071,0.664,0.961,1.138,1.017,1.059,1.035,1.041,1.171,1.086,1.059,1.03,1.03,1.084,1.012,1.008,1.211,1.14,1.123,1.12,1.123],"Turbaco":[1.101,1.111,1.247,1.228,1.073,0.398,1.033,1.217,0.994,1.185,1.043,1.091,1.165,1.313,1.074,0.978,1.154,1.115,1.135,1.145,1.203,1.171,1.093,1.054,1.087]},"d0":"2026-11-09","corte":"2026-12-03"}</script>
 <script>
 {
 const P=JSON.parse(document.getElementById('data').textContent);
@@ -303,7 +358,7 @@ const ymd=s=>s.split('-').map(Number);
 const toT=s=>{const [y,m,d]=ymd(s);return Date.UTC(y,m-1,d);};
 const dm=t=>{const x=new Date(t);return x.getUTCDate()+'/'+(x.getUTCMonth()+1);};
 const DAY=864e5, tCut=toT(CUT), tD0=toT(D0);
-const CONF={Alta:'confianza alta',Media:'confianza media',Pendiente:'pendiente',Revisar:'a revisar'};
+const CONF={Alta:'confianza alta',Media:'confianza media',Pendiente:'pendiente',Revisar:'no evaluable'};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
 const tip=document.getElementById('tip');
 function showTip(x,y,rows){
@@ -324,6 +379,44 @@ const rowsFor=o=>{
  if(o.nota)r.push({t:o.nota});
  return r;
 };
+const byC=new Map(C.map(o=>[o.c,o])), cardsBy=new Map();
+const x10=()=>el('em','x10','×10');
+function goCard(c){
+ const o=byC.get(c), card=cardsBy.get(c); if(!o||!card)return;
+ const chip=document.querySelector('.chip[data-g="'+o.g+'"]'); if(chip&&chip.getAttribute('aria-pressed')!=='true')chip.click();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+ card.classList.remove('hl');void card.offsetWidth;card.classList.add('hl');
+ card.focus({preventScroll:true});
+}
+
+/* ---------- las 35 casas de la lista ---------- */
+{
+ const ls=document.getElementById('ls');
+ const STC={resultado:'var(--after)',pendiente:'var(--quiet)',revisar:'var(--bad)'};
+ for(const g of P.lista){
+  const r=el('div','lr');r.setAttribute('role','listitem');
+  const t=toT(g.v);
+  const lc=el('div','lc');lc.append(el('b',null,g.conj),el('span',null,g.ciudad+' · '+g.casas.length+(g.casas.length===1?' casa':' casas')));
+  const lp=el('div','lp');
+  for(const c of g.casas){
+   const o=byC.get(c);
+   const b=el('button','pill');b.type='button';
+   const sq=el('i','sq');sq.style.background=STC[o.g];
+   const val=o.g==='resultado'?pct(o.adj):o.g==='pendiente'?'pendiente':'no evaluable';
+   const sp=el('span',o.g!=='resultado'?null:o.adj>=P.th?'up':'v',val);
+   b.append(sq,el('b',null,c.replace(/^Casa /,'')),sp);
+   if(o.fix)b.append(x10());
+   b.setAttribute('aria-label',c+', '+o.conj+', visita '+dm(t)+': '+(o.g==='resultado'?pct(o.adj)+' con clima descontado':val)+(o.fix?', contador DEYE corregido':'')+'. Ver día a día');
+   const rows=rowsFor(o);
+   b.addEventListener('pointermove',e=>atEl(e,rows));b.addEventListener('pointerleave',hideTip);
+   b.addEventListener('focus',()=>focusTip(b,rows));b.addEventListener('blur',hideTip);
+   b.addEventListener('click',()=>goCard(c));
+   lp.append(b);
+  }
+  r.append(el('div','ld',dm(t)),lc,lp);ls.append(r);
+ }
+}
 const atEl=(e,node)=>{if(e&&e.pageX!=null&&e.type!=='focus'){showTip(e.pageX,e.pageY,node);}};
 const focusTip=(target,rows)=>{const b=target.getBoundingClientRect();showTip(b.left+window.scrollX+Math.min(b.width*0.5,260),b.top+window.scrollY+4,rows);};
 
@@ -348,9 +441,10 @@ const focusTip=(target,rows)=>{const b=target.getBoundingClientRect();showTip(b.
  for(const o of R){
   const row=el('div','dr');row.tabIndex=0;row.setAttribute('role','listitem');
   row.setAttribute('aria-label',o.c+': antes '+nf(o.b)+', después '+nf(o.a)+' kWh por día; con clima descontado '+pct(o.adj));
-  const dl=el('div','dl');dl.append(el('b',null,o.c),el('span',null,o.conj+' · '+(o.conf==='Alta'?'conf. alta':'conf. media')));
+  const dl=el('div','dl');const bb=el('b',null,o.c+' · '+dm(toT(o.v)));if(o.fix)bb.append(' ',x10());dl.append(bb,el('span',null,o.conj+' · '+(o.conf==='Alta'?'conf. alta':'conf. media')));
   const d1=el('div','c1 tr'),d2=el('div','c2 tr');
   for(const v of kt){const g=el('i','gl');g.style.left=xk(v)+'%';d1.append(g);}
+  const nb=el('i','nb');nb.style.left=xa(Math.max(lo,-P.th))+'%';nb.style.width=(xa(P.th)-xa(Math.max(lo,-P.th)))+'%';d2.append(nb);
   for(const v of at){const g=el('i',v===0?'z0':'gl');g.style.left=xa(v)+'%';d2.append(g);}
   const up=o.a>=o.b;
   const cn=el('i','cn');cn.style.left=xk(Math.min(o.a,o.b))+'%';cn.style.width=Math.abs(xk(o.a)-xk(o.b))+'%';cn.style.background=up?'var(--after)':'var(--quiet)';cn.style.opacity=up?'.55':'1';
@@ -358,7 +452,7 @@ const focusTip=(target,rows)=>{const b=target.getBoundingClientRect();showTip(b.
   const da=el('i','dot');da.style.left=xk(o.a)+'%';da.style.background='var(--after)';
   d1.append(cn,db1,da);
   const bar=el('i','ab');const z=xa(0),p=xa(o.adj);bar.style.left=Math.min(z,p)+'%';bar.style.width=Math.max(.4,Math.abs(p-z))+'%';
-  bar.style.background=o.adj>=10?'var(--after)':'var(--quiet)';bar.style.borderRadius=o.adj>=0?'0 4px 4px 0':'4px 0 0 4px';
+  bar.style.background=o.adj>=P.th?'var(--after)':'var(--quiet)';bar.style.borderRadius=o.adj>=0?'0 4px 4px 0':'4px 0 0 4px';
   d2.append(bar);
   const av=el('div','av',pct(o.adj));
   row.append(dl,d1,d2,av);
@@ -411,13 +505,13 @@ function spark(svg,o){
 }
 function card(o,withNote){
  const c=el('article','card');c.tabIndex=0;c.dataset.g=o.g;
- const h=el('div','h');h.append(el('b',null,o.c),el('span',null,o.conj+' · '+dm(toT(o.v))));
+ const h=el('div','h');const hb=el('b',null,o.c);if(o.fix)hb.append(' ',x10());h.append(hb,el('span',null,o.conj+' · '+dm(toT(o.v))));
  c.append(h);
  if(o.g==='revisar'){
   const f=el('div','flag');const ic=document.createElementNS(NS,'svg');ic.setAttribute('viewBox','0 0 14 14');ic.setAttribute('aria-hidden','true');
   const pth=document.createElementNS(NS,'path');pth.setAttribute('d','M7 1 L13.5 12.5 H0.5 Z');pth.setAttribute('fill','var(--bad)');
   const ex=document.createElementNS(NS,'path');ex.setAttribute('d','M7 5 V8.6 M7 10.2 V10.8');ex.setAttribute('stroke','#fff');ex.setAttribute('stroke-width','1.6');ex.setAttribute('stroke-linecap','round');
-  ic.append(pth,ex);f.append(ic,document.createTextNode('A revisar'));c.append(f);
+  ic.append(pth,ex);f.append(ic,document.createTextNode('No evaluable'));c.append(f);
  }else{
   if(o.g==='pendiente'){const bg=el('div','big','Pendiente');bg.style.color='var(--muted)';c.append(bg);
    c.append(el('div','cap','parcial con '+o.na+(o.na===1?' día: ':' días: ')+(o.adj!=null?pct(o.adj):'—')+' con clima descontado'));}
@@ -429,19 +523,57 @@ function card(o,withNote){
  c.append(svg);
  c.append(el('div','kv',(o.b!=null?nf(o.b):'—')+' → '+(o.a!=null?nf(o.a):'—')+' kWh/día · '+o.na+' de 7 días después'));
  if(withNote&&o.nota)c.append(el('div','note',o.nota));
+ else if(o.fix)c.append(el('div','note','Generación = lectura de Metrum × 10 (contador DEYE corregido).'));
  const rows=rowsFor(o);c.addEventListener('focus',()=>focusTip(c,rows));c.addEventListener('blur',hideTip);
  spark(svg,o);
  return c;
 }
 {
  const sm=document.getElementById('sm');
- const order=C.filter(o=>o.g!=='revisar').sort((a,b)=>(a.g===b.g?0:a.g==='resultado'?-1:1)||(b.adj??-99)-(a.adj??-99));
- for(const o of order){const c=card(o,o.g==='pendiente');c.hidden=o.g!=='resultado';sm.append(c);}
+ const GO={resultado:0,pendiente:1,revisar:2};
+ const order=[...C].sort((a,b)=>GO[a.g]-GO[b.g]||(b.adj??-99)-(a.adj??-99));
+ for(const o of order){const c=card(o,o.g!=='resultado');c.hidden=o.g!=='resultado';cardsBy.set(o.c,c);sm.append(c);}
  const chips=[...document.querySelectorAll('.chip')];
  for(const b of chips)b.addEventListener('click',()=>{for(const x of chips)x.setAttribute('aria-pressed',String(x===b));
   for(const c of sm.children)c.hidden=c.dataset.g!==b.dataset.g;});
- const rv=document.getElementById('rv');
- for(const o of C.filter(o=>o.g==='revisar'))rv.append(card(o,true));
+}
+
+/* ---------- contador DEYE ---------- */
+{
+ const dz=document.getElementById('dz'); const Z=P.deye;
+ const zmax=Math.ceil(Math.max(...Z.map(o=>Math.max(o.m,o.n,o.b||0)))/10)*10;
+ const xz=v=>v/zmax*100; const zt=[];for(let v=0;v<=zmax;v+=10)zt.push(v);
+ const head=el('div','zr dh');
+ const c1=el('div','c1');c1.append(el('div','ct','kWh/día, promedio del 9/11 al 3/12'));const tk=el('div','ticks');c1.append(tk);
+ const hn=el('div','zn');for(const t of ['Metrum','nube DEYE','medidores'])hn.append(el('span',null,t));
+ head.append(el('div','dl'),c1,hn);dz.append(head);
+ const drawZ=()=>{tk.replaceChildren();const W=tk.clientWidth||300;
+  zt.forEach((v,i)=>{if(W<170&&i%2)return;const sp=el('span',null,String(v));const p=xz(v);sp.style.left=p+'%';sp.style.transform=p<4?'none':p>96?'translateX(-100%)':'translateX(-50%)';tk.append(sp);});};
+ new ResizeObserver(drawZ).observe(tk);
+ let grp=null;
+ for(const o of Z){
+  if(o.lista!==grp){grp=o.lista;dz.append(el('div','zg',o.lista?'En la lista de limpieza':'Otras casas de la flota'));}
+  const row=el('div','zr');row.tabIndex=0;row.setAttribute('role','listitem');
+  const dl=el('div','dl');dl.append(el('b',null,o.c),el('span',null,o.conj),el('span',null,'DEYE '+o.sn));
+  const tr=el('div','c1 tr');
+  for(const v of zt){const g=el('i',v===0?'z0':'gl');g.style.left=xz(v)+'%';tr.append(g);}
+  const hiV=Math.max(o.n,o.b||0);
+  const cn=el('i','cn');cn.style.left=xz(o.m)+'%';cn.style.width=Math.max(0,xz(hiV)-xz(o.m))+'%';cn.style.background='var(--quiet)';tr.append(cn);
+  if(o.b!=null){const ri=el('i','dot ring');ri.style.left=xz(o.b)+'%';tr.append(ri);}
+  const dn=el('i','dot big');dn.style.left=xz(o.n)+'%';dn.style.background='var(--ink)';tr.append(dn);
+  const dmk=el('i','dot sml');dmk.style.left=xz(o.m)+'%';dmk.style.background='var(--bad)';tr.append(dmk);
+  const nm=el('div','zn');
+  const cell=(lab,v)=>{const sp=el('span');sp.append(el('em',null,lab+' '),document.createTextNode(v!=null?nf(v):'—'));return sp;};
+  nm.append(cell('Metrum',o.m),cell('nube DEYE',o.n),cell('medidores',o.b));
+  row.append(dl,tr,nm);
+  row.setAttribute('aria-label',o.c+': Metrum '+nf(o.m)+', nube DEYE '+nf(o.n)+(o.b!=null?', medidores '+nf(o.b):'')+' kWh por día en promedio');
+  const rows=[{c:'t1',t:o.c+' · '+o.conj},{t:'Inversor DEYE '+o.sn},{c:'t3',k:'var(--bad)',t:'Metrum '+nf(o.m,2)+' kWh/día'},{c:'t3',k:'var(--ink)',t:'Nube DEYE '+nf(o.n)+' kWh/día'}];
+  if(o.b!=null)rows.push({c:'t3',t:'Medidores de la casa '+nf(o.b)+' kWh/día'});
+  rows.push({t:'Promedio de '+o.nd+' días con datos'});
+  row.addEventListener('pointermove',e=>atEl(e,rows));row.addEventListener('pointerleave',hideTip);
+  row.addEventListener('focus',()=>focusTip(row,rows));row.addEventListener('blur',hideTip);
+  dz.append(row);
+ }
 }
 
 /* ---------- factor de clima ---------- */
@@ -502,7 +634,7 @@ function card(o,withNote){
   const g=el('div','tlr');g.append(el('div','tlg',city),el('div'));tl.append(g);
   for(const o of L){
    const r=el('div','tlr');r.tabIndex=0;
-   const nm=el('div','n',o.c);if(o.g==='revisar')nm.append(el('em',null,' · revisar'));else if(o.g==='pendiente')nm.append(el('em',null,' · pendiente'));
+   const nm=el('div','n',o.c);if(o.g==='revisar')nm.append(el('em',null,' · no evaluable'));else if(o.g==='pendiente')nm.append(el('em',null,' · pendiente'));
    const tr=el('div','tt');const tv=toT(o.v);
    const bb=el('i');bb.style.left=px(tv-7*DAY)+'%';bb.style.width=(7*cw-0.3)+'%';bb.style.background='var(--before)';bb.style.opacity='.8';tr.append(bb);
    const last=Math.min(tv+7*DAY,tCut);
