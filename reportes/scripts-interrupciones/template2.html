@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny · Interrupciones de red y efectividad del respaldo · 1 jun – 30 nov 2026</title>
+<meta name="claude:search" content="Reporte de O&amp;M que cruza los cortes del medidor de red con las interrupciones del medidor solar en 53 sistemas solares híbridos residenciales, para medir si el respaldo con batería mantuvo la energía en cada casa y cuánto tiempo estuvieron sin energía. Tablero oscuro con indicadores de tiempo, barras apiladas por mes, duración, modelo de inversor y hora, eventos más severos y tabla ordenable por casa con filtros. También conocido como reporte de cortes, confiabilidad del backup o disponibilidad.">
+<style>
+:root{
+  color-scheme:dark;
+  --page:#000; --card:#0f0f0f; --card2:#161616; --line:#262626; --axis:#474747;
+  --ink:#efefef; --ink2:#9c9c9c; --ink3:#6f6f6f;
+  --tot:#0aac23; --blink:#338ced; --part:#fbb315; --none:#dc3c3d; --off:#9887ef; --nd:#454545;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding:32px 24px 64px}
+header h1{font-size:26px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+header .sub{color:var(--ink2);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink2);font-size:12px}
+.filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.filters label{color:var(--ink2);font-size:12px;display:flex;gap:8px;align-items:center}
+select{background:#1b1b1b;color:var(--ink);border:1px solid #333;border-radius:6px;padding:6px 8px;font:inherit;min-height:34px}
+select:focus-visible{outline:2px solid #338ced;outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .l{color:var(--ink2);font-size:12px}
+.kpi .v{font-size:clamp(24px,3vw,30px);font-weight:650;margin-top:4px;letter-spacing:-.01em}
+.kpi .n{color:var(--ink3);font-size:12px;margin-top:2px}
+.kpi.hero{border-color:#1f4d27;background:linear-gradient(180deg,#0c1a0f,#0f0f0f)}
+.kpi.hero .v{color:#53c556}
+.kpi.bad .v{color:#eb6263}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}
+@media(max-width:900px){.c7,.c5,.c6{grid-column:span 12}}
+.card h2{font-size:15px;margin:0 0 2px;font-weight:600}
+.card .d{color:var(--ink2);font-size:12px;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 10px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--ink2);font-size:11px;font-family:inherit}
+svg .val{fill:var(--ink);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.6);max-width:340px;z-index:10;display:none}
+.tip .r{display:flex;justify-content:space-between;gap:16px;color:var(--ink2)}
+.tip .r span:last-child{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #1d1d1d;text-align:left;white-space:nowrap}
+th{color:var(--ink2);font-weight:500;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+th:hover{color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#151515}
+.tbl{max-height:560px;overflow:auto}
+.mini{display:flex;height:10px;width:150px;border-radius:3px;overflow:hidden;gap:1px;background:var(--card)}
+.mini span{display:block;height:100%}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:11.5px;border:1px solid}
+.pill.ok{color:#53c556;border-color:#1f4d27}.pill.w{color:var(--part);border-color:#5a4410}.pill.c{color:#eb6263;border-color:#5a1d1d}.pill.b{color:#6aabf1;border-color:#1b3d66}.pill.v{color:#b3a7f4;border-color:#3b3366}.pill.na{color:var(--ink3);border-color:#2a2a2a}
+.notes{color:var(--ink2);font-size:13px}
+.notes h3{color:var(--ink);font-size:14px;margin:18px 0 6px}
+.notes li{margin:4px 0}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.find div{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blink);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink2)}
+.find div b{color:var(--ink)}
+.find div.c{border-left-color:var(--none)}.find div.w{border-left-color:var(--part)}.find div.o{border-left-color:var(--tot)}.find div.v{border-left-color:var(--off)}
+footer{color:var(--ink3);font-size:12px;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Interrupciones de red y efectividad del respaldo híbrido</h1>
+  <div class="sub">Proyecto Sunny · 53 sistemas solares híbridos en operación · 1 de junio – 30 de noviembre de 2026 (hora Colombia)</div>
+  <div class="chips">
+    <span class="chip">Fuente: telemetría cruda de Metrum (ThingsBoard)</span>
+    <span class="chip">Corte de red: power-off / power-restore del medidor de red</span>
+    <span class="chip">Energía en la casa: power-off / power-restore del medidor solar</span>
+  </div>
+</header>
+
+<div class="filters">
+  <label>Conjunto <select id="fZone"></select></label>
+  <label>Modelo de inversor <select id="fModel"></select></label>
+  <label>Mes <select id="fMonth"></select></label>
+  <span style="color:var(--ink3);font-size:12px" id="fInfo"></span>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <div class="card c12">
+    <h2>Hallazgos principales</h2>
+    <div class="d">Toda la flota, junio a noviembre (no cambian con los filtros)</div>
+    <div class="find" id="find"></div>
+  </div>
+
+  <div class="card c12">
+    <h2>¿Qué percibió la casa en cada corte de red?</h2>
+    <div class="d">Cada corte del medidor de red se cruza con las interrupciones del medidor solar en la misma ventana</div>
+    <div class="legend lg"></div>
+    <div id="chAll"></div>
+  </div>
+
+  <div class="card c7">
+    <h2>Tiempo sin red vs. tiempo sin energía en la casa, por mes</h2>
+    <div class="d">Horas acumuladas por todas las casas (casa-hora). La diferencia es el tiempo que cubrió el respaldo.</div>
+    <div class="legend"><span><i style="background:#5a5a5a"></i>Horas sin red (medidor de red)</span><span><i style="background:var(--none)"></i>Horas sin energía en la casa (medidor solar)</span></div>
+    <div id="chTime"></div>
+  </div>
+  <div class="card c5">
+    <h2>Tiempo de corte cubierto por el respaldo, por mes</h2>
+    <div class="d">1 − (horas sin energía en la casa ÷ horas sin red)</div>
+    <div id="chCovMonth"></div>
+  </div>
+
+  <div class="card c7">
+    <h2>Cortes por mes</h2>
+    <div class="d">Número de cortes de red, apilados según lo que percibió la casa</div>
+    <div class="legend lg"></div>
+    <div id="chMonth"></div>
+  </div>
+  <div class="card c5">
+    <h2>Resultado según duración del corte de red</h2>
+    <div class="d">Proporción de cada resultado (n = cortes)</div>
+    <div class="legend lg"></div>
+    <div id="chDur"></div>
+  </div>
+
+  <div class="card c6">
+    <h2>Duración de cada interrupción vista por el medidor solar, por modelo</h2>
+    <div class="d">Cuánto duró cada apagón en la casa durante un corte de red. Revela el tiempo de transferencia de cada inversor.</div>
+    <div class="legend" id="lgCut"></div>
+    <div id="chCut"></div>
+  </div>
+  <div class="card c6">
+    <h2>Cobertura por conjunto y por modelo</h2>
+    <div class="d">Verde: % del tiempo de corte cubierto. Azul: % de cortes sin ninguna interrupción en la casa.</div>
+    <div class="legend"><span><i style="background:var(--tot)"></i>Tiempo cubierto</span><span><i style="background:var(--blink)"></i>Cortes con respaldo total</span></div>
+    <div id="chZone"></div>
+  </div>
+
+  <div class="card c12">
+    <h2>Hora del día de los cortes de 15 min o más</h2>
+    <div class="d">Cortes largos según lo que percibió la casa</div>
+    <div class="legend lg"></div>
+    <div id="chHour"></div>
+  </div>
+
+  <div class="card c12">
+    <h2>Eventos con más tiempo sin energía en las casas</h2>
+    <div class="d">Cortes simultáneos en un mismo conjunto (inicio dentro de 10 min), ordenados por casa-horas sin energía</div>
+    <div class="tbl" style="max-height:none"><table id="tEv"></table></div>
+  </div>
+
+  <div class="card c12">
+    <h2>Detalle por sistema (53 casas)</h2>
+    <div class="d">Haga clic en un encabezado para ordenar. "Apagones sin corte de red" son interrupciones del medidor solar sin ningún corte del medidor de red: la casa se quedó sin energía por el propio sistema.</div>
+    <div class="legend lg"></div>
+    <div class="tbl"><table id="tH"></table></div>
+  </div>
+
+  <div class="card c12 notes">
+    <h2>Metodología y alcance</h2>
+    <h3>Alcance</h3>
+    <ul>
+      <li><b>53 sistemas en operación</b> = los gateways 1000–1052 de Metrum. Se excluyen los 2 pilotos de Oficina Promigas y 5 casas puestas en servicio entre el 10 de noviembre y el 5 de diciembre (Castellana Real 86, Quintas de la Castellana 37, Las Palmeras 2 y 6, Terra by Kaia 300).</li>
+      <li>Para las casas que entraron en servicio durante el período, solo se cuentan los cortes desde su primer día con datos del medidor de red.</li>
+      <li>Solo se usan los dos medidores de cada casa. No se usa telemetría del inversor.</li>
+    </ul>
+    <h3>Cómo se mide</h3>
+    <ul>
+      <li><b>Corte de red:</b> par de eventos <code>po</code> (power off) → <code>pr</code> (power restore) del <b>medidor de red</b>. Duración = pr − po, con resolución de segundos.</li>
+      <li><b>Energía en la casa:</b> el <b>medidor solar</b> está a la salida del inversor híbrido. Si sigue energizado durante el corte de red, la casa tuvo energía. Si registra su propio po → pr, la casa se quedó sin energía durante ese tiempo.</li>
+      <li><b>Ventana de cruce:</b> desde 1 min antes del inicio del corte de red hasta 2 min después del restablecimiento. Así se incluye el desfase entre relojes de los medidores y la transferencia de regreso a la red. Las ventanas de cortes consecutivos no se solapan, para no contar dos veces el mismo tiempo.</li>
+      <li><b>Horas sin energía en la casa:</b> suma del tiempo que el medidor solar estuvo apagado dentro de cada ventana.</li>
+    </ul>
+    <h3>Clasificación de cada corte de red</h3>
+    <ul>
+      <li><span class="pill ok">Respaldo total</span> el medidor solar no registró ninguna interrupción: la casa no percibió el corte.</li>
+      <li><span class="pill b">Respaldo con parpadeo</span> la casa estuvo 1 minuto o menos sin energía en total, típicamente al pasar a batería o al volver a la red, y el respaldo sostuvo el resto del corte.</li>
+      <li><span class="pill w">Respaldo parcial</span> la casa estuvo más de 1 minuto sin energía, pero menos del 90 % del corte. Por ejemplo, una transferencia lenta (≈ 2,5 min) o una batería que se agotó antes de que volviera la red.</li>
+      <li><span class="pill c">Sin respaldo</span> la casa estuvo sin energía 90 % o más del tiempo del corte, o más tiempo que el propio corte.</li>
+      <li><span class="pill v">Sistema ya apagado</span> el medidor solar ya estaba sin energía más de 5 min antes de que empezara el corte de red (sistema fuera de servicio).</li>
+    </ul>
+    <h3>Limitaciones</h3>
+    <ul>
+      <li>El medidor solar solo indica si hubo tensión a la salida del sistema. No distingue qué circuitos de la casa están respaldados.</li>
+      <li>Los relojes de los dos medidores pueden diferir algunos segundos. Por eso se usa una ventana de tolerancia; un parpadeo pegado al corte podría pertenecer al corte vecino.</li>
+      <li>1 corte quedó sin dato porque el medidor solar no reportó ese día.</li>
+    </ul>
+  </div>
+</div>
+<footer>Generado el 7 de diciembre de 2026 a partir de telemetría cruda de Metrum · Agencia O&amp;M Sunny</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const RAW=__DATA__;     // [gw,casa,zone,model,po,dur_min,dark_min,cls,ev,[solar cut secs]]
+const EXTRA=__EXTRA__;  // [gw,po,dur_min]
+const HOUSES=__HOUSES__;
+const ROWS=RAW.map(r=>({gw:r[0],casa:r[1],zone:r[2],model:r[3],po:r[4],dur:r[5],dark:r[6],cls:r[7],ev:r[8],cuts:r[9],month:r[4].slice(0,7),hour:+r[4].slice(11,13)}));
+const XR=EXTRA.map(e=>({gw:e[0],po:e[1],dur:e[2],month:e[1].slice(0,7)}));
+const CLS=[
+ {k:'total',n:'Respaldo total (sin interrupción)',c:'var(--tot)'},
+ {k:'parpadeo',n:'Respaldo con parpadeo (≤ 1 min)',c:'var(--blink)'},
+ {k:'parcial',n:'Respaldo parcial',c:'var(--part)'},
+ {k:'sin_respaldo',n:'Sin respaldo',c:'var(--none)'},
+ {k:'sistema_off',n:'Sistema ya apagado',c:'var(--off)'},
+ {k:'sin_dato',n:'Sin dato solar',c:'var(--nd)'}];
+const KEYS=CLS.map(x=>x.k);const CMAP=Object.fromEntries(CLS.map(c=>[c.k,c]));
+const MES={'2026-06':'Jun','2026-07':'Jul','2026-08':'Ago','2026-09':'Sep','2026-10':'Oct','2026-11':'Nov'};
+const fmt=(n,d=0)=>n.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(a,b)=>b?(100*a/b):null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none'}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function count(rows){const c={};KEYS.forEach(k=>c[k]=0);rows.forEach(r=>c[r.cls]++);return c}
+function hrs(rows,f){return rows.reduce((s,r)=>s+r[f],0)/60}
+function cov(rows){const v=rows.filter(r=>r.cls!=='sin_dato');const g=hrs(v,'dur');return g?Math.max(0,100*(1-hrs(v,'dark')/g)):null}
+function legendHTML(keys,map){return keys.map(k=>`<span><i style="background:${map[k].c}"></i>${map[k].n}</span>`).join('')}
+function tipCounts(title,c,keys,map,extra=''){const tot=keys.reduce((s,k)=>s+c[k],0);return `<b>${esc(title)}</b>`+keys.filter(k=>c[k]).map(k=>`<div class="r"><span>${map[k].n}</span><span>${fmt(c[k])} · ${tot?fmt(100*c[k]/tot,1):0}%</span></div>`).join('')+extra}
+function barPath(x,y,w,h,r){if(h<=0)return '';r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const s of[1,1.5,2,2.5,3,4,5,6,8,10])if(s*p>=v)return s*p;return 10*p}
+function axes(svg,m,W,ih,nice,f){for(let i=0;i<=4;i++){const v=nice*i/4,y=m.t+ih-ih*v/nice;el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:i?'var(--line)':'var(--axis)'},svg);el('text',{x:m.l-6,y:y+4,'text-anchor':'end'},svg).textContent=f(v)}}
+function hit(svg,a,html){const r=el('rect',Object.assign({fill:'transparent'},a),svg);r.addEventListener('mousemove',e=>showTip(e,html));r.addEventListener('mouseleave',hideTip)}
+
+function vstack(host,cats,data,keys,map,{h=240}={}){
+  host.innerHTML='';const W=host.clientWidth||600,m={l:40,r:8,t:14,b:28};const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);
+  const iw=W-m.l-m.r,ih=h-m.t-m.b;const tot=data.map(c=>keys.reduce((s,k)=>s+c[k],0));const nice=niceMax(Math.max(1,...tot));
+  axes(svg,m,W,ih,nice,v=>fmt(v));const bw=iw/cats.length,w=Math.min(56,bw*0.62);
+  cats.forEach((cat,i)=>{let y=m.t+ih;const x=m.l+bw*i+(bw-w)/2;const segs=keys.filter(k=>data[i][k]>0);
+    segs.forEach((k,j)=>{const hh=ih*data[i][k]/nice;el('path',{d:barPath(x,y-hh,w,Math.max(0,hh-(j?2:0)),j===segs.length-1?4:0),fill:map[k].c},svg);y-=hh});
+    if(cat.label)el('text',{x:x+w/2,y:h-10,'text-anchor':'middle'},svg).textContent=cat.label;
+    if(cat.showTot!==false&&tot[i])el('text',{x:x+w/2,y:m.t+ih-ih*tot[i]/nice-5,'text-anchor':'middle',class:'val'},svg).textContent=fmt(tot[i]);
+    hit(svg,{x:m.l+bw*i,y:m.t,width:bw,height:ih},tipCounts(cat.full||cat.label,data[i],keys,map))});
+}
+function hstack(host,cats,data,keys,map,{rowH=30,labelW=110}={}){
+  host.innerHTML='';const W=host.clientWidth||600,h=cats.length*rowH+8;const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);
+  const iw=Math.max(60,W-labelW-64);
+  cats.forEach((cat,i)=>{const y=i*rowH+4,bh=rowH-12;const tot=keys.reduce((s,k)=>s+data[i][k],0);let x=labelW;
+    el('text',{x:labelW-8,y:y+bh/2+4,'text-anchor':'end'},svg).textContent=cat.label;
+    const segs=keys.filter(k=>data[i][k]>0);
+    segs.forEach((k,j)=>{const w=tot?iw*data[i][k]/tot:0;el('rect',{x:x,y:y,width:Math.max(0,w-(j<segs.length-1?2:0)),height:bh,rx:(j===0||j===segs.length-1)?3:0,fill:map[k].c},svg);
+      if(w>34)el('text',{x:x+w/2-1,y:y+bh/2+4,'text-anchor':'middle',style:`fill:${k==='parcial'?'#0b0b0b':'#fff'};font-size:10.5px`},svg).textContent=Math.round(100*data[i][k]/tot)+'%';x+=w});
+    el('text',{x:labelW+iw+8,y:y+bh/2+4,class:'val'},svg).textContent='n='+fmt(tot);
+    hit(svg,{x:0,y:y-4,width:W,height:rowH},tipCounts(cat.full||cat.label,data[i],keys,map))});
+}
+
+const fZone=document.getElementById('fZone'),fModel=document.getElementById('fModel'),fMonth=document.getElementById('fMonth');
+function opts(sel,vals,all){sel.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(MES[v]||v)}</option>`).join('')}
+opts(fZone,[...new Set(HOUSES.map(h=>h[2]))].sort(),'Todos los conjuntos');
+opts(fModel,[...new Set(HOUSES.map(h=>h[3]).filter(Boolean))].sort(),'Todos los modelos');
+opts(fMonth,Object.keys(MES),'Todo el período');
+[fZone,fModel,fMonth].forEach(s=>s.addEventListener('change',render));
+document.querySelectorAll('.lg').forEach(n=>n.innerHTML=legendHTML(KEYS.filter(k=>k!=='sin_dato'),CMAP));
+
+const CUTB=[['< 20 s',0,20,'#cce3fd'],['20–40 s',20,40,'#84b9f3'],['40–60 s',40,60,'#519ced'],['1–2 min',60,120,'#2370cd'],['2–3 min',120,180,'#1757ac'],['3–10 min',180,600,'#f18a59'],['> 10 min',600,1e12,'#dc3c3d']];
+const CUTMAP=Object.fromEntries(CUTB.map(b=>[b[0],{n:b[0],c:b[3]}]));
+document.getElementById('lgCut').innerHTML=legendHTML(CUTB.map(b=>b[0]),CUTMAP);
+let HROWS=[],SORT={k:'cov',d:1};
+
+function render(){
+  const z=fZone.value,mo=fModel.value,mn=fMonth.value;
+  const H=HOUSES.filter(h=>(!z||h[2]===z)&&(!mo||h[3]===mo));const hs=new Set(H.map(h=>h[0]));
+  const R=ROWS.filter(r=>hs.has(r.gw)&&(!mn||r.month===mn));const X=XR.filter(r=>hs.has(r.gw)&&(!mn||r.month===mn));
+  document.getElementById('fInfo').textContent=`${H.length} sistemas · ${fmt(R.length)} cortes`;
+  const c=count(R);const V=R.filter(r=>r.cls!=='sin_dato');const gh=hrs(V,'dur'),dh=hrs(V,'dark');const cv=cov(R);
+  document.getElementById('kpis').innerHTML=[
+    ['Cortes de red',fmt(R.length),`${fmt(new Set(R.map(r=>r.ev)).size)} eventos · ${H.length} sistemas`],
+    ['Horas sin red (casa-hora)',fmt(gh,0),`${fmt(gh/Math.max(1,H.length),1)} h por casa`],
+    ['Horas sin energía en la casa',fmt(dh,1),`${fmt(dh/Math.max(1,H.length),1)} h por casa`,'bad'],
+    ['Tiempo de corte cubierto',cv==null?'—':fmt(cv,1)+'%',`${fmt(gh-dh,0)} h respaldadas`,'hero'],
+    ['Cortes con respaldo total',fmt(pct(c.total,V.length)||0,1)+'%',`${fmt(c.total)} cortes sin ninguna interrupción`],
+    ['Total + parpadeo ≤ 1 min',fmt(pct(c.total+c.parpadeo,V.length)||0,1)+'%',`${fmt(c.total+c.parpadeo)} cortes`],
+  ].map(k=>`<div class="kpi ${k[3]||''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('');
+
+  const K=KEYS.filter(k=>k!=='sin_dato');
+  hstack(document.getElementById('chAll'),[{label:'Todos los cortes'},{label:'Cortes ≥ 15 min'}],[count(V),count(V.filter(r=>r.dur>=15))],K,CMAP,{rowH:40,labelW:120});
+
+  const months=Object.keys(MES).filter(m=>!mn||m===mn);
+  // time grouped bars
+  {const host=document.getElementById('chTime');host.innerHTML='';const W=host.clientWidth||600,h=250,m={l:44,r:8,t:16,b:28};const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);
+   const iw=W-m.l-m.r,ih=h-m.t-m.b;const d=months.map(mm=>{const L=V.filter(r=>r.month===mm);return[hrs(L,'dur'),hrs(L,'dark')]});
+   const nice=niceMax(Math.max(1,...d.flat()));axes(svg,m,W,ih,nice,v=>fmt(v)+' h');const bw=iw/months.length,w=Math.min(26,bw*0.3);
+   months.forEach((mm,i)=>{const cx=m.l+bw*i+bw/2;[[d[i][0],'#5a5a5a',-w-1],[d[i][1],'var(--none)',1]].forEach(([v,col,off])=>{const hh=ih*v/nice;el('path',{d:barPath(cx+off,m.t+ih-hh,w,hh,4),fill:col},svg);el('text',{x:cx+off+w/2,y:m.t+ih-hh-5,'text-anchor':'middle',class:'val'},svg).textContent=fmt(v,0)});
+     el('text',{x:cx,y:h-10,'text-anchor':'middle'},svg).textContent=MES[mm];
+     hit(svg,{x:m.l+bw*i,y:m.t,width:bw,height:ih},`<b>${MES[mm]} 2026</b><div class="r"><span>Horas sin red</span><span>${fmt(d[i][0],1)} h</span></div><div class="r"><span>Horas sin energía en la casa</span><span>${fmt(d[i][1],1)} h</span></div><div class="r"><span>Tiempo cubierto</span><span>${d[i][0]?fmt(100*(1-d[i][1]/d[i][0]),1)+'%':'—'}</span></div>`)})}
+  // coverage per month
+  {const host=document.getElementById('chCovMonth');host.innerHTML='';const W=host.clientWidth||400,h=250,m={l:40,r:8,t:16,b:28};const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);
+   const iw=W-m.l-m.r,ih=h-m.t-m.b;axes(svg,m,W,ih,100,v=>v+'%');const bw=iw/months.length,w=Math.min(44,bw*.6);
+   months.forEach((mm,i)=>{const L=R.filter(r=>r.month===mm),v=cov(L);const x=m.l+bw*i+(bw-w)/2;
+     if(v!=null){const hh=ih*v/100;el('path',{d:barPath(x,m.t+ih-hh,w,hh,4),fill:'var(--tot)'},svg);el('text',{x:x+w/2,y:m.t+ih-hh-5,'text-anchor':'middle',class:'val'},svg).textContent=fmt(v,0)+'%'}
+     el('text',{x:x+w/2,y:h-10,'text-anchor':'middle'},svg).textContent=MES[mm];
+     hit(svg,{x:m.l+bw*i,y:m.t,width:bw,height:ih},`<b>${MES[mm]} 2026</b><div class="r"><span>Tiempo cubierto</span><span>${v==null?'—':fmt(v,1)+'%'}</span></div><div class="r"><span>Cortes</span><span>${fmt(L.length)}</span></div>`)})}
+
+  vstack(document.getElementById('chMonth'),months.map(mm=>({label:MES[mm],full:MES[mm]+' 2026'})),months.map(mm=>count(V.filter(r=>r.month===mm))),K,CMAP);
+  const B=[['< 1 min',0,1],['1–5 min',1,5],['5–15 min',5,15],['15–60 min',15,60],['1–3 h',60,180],['> 3 h',180,1e9]];
+  hstack(document.getElementById('chDur'),B.map(b=>({label:b[0],full:'Cortes de red de '+b[0]})),B.map(b=>count(V.filter(r=>r.dur>=b[1]&&r.dur<b[2]))),K,CMAP,{labelW:80});
+
+  const models=[...new Set(H.map(h=>h[3]))].filter(Boolean).sort();
+  hstack(document.getElementById('chCut'),models.map(mm=>({label:mm.replace('Livoltek ','Livoltek '),full:mm})),models.map(mm=>{const o={};CUTB.forEach(b=>o[b[0]]=0);V.filter(r=>r.model===mm).forEach(r=>r.cuts.forEach(s=>{const b=CUTB.find(b=>s>=b[1]&&s<b[2]);if(b)o[b[0]]++}));return o}),CUTB.map(b=>b[0]),CUTMAP,{rowH:38,labelW:118});
+
+  vstack(document.getElementById('chHour'),[...Array(24).keys()].map(hh=>({label:hh%2===0?String(hh).padStart(2,'0')+'h':'',full:`${String(hh).padStart(2,'0')}:00–${String(hh).padStart(2,'0')}:59`})),[...Array(24).keys()].map(hh=>count(V.filter(r=>r.dur>=15&&r.hour===hh))),K,CMAP,{h:220});
+
+  // coverage by zone + model
+  {const groups=[...new Set(H.map(h=>h[2]))].sort().map(g=>({label:g,rows:V.filter(r=>r.zone===g)})).concat(models.map(g=>({label:g,rows:V.filter(r=>r.model===g),model:1}))).filter(g=>g.rows.length);
+   const host=document.getElementById('chZone');host.innerHTML='';const W=host.clientWidth||500,rh=34,lw=170;const svg=el('svg',{viewBox:`0 0 ${W} 10`,height:10},host);const iw=Math.max(60,W-lw-50);let yy=0,sep=false;
+   groups.forEach(g=>{if(g.model&&!sep){sep=true;yy+=12;el('line',{x1:0,x2:W,y1:yy-6,y2:yy-6,stroke:'var(--line)'},svg)}
+     const cv=cov(g.rows),ct=count(g.rows),tp=pct(ct.total,g.rows.length);const y=yy;yy+=rh;
+     el('text',{x:lw-8,y:y+15,'text-anchor':'end',style:g.model?'fill:var(--ink)':''},svg).textContent=g.label.length>24?g.label.slice(0,23)+'…':g.label;
+     el('rect',{x:lw,y:y+5,width:iw*cv/100,height:11,rx:3,fill:'var(--tot)'},svg);el('text',{x:lw+iw*cv/100+6,y:y+14,class:'val'},svg).textContent=fmt(cv,0)+'%';
+     el('rect',{x:lw,y:y+18,width:Math.max(1,iw*tp/100),height:7,rx:2,fill:'var(--blink)'},svg);el('text',{x:lw+iw*tp/100+6,y:y+26,style:'font-size:10px'},svg).textContent=fmt(tp,0)+'%';
+     hit(svg,{x:0,y:y,width:W,height:rh},`<b>${esc(g.label)}</b><div class="r"><span>Tiempo de corte cubierto</span><span>${fmt(cv,1)}%</span></div><div class="r"><span>Cortes con respaldo total</span><span>${fmt(tp,1)}%</span></div><div class="r"><span>Horas sin red / sin energía</span><span>${fmt(hrs(g.rows,'dur'),1)} / ${fmt(hrs(g.rows,'dark'),1)} h</span></div><div class="r"><span>Cortes</span><span>${fmt(g.rows.length)}</span></div>`)});
+   svg.setAttribute('viewBox',`0 0 ${W} ${yy+4}`);svg.setAttribute('height',yy+4)}
+
+  // events
+  const EV={};V.forEach(r=>{(EV[r.ev]=EV[r.ev]||[]).push(r)});
+  const evl=Object.values(EV).map(L=>({po:L.map(r=>r.po).sort()[0],zone:L[0].zone,casas:new Set(L.map(r=>r.gw)).size,max:Math.max(...L.map(r=>r.dur)),gh:hrs(L,'dur'),dh:hrs(L,'dark'),c:count(L),names:[...new Set(L.map(r=>r.casa))]})).sort((a,b)=>b.dh-a.dh).slice(0,12);
+  document.getElementById('tEv').innerHTML=`<tr><th>Inicio</th><th>Conjunto</th><th class="num">Casas</th><th class="num">Duración máx.</th><th class="num">Casa-horas sin red</th><th class="num">Casa-horas sin energía</th><th class="num">Cubierto</th><th>Resultado</th></tr>`+
+    evl.map(e=>`<tr><td>${esc(e.po.slice(0,16))}</td><td>${esc(e.zone)}${e.casas===1?' · '+esc(e.names[0]):''}</td><td class="num">${e.casas}</td><td class="num">${durTxt(e.max)}</td><td class="num">${fmt(e.gh,1)}</td><td class="num">${fmt(e.dh,1)}</td><td class="num">${fmt(Math.max(0,100*(1-e.dh/e.gh)),0)}%</td><td>${mini(e.c)}</td></tr>`).join('');
+
+  HROWS=H.map(h=>{const L=V.filter(r=>r.gw===h[0]);const x=X.filter(r=>r.gw===h[0]);return{gw:h[0],casa:h[1],zone:h[2],model:h[3],n:L.length,gh:hrs(L,'dur'),dh:hrs(L,'dark'),cov:cov(L),c:count(L),xn:x.length,xh:hrs(x,'dur')}});
+  drawHouses();
+}
+function durTxt(m){return m<60?fmt(m,0)+' min':fmt(m/60,1)+' h'}
+function mini(c){const t=KEYS.reduce((s,k)=>s+c[k],0);return t?`<div class="mini">`+CLS.filter(x=>c[x.k]).map(x=>`<span title="${x.n}: ${c[x.k]}" style="width:${100*c[x.k]/t}%;background:${x.c}"></span>`).join('')+`</div>`:''}
+const HC=[['casa','Casa'],['zone','Conjunto'],['model','Inversor'],['n','Cortes de red',1],['gh','Horas sin red',1],['dh','Horas sin energía',1],['cov','Tiempo cubierto',1],['total','Total',1],['parpadeo','Parpadeo',1],['parcial','Parcial',1],['sin_respaldo','Sin respaldo',1],['sistema_off','Sistema apagado',1],['xn','Apagones sin corte de red',1],['xh','Horas de esos apagones',1],['mix','Mezcla']];
+function val(r,k){return k in r.c?r.c[k]:r[k]}
+function drawHouses(){
+  const rs=[...HROWS].sort((a,b)=>{let x=val(a,SORT.k),y=val(b,SORT.k);if(x==null)x=SORT.d>0?1e9:-1e9;if(y==null)y=SORT.d>0?1e9:-1e9;return (x>y?1:x<y?-1:0)*SORT.d});
+  const t=document.getElementById('tH');
+  t.innerHTML='<tr>'+HC.map(c=>`<th data-k="${c[0]}" class="${c[2]?'num':''}">${c[1]}${SORT.k===c[0]?(SORT.d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>'+
+   rs.map(r=>{const e=r.cov;const p=e==null?'<span class="pill na">—</span>':e>=95?`<span class="pill ok">✓ ${fmt(e,0)}%</span>`:e>=80?`<span class="pill w">! ${fmt(e,0)}%</span>`:`<span class="pill c">✕ ${fmt(e,0)}%</span>`;
+    return `<tr><td>${esc(r.casa)}</td><td>${esc(r.zone)}</td><td>${esc(r.model)}</td><td class="num">${r.n}</td><td class="num">${fmt(r.gh,1)}</td><td class="num">${fmt(r.dh,1)}</td><td class="num">${p}</td><td class="num">${r.c.total}</td><td class="num">${r.c.parpadeo}</td><td class="num">${r.c.parcial}</td><td class="num">${r.c.sin_respaldo}</td><td class="num">${r.c.sistema_off}</td><td class="num">${r.xn}</td><td class="num">${fmt(r.xh,1)}</td><td>${mini(r.c)}</td></tr>`}).join('');
+  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='mix')return;SORT={k,d:SORT.k===k?-SORT.d:1};drawHouses()});
+}
+// static findings
+(function(){
+  const V=ROWS.filter(r=>r.cls!=='sin_dato');const c=count(V);const gh=hrs(V,'dur'),dh=hrs(V,'dark');
+  const byM=m=>V.filter(r=>r.model===m);const tp=m=>{const L=byM(m);return fmt(100*L.filter(r=>r.cls==='total').length/L.length,0)};
+  const deyeCuts=V.filter(r=>r.model==='Deye SUN-15K').flatMap(r=>r.cuts);const d2040=deyeCuts.filter(s=>s>=20&&s<40).length;
+  const livCuts=V.filter(r=>r.model.startsWith('Livoltek')).flatMap(r=>r.cuts);const l23=livCuts.filter(s=>s>=120&&s<180).length;
+  const long=V.filter(r=>r.dur>=60);const longBad=long.filter(r=>r.cls==='parcial'||r.cls==='sin_respaldo');
+  const xh=hrs(XR,'dur');const xg={};XR.forEach(r=>xg[r.gw]=(xg[r.gw]||0)+r.dur/60);const top=Object.entries(xg).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([g,h])=>{const H=HOUSES.find(x=>x[0]===g);return `${esc(H[1])} (${esc(H[2].toLowerCase())}): ${fmt(h,1)} h`}).join(' · ');
+  const worst=V.slice().sort((a,b)=>b.dark-a.dark)[0];
+  document.getElementById('find').innerHTML=`
+   <div class="o"><b>El respaldo cubrió el ${fmt(100*(1-dh/gh),1)} % del tiempo sin red.</b> Las casas acumularon ${fmt(gh,0)} h sin red y solo ${fmt(dh,0)} h sin energía. En el ${fmt(100*(c.total+c.parpadeo)/V.length,0)} % de los cortes la casa estuvo como máximo 1 minuto sin energía.</div>
+   <div class="w"><b>Solo el ${fmt(100*c.total/V.length,0)} % de los cortes pasó sin que la casa lo notara.</b> En la mayoría hay un parpadeo al transferir. En Deye casi siempre dura 20–40 s (${fmt(d2040)} de ${fmt(deyeCuts.length)} apagones), y por eso solo el ${tp('Deye SUN-15K')} % de sus cortes es "total", contra ${tp('Livoltek HP3-10K')}–${tp('Livoltek HP3-15K')} % en Livoltek. En Livoltek hay ${fmt(l23)} transferencias lentas de 2–3 min.</div>
+   <div class="c"><b>En los cortes largos el respaldo no siempre alcanza.</b> ${fmt(longBad.length)} de ${fmt(long.length)} cortes de más de 1 h dejaron la casa sin energía parte o todo el tiempo. El caso más largo fue ${esc(worst.casa)} (${esc(worst.zone.toLowerCase())}) el ${esc(worst.po.slice(0,10))}: ${fmt(worst.dark/60,1)} h sin energía.</div>
+   <div class="v"><b>${fmt(XR.length)} apagones del medidor solar sin ningún corte de red</b> (${fmt(xh,0)} h). La casa se quedó sin energía por el propio sistema, no por la red. Se concentran en ${top}.</div>`;
+})();
+render();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+}
+</script>
+</body>
+</html>

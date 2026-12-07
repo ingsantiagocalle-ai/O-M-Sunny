@@ -12,3 +12,15 @@ Ejecutar en una carpeta de trabajo (los JSON intermedios no se versionan):
 5. `build.py` – inserta los datos en `template.html` y escribe el HTML.
 
 El rango de fechas está fijado en los scripts (1-jun a 7-dic 2026); ajústelo en `S`/`E`.
+
+## Método vigente: cruce medidor de red vs. medidor solar (desde 7-dic-2026)
+
+Solo usa los dos medidores de cada casa (sin telemetría del inversor):
+
+1. `step1.py`, `step2.py` (igual que arriba) y `step_solar.py` – eventos `po`/`pr` del medidor solar.
+2. `meters.py` – cruza cada corte del medidor de red con las interrupciones del medidor solar
+   (ventana −1 min / +2 min, sin solapes) y clasifica: total, parpadeo ≤ 1 min, parcial,
+   sin respaldo, sistema ya apagado. Usa `rows2.json` del método anterior solo para la etiqueta de modelo.
+3. `build2.py` – genera el HTML desde `template2.html`.
+
+`analyze.py`, `final.py`, `agg.py`, `build.py` y `template.html` son el método anterior (telemetría del inversor).
