@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny · Interrupciones de red y efectividad del respaldo · 1 jun – 7 dic 2026</title>
+<style>
+:root{
+  color-scheme:dark;
+  --page:#000; --card:#0f0f0f; --card2:#161616; --line:#262626; --axis:#474747;
+  --ink:#efefef; --ink2:#9c9c9c; --ink3:#6f6f6f;
+  --ok:#0aac23; --crit:#dc3c3d; --warn:#fbb315; --brief:#6e6e6e; --nd:#454545;
+  --accent:#338ced;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding:32px 24px 64px}
+header h1{font-size:26px;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+header .sub{color:var(--ink2);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink2);font-size:12px}
+.filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:24px 0 8px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.filters label{color:var(--ink2);font-size:12px;display:flex;gap:8px;align-items:center}
+select{background:#1b1b1b;color:var(--ink);border:1px solid #333;border-radius:6px;padding:5px 8px;font:inherit}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .l{color:var(--ink2);font-size:12px}
+.kpi .v{font-size:30px;font-weight:650;margin-top:4px;letter-spacing:-.01em}
+.kpi .n{color:var(--ink3);font-size:12px;margin-top:2px}
+.kpi.hero{border-color:#1f4d27;background:linear-gradient(180deg,#0c1a0f,#0f0f0f)}
+.kpi.hero .v{color:#53c556}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}
+@media(max-width:900px){.c7,.c5,.c6{grid-column:span 12}}
+.card h2{font-size:15px;margin:0 0 2px;font-weight:600}
+.card .d{color:var(--ink2);font-size:12px;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 10px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--ink2);font-size:11px;font-family:inherit}
+svg .val{fill:var(--ink);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.6);max-width:320px;z-index:10;display:none}
+.tip b{font-weight:600}
+.tip .r{display:flex;justify-content:space-between;gap:16px;color:var(--ink2)}
+.tip .r span:last-child{color:var(--ink);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #1d1d1d;text-align:left;white-space:nowrap}
+th{color:var(--ink2);font-weight:500;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+th:hover{color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#151515}
+.tbl{max-height:560px;overflow:auto}
+.mini{display:flex;height:10px;width:160px;border-radius:3px;overflow:hidden;gap:1px;background:var(--card)}
+.mini span{display:block;height:100%}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:11.5px;border:1px solid}
+.pill.ok{color:#53c556;border-color:#1f4d27}.pill.w{color:var(--warn);border-color:#5a4410}.pill.c{color:#eb6263;border-color:#5a1d1d}.pill.na{color:var(--ink3);border-color:#2a2a2a}
+.notes{color:var(--ink2);font-size:13px}
+.notes h3{color:var(--ink);font-size:14px;margin:18px 0 6px}
+.notes li{margin:4px 0}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.find div{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink2)}
+.find div b{color:var(--ink)}
+.find div.c{border-left-color:var(--crit)}.find div.w{border-left-color:var(--warn)}.find div.o{border-left-color:var(--ok)}
+footer{color:var(--ink3);font-size:12px;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Interrupciones de red y efectividad del respaldo híbrido</h1>
+  <div class="sub">Proyecto Sunny · 53 sistemas solares híbridos en operación · 1 de junio – 7 de diciembre de 2026 (hora Colombia)</div>
+  <div class="chips">
+    <span class="chip">Fuente: telemetría cruda de Metrum (ThingsBoard)</span>
+    <span class="chip">Cortes: eventos power-off / power-restore del medidor de red</span>
+    <span class="chip">Respaldo: tensión de red vs. salida EPS del inversor (muestreo ≈1 min)</span>
+  </div>
+</header>
+
+<div class="filters">
+  <label>Conjunto <select id="fZone"></select></label>
+  <label>Modelo de inversor <select id="fModel"></select></label>
+  <label>Mes <select id="fMonth"></select></label>
+  <span style="color:var(--ink3);font-size:12px" id="fInfo"></span>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <div class="card c12">
+    <h2>Hallazgos principales</h2>
+    <div class="d">Calculados sobre toda la flota y todo el período (no cambian con los filtros)</div>
+    <div class="find" id="find"></div>
+  </div>
+
+  <div class="card c12">
+    <h2>¿Qué pasó en cada corte?</h2>
+    <div class="d">Clasificación de cada interrupción registrada por el medidor de red de cada casa</div>
+    <div class="legend" id="lgAll"></div>
+    <div id="chAll"></div>
+  </div>
+
+  <div class="card c7">
+    <h2>Cortes por mes</h2>
+    <div class="d">Número de interrupciones por casa, apiladas por resultado del respaldo</div>
+    <div class="legend lg"></div>
+    <div id="chMonth"></div>
+  </div>
+  <div class="card c5">
+    <h2>Efectividad verificada por mes</h2>
+    <div class="d">Respaldo efectivo ÷ (efectivo + agotado). La etiqueta inferior es el número de cortes verificables.</div>
+    <div id="chEffMonth"></div>
+  </div>
+
+  <div class="card c6">
+    <h2>Resultado según duración del corte</h2>
+    <div class="d">Proporción de cada resultado por rango de duración (n = cortes)</div>
+    <div class="legend lg"></div>
+    <div id="chDur"></div>
+  </div>
+  <div class="card c6">
+    <h2>Estado de carga (SOC) al iniciar el corte</h2>
+    <div class="d">Solo cortes verificables. Los respaldos agotados empiezan con la batería en su reserva de descarga.</div>
+    <div class="legend lg2"></div>
+    <div id="chSoc"></div>
+  </div>
+
+  <div class="card c6">
+    <h2>Hora del día en que inicia el corte</h2>
+    <div class="d">Cortes verificables. Los agotamientos se concentran en la madrugada, cuando la batería ya se descargó durante la noche.</div>
+    <div class="legend lg2"></div>
+    <div id="chHour"></div>
+  </div>
+  <div class="card c6">
+    <h2>Efectividad por conjunto y por modelo</h2>
+    <div class="d">Efectividad verificada; la barra gris clara indica la efectividad conservadora (incluye cortes sin verificar)</div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Verificada</span><span><i style="background:#2c6b36"></i>Conservadora</span></div>
+    <div id="chZone"></div>
+  </div>
+
+  <div class="card c12">
+    <h2>Eventos de red más severos</h2>
+    <div class="d">Cortes simultáneos en un mismo conjunto (inicio dentro de 10 min), ordenados por casa-horas de interrupción</div>
+    <div class="tbl" style="max-height:none"><table id="tEv"></table></div>
+  </div>
+
+  <div class="card c12">
+    <h2>Detalle por sistema (53 casas)</h2>
+    <div class="d">Haga clic en un encabezado para ordenar. La barra muestra la mezcla de resultados de cada casa.</div>
+    <div class="legend lg"></div>
+    <div class="tbl"><table id="tH"></table></div>
+  </div>
+
+  <div class="card c12 notes">
+    <h2>Metodología y alcance</h2>
+    <h3>Alcance</h3>
+    <ul>
+      <li><b>53 sistemas en operación</b> = los gateways 1000–1052 de Metrum. Se excluyen los 2 pilotos de Oficina Promigas y 5 casas puestas en servicio en las últimas dos semanas (Castellana Real 86, Quintas de la Castellana 37, Las Palmeras 2 y 6, Terra by Kaia 300).</li>
+      <li>Para las casas que entraron en servicio durante el período, solo se cuentan los cortes desde su primer día con datos del medidor de red.</li>
+    </ul>
+    <h3>Detección del corte</h3>
+    <ul>
+      <li>Cada corte es un par de eventos <code>po</code> (power off) → <code>pr</code> (power restore) registrados por el <b>medidor de red</b> de la casa, con resolución de segundos. Duración = pr − po.</li>
+      <li>Un <b>evento de red</b> agrupa los cortes de un mismo conjunto que inician con menos de 10 minutos de diferencia.</li>
+    </ul>
+    <h3>Clasificación del respaldo</h3>
+    <ul>
+      <li><span class="pill ok">Respaldo efectivo</span> durante el corte el inversor reporta red &lt; 20 V en sus tres fases y salida EPS/carga ≥ 90 V: las cargas siguieron alimentadas desde la batería y el PV.</li>
+      <li><span class="pill c">Respaldo agotado</span> la telemetría se pierde durante el corte (o deja de reportar más de 20 min antes del restablecimiento) con la batería en ≤ 25 % de SOC. La batería llegó a su reserva y el sistema dejó de respaldar.</li>
+      <li><span class="pill w">Sin verificar</span> corte de 15 min o más en que el inversor y el gateway pierden comunicación teniendo batería disponible (SOC &gt; 25 %). Puede ser una caída del sistema o solo del enlace de datos; requiere confirmación en campo.</li>
+      <li><span class="pill na">Corte breve no observable</span> corte de menos de 15 min sin ninguna muestra del inversor dentro de la ventana y sin pérdida de comunicación. No hay evidencia ni de falla ni de éxito.</li>
+      <li><span class="pill na">Inversor sin datos</span> el inversor no reportaba telemetría en las 2 h previas al corte (equipo fuera de línea), o el inversor siguió viendo tensión de red durante el corte del medidor (9 casos).</li>
+      <li><b>Efectividad verificada</b> = efectivo ÷ (efectivo + agotado). <b>Efectividad conservadora</b> = efectivo ÷ (efectivo + agotado + sin verificar).</li>
+    </ul>
+    <h3>Limitaciones</h3>
+    <ul>
+      <li>No se encontró ningún caso con red caída y salida EPS en 0 V mientras el inversor seguía reportando. Las fallas de respaldo solo se ven como pérdida de telemetría, y por eso se usa el SOC para separar "agotado" de "sin verificar".</li>
+      <li>Los cortes de menos de 1 min (la mayoría) rara vez coinciden con una muestra del inversor, así que no se pueden verificar con telemetría.</li>
+      <li>El umbral de SOC de 25 % responde a la reserva de descarga observada (15–20 %) en los equipos de la flota. Si el equipo de O&amp;M define otro criterio, la clasificación puede recalcularse.</li>
+    </ul>
+  </div>
+</div>
+<footer>Generado el 7 de diciembre de 2026 a partir de telemetría cruda de Metrum · Agencia O&amp;M Sunny</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const RAW=__DATA__;           // [gw,casa,zone,model,po,dur_min,soc0,cls,ev]
+const HOUSES=__HOUSES__;      // [gw,casa,zone,model]
+const ROWS=RAW.map(r=>({gw:r[0],casa:r[1],zone:r[2],model:r[3],po:r[4],dur:r[5],soc:r[6],cls:r[7],ev:r[8],month:r[4].slice(0,7),hour:+r[4].slice(11,13)}));
+const CLS=[
+ {k:'efectivo',n:'Respaldo efectivo',c:'var(--ok)'},
+ {k:'agotado',n:'Respaldo agotado (batería en reserva)',c:'var(--crit)'},
+ {k:'sin_verif',n:'Sin verificar (pérdida de comunicación)',c:'var(--warn)'},
+ {k:'breve',n:'Corte breve no observable',c:'var(--brief)'},
+ {k:'nd',n:'Inversor sin datos',c:'var(--nd)'}];
+const CMAP=Object.fromEntries(CLS.map(c=>[c.k,c]));
+const MES={'2026-06':'Jun','2026-07':'Jul','2026-08':'Ago','2026-09':'Sep','2026-10':'Oct','2026-11':'Nov','2026-12':'Dic*'};
+const fmt=(n,d=0)=>n.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(a,b)=>b?(100*a/b):null;
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none'}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function count(rows){const c={};CLS.forEach(x=>c[x.k]=0);rows.forEach(r=>c[r.cls]++);return c}
+function legend(node,keys){node.innerHTML=keys.map(k=>`<span><i style="background:${CMAP[k].c}"></i>${CMAP[k].n}</span>`).join('')}
+function tipCounts(title,c,keys,extra=''){const tot=keys.reduce((s,k)=>s+c[k],0);return `<b>${title}</b>`+keys.map(k=>`<div class="r"><span>${CMAP[k].n}</span><span>${fmt(c[k])} · ${tot?fmt(100*c[k]/tot,1):0}%</span></div>`).join('')+extra}
+
+// vertical stacked bars
+function vstack(host,cats,data,keys,{h=240,pct100=false}={}){
+  host.innerHTML='';const W=host.clientWidth||600,m={l:40,r:8,t:10,b:28};const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);
+  const iw=W-m.l-m.r,ih=h-m.t-m.b;const tot=data.map(c=>keys.reduce((s,k)=>s+c[k],0));
+  const max=pct100?100:Math.max(1,...tot);const nice=pct100?100:niceMax(max);
+  for(let i=0;i<=4;i++){const v=nice*i/4,y=m.t+ih-ih*v/nice;el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:i?'var(--line)':'var(--axis)'},svg);el('text',{x:m.l-6,y:y+4,'text-anchor':'end'},svg).textContent=pct100?v+'%':fmt(v)}
+  const bw=iw/cats.length,w=Math.min(56,bw*0.62);
+  cats.forEach((cat,i)=>{let y=m.t+ih;const x=m.l+bw*i+(bw-w)/2;const segs=keys.filter(k=>data[i][k]>0);
+    segs.forEach((k,j)=>{const v=pct100?(tot[i]?100*data[i][k]/tot[i]:0):data[i][k];const hh=ih*v/nice;const top=j===segs.length-1;
+      const r=el('path',{d:barPath(x,y-hh,w,Math.max(0,hh-(j?2:0)),top?4:0),fill:CMAP[k].c},svg);y-=hh});
+    el('text',{x:x+w/2,y:h-10,'text-anchor':'middle'},svg).textContent=cat.label;
+    if(!pct100&&tot[i])el('text',{x:x+w/2,y:m.t+ih-ih*tot[i]/nice-5,'text-anchor':'middle',class:'val'},svg).textContent=fmt(tot[i]);
+    const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(e,tipCounts(cat.full||cat.label,data[i],keys,cat.extra||'')));hit.addEventListener('mouseleave',hideTip)});
+}
+function barPath(x,y,w,h,r){if(h<=0)return '';r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const s of[1,1.5,2,2.5,3,4,5,6,8,10])if(s*p>=v)return s*p;return 10*p}
+
+// horizontal 100% stacked bars
+function hstack(host,cats,data,keys,{rowH=30,labelW=110}={}){
+  host.innerHTML='';const W=host.clientWidth||600,h=cats.length*rowH+20;const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);
+  const iw=W-labelW-54;
+  cats.forEach((cat,i)=>{const y=i*rowH+4,bh=rowH-12;const tot=keys.reduce((s,k)=>s+data[i][k],0);let x=labelW;
+    el('text',{x:labelW-8,y:y+bh/2+4,'text-anchor':'end'},svg).textContent=cat.label;
+    const segs=keys.filter(k=>data[i][k]>0);
+    segs.forEach((k,j)=>{const w=tot?iw*data[i][k]/tot:0;const r=el('rect',{x:x,y:y,width:Math.max(0,w-(j<segs.length-1?2:0)),height:bh,rx:j===0||j===segs.length-1?3:0,fill:CMAP[k].c},svg);
+      if(w>34)el('text',{x:x+w/2-1,y:y+bh/2+4,'text-anchor':'middle',style:`fill:${k==='sin_verif'?'#0b0b0b':'#fff'};font-size:10.5px`},svg).textContent=Math.round(100*data[i][k]/tot)+'%';x+=w});
+    el('text',{x:labelW+iw+8,y:y+bh/2+4,class:'val'},svg).textContent='n='+fmt(tot);
+    const hit=el('rect',{x:0,y:y-4,width:W,height:rowH,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(e,tipCounts(cat.full||cat.label,data[i],keys)));hit.addEventListener('mouseleave',hideTip)});
+}
+
+const fZone=document.getElementById('fZone'),fModel=document.getElementById('fModel'),fMonth=document.getElementById('fMonth');
+function opts(sel,vals,all){sel.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${v}">${MES[v]?MES[v].replace('*',''):v}</option>`).join('')}
+opts(fZone,[...new Set(HOUSES.map(h=>h[2]))].sort(),'Todos los conjuntos');
+opts(fModel,[...new Set(HOUSES.map(h=>h[3]).filter(Boolean))].sort(),'Todos los modelos');
+opts(fMonth,Object.keys(MES),'Todo el período');
+[fZone,fModel,fMonth].forEach(s=>s.addEventListener('change',render));
+
+function render(){
+  const z=fZone.value,mo=fModel.value,mn=fMonth.value;
+  const H=HOUSES.filter(h=>(!z||h[2]===z)&&(!mo||h[3]===mo));const hs=new Set(H.map(h=>h[0]));
+  const R=ROWS.filter(r=>hs.has(r.gw)&&(!mn||r.month===mn));
+  document.getElementById('fInfo').textContent=`${H.length} sistemas · ${fmt(R.length)} cortes`;
+  const c=count(R);const ver=c.efectivo+c.agotado;const hrs=R.reduce((s,r)=>s+r.dur,0)/60;
+  const evs=new Set(R.map(r=>r.ev)).size;
+  const effV=pct(c.efectivo,ver),effC=pct(c.efectivo,ver+c.sin_verif);
+  const hEff=R.filter(r=>r.cls==='efectivo').reduce((s,r)=>s+r.dur,0)/60;
+  document.getElementById('kpis').innerHTML=[
+    ['Sistemas en alcance',fmt(H.length),'gateways 1000–1052'],
+    ['Cortes registrados',fmt(R.length),`${fmt(evs)} eventos de red`],
+    ['Horas de corte (casa-hora)',fmt(hrs,0),`${fmt(hrs/Math.max(1,H.length),1)} h por casa`],
+    ['Efectividad verificada',effV==null?'—':fmt(effV,1)+'%',`${fmt(c.efectivo)} de ${fmt(ver)} cortes verificables`,'hero'],
+    ['Efectividad conservadora',effC==null?'—':fmt(effC,1)+'%','incluye cortes sin verificar como no efectivos'],
+    ['Horas respaldadas verificadas',fmt(hEff,0),`${fmt(pct(hEff,hrs)||0,0)}% del tiempo total sin red`],
+  ].map(k=>`<div class="kpi ${k[3]||''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('');
+
+  const ALL=CLS.map(x=>x.k),V=['efectivo','agotado'];
+  legend(document.getElementById('lgAll'),ALL);document.querySelectorAll('.lg').forEach(n=>legend(n,ALL));document.querySelectorAll('.lg2').forEach(n=>legend(n,V));
+  hstack(document.getElementById('chAll'),[{label:'Todos los cortes'},{label:'Cortes ≥ 15 min'}],[c,count(R.filter(r=>r.dur>=15))],ALL,{rowH:40,labelW:120});
+
+  const months=Object.keys(MES).filter(m=>!mn||m===mn);
+  const md=months.map(m=>count(R.filter(r=>r.month===m)));
+  vstack(document.getElementById('chMonth'),months.map(m=>({label:MES[m],full:MES[m].replace('*',' (1–7)')+' 2026'})),md,ALL);
+
+  // eff per month (single series)
+  const host=document.getElementById('chEffMonth');host.innerHTML='';const W=host.clientWidth||400,h=240,m={l:40,r:8,t:16,b:40};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,height:h},host);const iw=W-m.l-m.r,ih=h-m.t-m.b;
+  for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:i?'var(--line)':'var(--axis)'},svg);el('text',{x:m.l-6,y:y+4,'text-anchor':'end'},svg).textContent=(i*25)+'%'}
+  const bw=iw/months.length,w=Math.min(44,bw*.6);
+  months.forEach((mm,i)=>{const d=md[i],n=d.efectivo+d.agotado,v=pct(d.efectivo,n);const x=m.l+bw*i+(bw-w)/2;
+    if(v!=null){const hh=ih*v/100;el('path',{d:barPath(x,m.t+ih-hh,w,hh,4),fill:'var(--ok)'},svg);el('text',{x:x+w/2,y:m.t+ih-hh-5,'text-anchor':'middle',class:'val'},svg).textContent=fmt(v,0)+'%'}
+    el('text',{x:x+w/2,y:h-24,'text-anchor':'middle'},svg).textContent=MES[mm];
+    el('text',{x:x+w/2,y:h-9,'text-anchor':'middle',style:'fill:var(--ink3);font-size:10px'},svg).textContent='n='+n;
+    const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(e,`<b>${MES[mm].replace('*',' (1–7)')}</b><div class="r"><span>Efectividad verificada</span><span>${v==null?'—':fmt(v,1)+'%'}</span></div><div class="r"><span>Efectivos</span><span>${d.efectivo}</span></div><div class="r"><span>Agotados</span><span>${d.agotado}</span></div><div class="r"><span>Sin verificar</span><span>${d.sin_verif}</span></div>`));hit.addEventListener('mouseleave',hideTip)});
+
+  const B=[['< 1 min',0,1],['1–5 min',1,5],['5–15 min',5,15],['15–60 min',15,60],['1–3 h',60,180],['> 3 h',180,1e9]];
+  hstack(document.getElementById('chDur'),B.map(b=>({label:b[0],full:'Cortes de '+b[0]})),B.map(b=>count(R.filter(r=>r.dur>=b[1]&&r.dur<b[2]))),ALL);
+
+  const S=[['0–25 %',-1,25],['25–50 %',25,50],['50–75 %',50,75],['75–100 %',75,101]];
+  const RV=R.filter(r=>V.includes(r.cls)&&r.soc!=null);
+  hstack(document.getElementById('chSoc'),S.map(s=>({label:'SOC '+s[0],full:'SOC al inicio '+s[0]})),S.map(s=>count(RV.filter(r=>r.soc>s[1]&&r.soc<=s[2]))),V);
+
+  const hours=[...Array(24).keys()];
+  vstack(document.getElementById('chHour'),hours.map(hh=>({label:hh%3===0?String(hh).padStart(2,'0'):'',full:`${String(hh).padStart(2,'0')}:00–${String(hh).padStart(2,'0')}:59`})),hours.map(hh=>count(R.filter(r=>V.includes(r.cls)&&r.hour===hh))),V,{h:220});
+
+  // zone + model effectiveness
+  const groups=[...new Set(H.map(h=>h[2]))].map(zz=>({label:zz,rows:R.filter(r=>r.zone===zz)})).concat([...new Set(H.map(h=>h[3]))].filter(Boolean).map(mm=>({label:mm,rows:R.filter(r=>r.model===mm),model:1})));
+  const zh=document.getElementById('chZone');zh.innerHTML='';const ZW=zh.clientWidth||500,rh=24,lw=170;const gr=groups.filter(g=>g.rows.length);const zH=gr.length*rh+30;
+  const zs=el('svg',{viewBox:`0 0 ${ZW} ${zH}`,height:zH},zh);const ziw=ZW-lw-60;let yy=0;let sep=false;
+  gr.forEach((g,i)=>{if(g.model&&!sep){sep=true;yy+=14;el('line',{x1:0,x2:ZW,y1:yy-7,y2:yy-7,stroke:'var(--line)'},zs)}
+    const cc=count(g.rows),vv=cc.efectivo+cc.agotado,ev=pct(cc.efectivo,vv),ec=pct(cc.efectivo,vv+cc.sin_verif);const y=yy;yy+=rh;
+    el('text',{x:lw-8,y:y+14,'text-anchor':'end',style:g.model?'fill:var(--ink)':''},zs).textContent=g.label.length>24?g.label.slice(0,23)+'…':g.label;
+    if(ev!=null){el('rect',{x:lw,y:y+3,width:ziw*ev/100,height:14,rx:3,fill:'var(--ok)'},zs);el('rect',{x:lw,y:y+3,width:ziw*ec/100,height:14,rx:3,fill:'#2c6b36'},zs);
+      el('text',{x:lw+ziw*ev/100+6,y:y+14,class:'val'},zs).textContent=fmt(ev,0)+'%'}
+    else el('text',{x:lw+4,y:y+14,style:'fill:var(--ink3)'},zs).textContent='sin cortes verificables';
+    const hit=el('rect',{x:0,y:y,width:ZW,height:rh,fill:'transparent'},zs);
+    hit.addEventListener('mousemove',e=>showTip(e,`<b>${g.label}</b><div class="r"><span>Efectividad verificada</span><span>${ev==null?'—':fmt(ev,1)+'%'}</span></div><div class="r"><span>Efectividad conservadora</span><span>${ec==null?'—':fmt(ec,1)+'%'}</span></div><div class="r"><span>Cortes totales</span><span>${fmt(g.rows.length)}</span></div><div class="r"><span>Efectivos / agotados / sin verif.</span><span>${cc.efectivo} / ${cc.agotado} / ${cc.sin_verif}</span></div>`));hit.addEventListener('mouseleave',hideTip)});
+  zs.setAttribute('viewBox',`0 0 ${ZW} ${yy+6}`);zs.setAttribute('height',yy+6);
+
+  // events table
+  const EV={};R.forEach(r=>{(EV[r.ev]=EV[r.ev]||[]).push(r)});
+  const evl=Object.values(EV).map(L=>{const cc=count(L);return{po:L.map(r=>r.po).sort()[0],zone:L[0].zone,casas:new Set(L.map(r=>r.gw)).size,max:Math.max(...L.map(r=>r.dur)),ch:L.reduce((s,r)=>s+r.dur,0)/60,c:cc}}).sort((a,b)=>b.ch-a.ch).slice(0,12);
+  document.getElementById('tEv').innerHTML=`<tr><th>Inicio</th><th>Conjunto</th><th class="num">Casas afectadas</th><th class="num">Duración máx.</th><th class="num">Casa-horas</th><th class="num">Efectivo</th><th class="num">Agotado</th><th class="num">Sin verificar</th><th>Resultado</th></tr>`+
+   evl.map(e=>`<tr><td>${e.po.slice(0,16)}</td><td>${e.zone}</td><td class="num">${e.casas}</td><td class="num">${durTxt(e.max)}</td><td class="num">${fmt(e.ch,1)}</td><td class="num">${e.c.efectivo}</td><td class="num">${e.c.agotado}</td><td class="num">${e.c.sin_verif}</td><td>${mini(e.c)}</td></tr>`).join('');
+
+  // houses table
+  HROWS=H.map(h=>{const L=R.filter(r=>r.gw===h[0]);const cc=count(L);const vv=cc.efectivo+cc.agotado;const socs=L.filter(r=>r.soc!=null).map(r=>r.soc);
+    return{gw:h[0],casa:h[1],zone:h[2],model:h[3],n:L.length,hrs:L.reduce((s,r)=>s+r.dur,0)/60,c:cc,ev:pct(cc.efectivo,vv),soc:socs.length?socs.reduce((a,b)=>a+b,0)/socs.length:null,low:socs.length?100*socs.filter(s=>s<=25).length/socs.length:null}});
+  drawHouses();
+}
+function durTxt(m){return m<60?fmt(m,0)+' min':fmt(m/60,1)+' h'}
+function mini(c){const t=CLS.reduce((s,x)=>s+c[x.k],0);return `<div class="mini">`+CLS.filter(x=>c[x.k]).map(x=>`<span title="${x.n}: ${c[x.k]}" style="width:${100*c[x.k]/t}%;background:${x.c}"></span>`).join('')+`</div>`}
+let HROWS=[],SORT={k:'ev',d:1};
+const HC=[['casa','Casa'],['zone','Conjunto'],['model','Inversor'],['n','Cortes',1],['hrs','Horas sin red',1],['efectivo','Efectivo',1],['agotado','Agotado',1],['sin_verif','Sin verificar',1],['ev','Efectividad verificada',1],['soc','SOC medio al corte',1],['low','% cortes con SOC ≤ 25 %',1],['mix','Mezcla']];
+function val(r,k){return k in r.c?r.c[k]:r[k]}
+function drawHouses(){
+  const rs=[...HROWS].sort((a,b)=>{let x=val(a,SORT.k),y=val(b,SORT.k);if(x==null)x=SORT.d>0?1e9:-1e9;if(y==null)y=SORT.d>0?1e9:-1e9;return (x>y?1:x<y?-1:0)*SORT.d});
+  const t=document.getElementById('tH');
+  t.innerHTML='<tr>'+HC.map(c=>`<th data-k="${c[0]}" class="${c[2]?'num':''}">${c[1]}${SORT.k===c[0]?(SORT.d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>'+
+   rs.map(r=>{const e=r.ev;const p=e==null?'<span class="pill na">—</span>':e>=95?`<span class="pill ok">✓ ${fmt(e,0)}%</span>`:e>=85?`<span class="pill w">! ${fmt(e,0)}%</span>`:`<span class="pill c">✕ ${fmt(e,0)}%</span>`;
+    return `<tr><td>${r.casa}</td><td>${r.zone}</td><td>${r.model}</td><td class="num">${r.n}</td><td class="num">${fmt(r.hrs,1)}</td><td class="num">${r.c.efectivo}</td><td class="num">${r.c.agotado}</td><td class="num">${r.c.sin_verif}</td><td class="num">${p}</td><td class="num">${r.soc==null?'—':fmt(r.soc,0)+'%'}</td><td class="num">${r.low==null?'—':fmt(r.low,0)+'%'}</td><td>${r.n?mini(r.c):''}</td></tr>`}).join('');
+  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='mix')return;SORT={k,d:SORT.k===k?-SORT.d:1};drawHouses()});
+}
+// static findings over full data
+(function(){
+  const c=count(ROWS),ver=c.efectivo+c.agotado;
+  const ag=ROWS.filter(r=>r.cls==='agotado');const agLow=ag.filter(r=>r.soc!=null&&r.soc<=25).length;
+  const agNight=ag.filter(r=>r.hour<7||r.hour>=19).length;
+  const dec=ROWS.filter(r=>r.po.startsWith('2026-12-04 05:1')&&r.zone==='RESERVAS DE PANCE');const decAg=dec.filter(r=>r.cls==='agotado').length;
+  const short=ROWS.filter(r=>r.dur<1).length;
+  const sv=ROWS.filter(r=>r.cls==='sin_verif');const svH={};sv.forEach(r=>svH[r.casa+' ('+r.zone+')']=(svH[r.casa+' ('+r.zone+')']||0)+1);
+  const top=Object.entries(svH).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>`${x[0]}: ${x[1]}`).join(' · ');
+  document.getElementById('find').innerHTML=`
+   <div class="o"><b>El respaldo funciona cuando hay batería.</b> En ${fmt(c.efectivo)} de ${fmt(ver)} cortes verificables (${fmt(100*c.efectivo/ver,1)}%) las cargas siguieron alimentadas. Ninguna muestra mostró la red caída con la salida EPS sin tensión mientras el inversor reportaba.</div>
+   <div class="c"><b>Las ${ag.length} fallas son batería agotada en su reserva.</b> ${agLow} de ${ag.length} empezaron con SOC ≤ 25 % y ${agNight} ocurrieron de noche o en la madrugada. El 4-dic a las 05:15, ${decAg} de las ${new Set(dec.map(r=>r.gw)).size} casas de Reservas de Pance se quedaron sin respaldo en un corte de 3,3 h.</div>
+   <div class="w"><b>${sv.length} cortes largos sin verificar</b> por pérdida de comunicación con la batería disponible. Se concentran en pocas casas, lo que apunta a un problema local (gateway o router fuera del circuito respaldado, o disparo del EPS): ${top}.</div>
+   <div><b>La mayoría de los cortes son microcortes.</b> ${fmt(short)} de ${fmt(ROWS.length)} cortes (${fmt(100*short/ROWS.length,0)}%) duraron menos de 1 minuto y no se pueden verificar con telemetría de ≈1 min. Terra by Kaia y Pance Campestre / Llanos de Pance registran la mayor frecuencia.</div>`;
+})();
+render();addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(render,150)});
+</script>
+</body>
+</html>
