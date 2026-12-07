@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunny · Interrupciones de red y efectividad del respaldo · 1 jun – 7 dic 2026</title>
+<title>Sunny · Interrupciones de red y efectividad del respaldo · 1 jun – 30 nov 2026</title>
 <meta name="claude:search" content="Reporte de O&amp;M sobre interrupciones de la red eléctrica y la efectividad del respaldo con batería de 53 sistemas solares híbridos residenciales. Tablero oscuro con indicadores, barras apiladas por mes, duración, estado de carga y hora del día, eventos de red más severos y una tabla ordenable por casa, con filtros por conjunto, modelo de inversor y mes. También conocido como reporte de cortes, disponibilidad o confiabilidad del backup.">
 <style>
 :root{
@@ -70,7 +70,7 @@ footer{color:var(--ink3);font-size:12px;margin-top:32px}
 <div class="wrap">
 <header>
   <h1>Interrupciones de red y efectividad del respaldo híbrido</h1>
-  <div class="sub">Proyecto Sunny · 53 sistemas solares híbridos en operación · 1 de junio – 7 de diciembre de 2026 (hora Colombia)</div>
+  <div class="sub">Proyecto Sunny · 53 sistemas solares híbridos en operación · 1 de junio – 30 de noviembre de 2026 (hora Colombia)</div>
   <div class="chips">
     <span class="chip">Fuente: telemetría cruda de Metrum (ThingsBoard)</span>
     <span class="chip">Cortes: eventos power-off / power-restore del medidor de red</span>
@@ -156,7 +156,7 @@ footer{color:var(--ink3);font-size:12px;margin-top:32px}
     <h2>Metodología y alcance</h2>
     <h3>Alcance</h3>
     <ul>
-      <li><b>53 sistemas en operación</b> = los gateways 1000–1052 de Metrum. Se excluyen los 2 pilotos de Oficina Promigas y 5 casas puestas en servicio en las últimas dos semanas (Castellana Real 86, Quintas de la Castellana 37, Las Palmeras 2 y 6, Terra by Kaia 300).</li>
+      <li><b>53 sistemas en operación</b> = los gateways 1000–1052 de Metrum. Se excluyen los 2 pilotos de Oficina Promigas y 5 casas puestas en servicio entre el 10 de noviembre y el 5 de diciembre (Castellana Real 86, Quintas de la Castellana 37, Las Palmeras 2 y 6, Terra by Kaia 300).</li>
       <li>Para las casas que entraron en servicio durante el período, solo se cuentan los cortes desde su primer día con datos del medidor de red.</li>
     </ul>
     <h3>Detección del corte</h3>
@@ -196,7 +196,7 @@ const CLS=[
  {k:'breve',n:'Corte breve no observable',c:'var(--brief)'},
  {k:'nd',n:'Inversor sin datos',c:'var(--nd)'}];
 const CMAP=Object.fromEntries(CLS.map(c=>[c.k,c]));
-const MES={'2026-06':'Jun','2026-07':'Jul','2026-08':'Ago','2026-09':'Sep','2026-10':'Oct','2026-11':'Nov','2026-12':'Dic*'};
+const MES={'2026-06':'Jun','2026-07':'Jul','2026-08':'Ago','2026-09':'Sep','2026-10':'Oct','2026-11':'Nov'};
 const fmt=(n,d=0)=>n.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(a,b)=>b?(100*a/b):null;
 const tip=document.getElementById('tip');
@@ -338,13 +338,13 @@ function drawHouses(){
   const c=count(ROWS),ver=c.efectivo+c.agotado;
   const ag=ROWS.filter(r=>r.cls==='agotado');const agLow=ag.filter(r=>r.soc!=null&&r.soc<=25).length;
   const agNight=ag.filter(r=>r.hour<7||r.hour>=19).length;
-  const dec=ROWS.filter(r=>r.po.startsWith('2026-12-04 05:1')&&r.zone==='RESERVAS DE PANCE');const decAg=dec.filter(r=>r.cls==='agotado').length;
+  const EG={};ROWS.forEach(r=>{(EG[r.ev]=EG[r.ev]||[]).push(r)});const worst=Object.values(EG).sort((a,b)=>b.filter(r=>r.cls==='agotado').length-a.filter(r=>r.cls==='agotado').length)[0]||[];const wAg=worst.filter(r=>r.cls==='agotado').length;const wN=new Set(worst.map(r=>r.gw)).size;const wD=worst.length?Math.max(...worst.map(r=>r.dur)):0;const wDate=worst.length?worst[0].po:'';const MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const short=ROWS.filter(r=>r.dur<1).length;
   const sv=ROWS.filter(r=>r.cls==='sin_verif');const svH={};sv.forEach(r=>svH[r.casa+' ('+r.zone+')']=(svH[r.casa+' ('+r.zone+')']||0)+1);
   const top=Object.entries(svH).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>`${x[0]}: ${x[1]}`).join(' · ');
   document.getElementById('find').innerHTML=`
    <div class="o"><b>El respaldo funciona cuando hay batería.</b> En ${fmt(c.efectivo)} de ${fmt(ver)} cortes verificables (${fmt(100*c.efectivo/ver,1)}%) las cargas siguieron alimentadas. Ninguna muestra mostró la red caída con la salida EPS sin tensión mientras el inversor reportaba.</div>
-   <div class="c"><b>Las ${ag.length} fallas son batería agotada en su reserva.</b> ${agLow} de ${ag.length} empezaron con SOC ≤ 25 % y ${agNight} ocurrieron de noche o en la madrugada. El 4-dic a las 05:15, ${decAg} de las ${new Set(dec.map(r=>r.gw)).size} casas de Reservas de Pance se quedaron sin respaldo en un corte de 3,3 h.</div>
+   <div class="c"><b>Las ${ag.length} fallas son batería agotada en su reserva.</b> ${agLow} de ${ag.length} empezaron con SOC ≤ 25 % y ${agNight} ocurrieron de noche o en la madrugada. El peor evento fue el ${+wDate.slice(8,10)}-${MN[+wDate.slice(5,7)-1]} a las ${wDate.slice(11,16)}: ${wAg} de las ${wN} casas de ${worst[0]?worst[0].zone.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):''} se quedaron sin respaldo en un corte de hasta ${fmt(wD/60,1)} h.</div>
    <div class="w"><b>${sv.length} cortes largos sin verificar</b> por pérdida de comunicación con la batería disponible. Se concentran en pocas casas, lo que apunta a un problema local (gateway o router fuera del circuito respaldado, o disparo del EPS): ${top}.</div>
    <div><b>La mayoría de los cortes son microcortes.</b> ${fmt(short)} de ${fmt(ROWS.length)} cortes (${fmt(100*short/ROWS.length,0)}%) duraron menos de 1 minuto y no se pueden verificar con telemetría de ≈1 min. Terra by Kaia y Pance Campestre / Llanos de Pance registran la mayor frecuencia.</div>`;
 })();
