@@ -1,7 +1,7 @@
 # Arquitectura eléctrica de los sistemas Sunny (SSFV + BESS residencial)
 
-Síntesis propia de cuatro documentos que el usuario compartió el 2026-12-16. No se copian los PDF
-(el manual de Metrum prohíbe almacenarlo; los demás son documentos de proyecto). Fuentes:
+Síntesis propia de cuatro documentos que el usuario compartió el 2026-12-16. Los originales están en
+`documentos-fuente/` (guardados a pedido del usuario; ver `documentos-fuente/LEEME.md` sobre su uso). Fuentes:
 
 | Sigla | Documento | Qué aporta |
 |---|---|---|

@@ -1226,8 +1226,10 @@ equipo fuera de línea, una normal) y construir el adaptador Livoltek.
 
 ## Apéndice C — Arquitectura eléctrica de los sistemas Sunny (documentos del usuario, dic-2026)
 
-Notas propias (resúmenes, no copias de los PDF) en `references/arquitectura/`. Léelas antes de
-explicar cómo fluye la energía, de interpretar un hueco de medida o de leer un unifilar:
+Notas propias (resúmenes) en `references/arquitectura/`; los PDF originales están en
+`references/arquitectura/documentos-fuente/` (ver su `LEEME.md` sobre el aviso de derechos de autor del manual de
+Metrum). Lee las notas antes de explicar cómo fluye la energía, de interpretar un hueco de medida o de leer un unifilar, y
+abre el PDF solo para verificar un dato:
 
 | Archivo | Contenido |
 |---|---|
