@@ -1242,8 +1242,9 @@ Hechos que cambian cómo se interpreta el resto de la skill:
   `AI_solar − AI_red` y la generación sale del inversor. En A.1, `powerAI` del medidor solar es **potencia entregada a
   las cargas**, no «generación AC».
 - Las variables eléctricas del inversor en Metrum son las del **puerto de respaldo**, no las de PV ni las de red.
-- Un ATS por contactor (K1) en bypass **saca el consumo de ambos medidores**; trátalo como hueco de medida, no como
-  caída de consumo (hipótesis, ver la nota de arquitectura).
+- Con el contactor K1 cerrado el consumo **sale de ambos medidores**; trátalo como hueco de medida, no como caída de
+  consumo (hipótesis). En el diseño K1 **no está enclavado** con la salida del inversor y su mando sale de la red: no lo
+  presentes como bypass por falla del inversor sin confirmarlo (ver la nota de arquitectura, §4).
 - Los equipos documentados de la Casa 23 son Livoltek: no traslades a ellos las claves ni los signos de batería de
   Deye (Casa 10) sin verificarlos con telemetría real.
 

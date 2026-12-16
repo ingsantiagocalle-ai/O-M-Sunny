@@ -90,14 +90,31 @@ relé **R1** de mínima tensión (220 V, set 180 V), contactos R1 NC / R1 NA / K
 **K1 NA → piloto rojo (red)** y **K1 NC → piloto verde (sistema solar)**. K1 es el enlace entre Barra 1 y Barra 2: cerrado,
 la red alimenta al cliente **sin pasar por el inversor**.
 
-Lectura probable: K1 abierto = cliente alimentado por el inversor (verde); K1 cerrado = bypass directo de red (rojo);
-K2 retrasa 5 min la vuelta al inversor. El propósito según el PPT es mantener continuidad cuando el inversor falla.
+**Qué se lee con seguridad en los dibujos [D]:**
+- La bobina de K1 se energiza si R1 NC **o** K2 NC están cerrados. K2 se energiza por R1 NA y, al cumplir 5 min, abre K2 NC:
+  K1 se mantiene 5 min después de que R1 se activa y luego suelta.
+- En el esquema de conexión (ESQ), el mando se toma de L1 y L2 de la **acometida**, antes de la Barra 1, y pasa por el
+  contacto 15-16 del relé vigilante. La referencia de tensión de R1 sale de la **Barra común**, o sea del lado red.
+- Consecuencia: K1 solo puede cerrar si hay red, y R1 no ve la falla del inversor. Con esta lectura el circuito no es un
+  bypass por falla del inversor ni por pérdida de red.
+- **No hay enclavamiento** entre K1 y la salida del inversor. La Barra 2 recibe también la salida del inversor por QSOLAR,
+  un breaker manual sin contactos auxiliares, y ningún contacto de K1 actúa sobre esa salida ni al revés. Si K1 cierra con el
+  inversor alimentando el puerto LOAD, red e inversor quedan en paralelo en la Barra 2 sin garantía de sincronismo.
 
-**No cuadra del todo [?]:** R1 aparece conectado a la barra común, es decir al lado red, y un relé de red no detecta una
-falla del inversor. Confirmar con el diseñador qué señal vigila R1 y qué pasa con las dos fuentes durante los 5 min.
+**Para enclavar [I, práctica general, no está en los documentos]:** un elemento de maniobra en la salida del inversor
+(contactor o breaker motorizado con auxiliares); enclavamiento eléctrico cruzado con NC auxiliares (K1 ↔ ese elemento), con el
+temporizador como espera entre abrir y cerrar; enclavamiento mecánico entre ambos si el fabricante ofrece el kit; o un
+conmutador de transferencia de dos posiciones que sustituya a K1 y QSOLAR. Para que cubra la falla del inversor, R1 tendría
+que sensar la Barra 2 y el mando no depender solo de la red. Antes de cambiar nada, confirmar con el diseñador y con Livoltek
+si el puerto de respaldo admite conectarse a la red. Para mantenimiento: abrir QRED, QSOLAR y el breaker de mando de K1,
+candadear y comprobar ausencia de tensión en ambos lados.
+
+**Propósito [?]:** el PPT dice que el ATS cubre la continuidad cuando falla el inversor, pero el circuito dibujado no lo
+logra tal como está. Confirmar con el diseñador cuándo debe cerrar K1 y por qué R1 mide en el lado red.
+
 Implicación **[I]** para O&M: con K1 cerrado el consumo del cliente **no pasa por el Medidor Red ni por el Medidor Solar**
-(el bypass sale de la Barra 1, aguas arriba de ambos), así que Metrum subestima consumo e importación mientras el ATS esté
-en bypass. Un ATS activado debería leerse como hueco de medida, no como caída de consumo.
+(el enlace sale de la Barra 1, aguas arriba de ambos), así que Metrum subestima consumo e importación mientras K1 esté
+cerrado. Un K1 activado debería leerse como hueco de medida, no como caída de consumo.
 
 SKILL.md ya cita un «circuito de permiso de cierre del ATS (Node-RED/MQTT + ESP32)» como ejemplo: puede ser una variante
 anterior o distinta de este esquema por contactor y temporizador. No hay documento que diga qué casas llevan cada una.
@@ -112,12 +129,14 @@ separado. Para la Casa 10 (Deye) no hay unifilar, pero la arquitectura en serie 
 
 - Medidor «solar»: de «inferido» a documentado (ACCESO Fig. 3).
 - Tablero: ya hay unifilar real (Casa 23, Livoltek); falta uno de una casa Deye.
-- ATS: confirmado como contactor + temporizador en el diseño de la Casa 23, con un posible hueco de medida.
+- ATS: confirmado como contactor + temporizador en el diseño de la Casa 23, con un posible hueco de medida. Su lectura
+  como «bypass por falla del inversor» no está respaldada por el esquema (ver §4).
 - Tensión de la Casa 23: 220 V 3F+N, 60 Hz (127/220 V), coherente con ~122 V fase-neutro citado en A.13.
 
 ## 7. Preguntas abiertas
 
-1. ¿Qué vigila exactamente R1 y qué pasa con las dos fuentes durante la espera de 5 min? (diseñador)
+1. ¿Cuándo debe cerrar K1 y por qué R1 mide en el lado red y el mando sale de la acometida? ¿Se prevé enclavarlo con la
+   salida del inversor? (diseñador y Livoltek)
 2. ¿Qué casas llevan ATS por contactor, cuáles otro esquema y cuáles ninguno?
 3. ¿Qué mide el `CenergyAE` del inversor Livoltek (generación PV o energía entregada al puerto de respaldo)?
 4. ¿Cómo llega a Metrum la telemetría del inversor (RS-485 al Pulsar o nube del fabricante)? El Pulsar «habilita las
