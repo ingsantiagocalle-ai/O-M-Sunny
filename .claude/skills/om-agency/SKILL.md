@@ -1224,6 +1224,29 @@ red; residuo de potencia constante ≈ 180 W sin explicar. Detalle y pendientes 
 `validacion-casa10-2026-10.md`. **Falta** validar en 2-3 casas más (otro modelo `0_5411_1`, un
 equipo fuera de línea, una normal) y construir el adaptador Livoltek.
 
+## Apéndice C — Arquitectura eléctrica de los sistemas Sunny (documentos del usuario, dic-2026)
+
+Notas propias (resúmenes, no copias de los PDF) en `references/arquitectura/`. Léelas antes de
+explicar cómo fluye la energía, de interpretar un hueco de medida o de leer un unifilar:
+
+| Archivo | Contenido |
+|---|---|
+| `references/arquitectura/arquitectura-electrica-sunny.md` | Arquitectura «inversor en serie» (in-line) frente a «en paralelo», punto de servicio Metrum, topología de barras, ATS por contactor, implicaciones para la medida, preguntas abiertas |
+| `references/arquitectura/casa-23-prado-verde-primavera.md` | Ficha de diseño de la Casa 23 (Livoltek HP3-10KL2 + BHF-S10, 5 × 595 Wp): equipos, calibres, protecciones y rotulado |
+| `references/arquitectura/metrum-acceso-manual.md` | Manual ACCESO de Metrum: jerarquía, frecuencias de reporte, recuperación de lecturas, alarmas de medidores e inversores con severidad, corte y reconexión |
+
+Hechos que cambian cómo se interpreta el resto de la skill:
+
+- **El Medidor Solar está aguas abajo del puerto de respaldo (LOAD/EPS) del inversor**: mide lo que el inversor entrega
+  al cliente (PV + batería + red que pasa por él), no la generación. Por eso A.6 deriva el consumo con
+  `AI_solar − AI_red` y la generación sale del inversor. En A.1, `powerAI` del medidor solar es **potencia entregada a
+  las cargas**, no «generación AC».
+- Las variables eléctricas del inversor en Metrum son las del **puerto de respaldo**, no las de PV ni las de red.
+- Un ATS por contactor (K1) en bypass **saca el consumo de ambos medidores**; trátalo como hueco de medida, no como
+  caída de consumo (hipótesis, ver la nota de arquitectura).
+- Los equipos documentados de la Casa 23 son Livoltek: no traslades a ellos las claves ni los signos de batería de
+  Deye (Casa 10) sin verificarlos con telemetría real.
+
 ## Notas
 
 - Responde al usuario en su propio idioma; mantén la estructura y el rigor de cada
