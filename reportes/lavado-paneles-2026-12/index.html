@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impacto del lavado de paneles</title>
+<meta name="claude:search" content="Reporte gráfico de O&amp;M que mide el efecto del lavado de paneles solares en 36 casas, comparando seis días antes y seis después. Muestra la ganancia de energía y de potencia pico ajustadas por clima y la energía perdida por recorte con batería llena. Fondo negro, barras por casa, gráfico de dispersión y tabla completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0c0c0c;--line:#262626;--ink:#efefef;--mut:#9c9c9c;--pos:#338ced;--neg:#e76624;--gray:#5a5a5a;--band:#1a1a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+h1{font:700 clamp(30px,5vw,50px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 16px;max-width:22ch}
+h2{font:700 clamp(22px,3vw,30px)/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.meta{color:var(--mut);font-size:14px}
+.lead{font-size:18px;max-width:68ch}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.k b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.k span{color:var(--mut);font-size:14px}
+.hero{margin-top:28px;display:grid;gap:14px}
+.hb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.hb .t{font-size:15px}
+.hb .bar{height:44px;border-radius:0 6px 6px 0;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:18px;white-space:nowrap;color:#000}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:10px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:3px}
+.r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px;padding:2px 0;cursor:default}
+.r:hover{background:#111}
+.r .n{white-space:nowrap}
+.r .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.trk{position:relative;height:16px}
+.trk .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.trk .nb{position:absolute;top:0;bottom:0;background:var(--band)}
+.trk .b{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.stk{display:flex;height:16px;gap:2px}
+.stk div{border-radius:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:32px;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.c p{font-size:15px;margin:0 0 6px}
+.c .lab{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-bottom:8px;border:1px solid}
+.tag.red{color:#ff8a8a;border-color:#6b2a2a}.tag.yel{color:#f2c14e;border-color:#5c4a17}.tag.grn{color:#6fd389;border-color:#1f5530}
+svg text{fill:var(--mut);font:12px Inter,sans-serif}
+#sc{width:100%;height:380px;display:block}
+.tip{position:fixed;pointer-events:none;background:#161616;border:1px solid #333;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;z-index:10;display:none;max-width:260px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:500;position:sticky;top:0;background:var(--bg)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+.scroll{overflow-x:auto;max-height:640px}
+ol{padding-left:1.3em;margin:0}ol li{margin-bottom:10px;max-width:80ch}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.hb{grid-template-columns:1fr}.r{grid-template-columns:5.4em minmax(0,1fr) 4.6em;gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<p class="meta">O&amp;M · Lavado de paneles 18/11 – 11/12/2026 · 36 casas en Cali, Barranquilla y Turbaco · Datos: Metrum y DeyeCloud</p>
+<h1>El lavado aportó cerca del 2 %; la batería llena se lleva el 14 %</h1>
+<p class="lead">La limpieza mejoró los paneles en pocas casas. La pérdida mayor está en el recorte: los sistemas no exportan y, con la batería llena, el inversor baja la generación al nivel del consumo.</p>
+<div class="kpis">
+<div class="k"><b id="k1"></b><span>Ganancia de energía tras el lavado, ajustada por clima (6 días antes vs 6 después)</span></div>
+<div class="k"><b id="k2"></b><span>Mejora mediana de la potencia FV pico, sin efecto de recorte</span></div>
+<div class="k"><b id="k3"></b><span>Casas con mejora clara del pico (más de +5 %)</span></div>
+<div class="k"><b id="k4" class="neg"></b><span>Energía perdida por recorte con batería llena, últimos 30 días</span></div>
+</div>
+<div class="hero" id="hero"></div>
+</div></header>
+
+<section id="pico"><div class="w">
+<h2>Solo 7 de 34 casas mejoraron más allá del ruido</h2>
+<p>Potencia FV pico entre 10:00 y 14:00, en los momentos con batería por debajo del 95 %: promedio de los 3 días más despejados de cada ventana, ajustado con casas de control de la misma ciudad. La franja gris (±5 %) es el margen de ruido del método.</p>
+<div class="legend"><span><i style="background:var(--pos)"></i>Mejora</span><span><i style="background:var(--neg)"></i>Baja</span><span><i style="background:var(--band);outline:1px solid #333"></i>Ruido ±5 %</span></div>
+<div class="rows" id="peakbars"></div>
+<p class="meta" style="margin-top:12px">Casas 104 y 446p sin dato: antes del lavado la batería estuvo llena más del 97 % del mediodía.</p>
+</div></section>
+
+<section id="disp"><div class="w">
+<h2>La mayor parte de la ganancia de energía no vino de la limpieza</h2>
+<p>Cada punto es una casa. Si el lavado explicara la ganancia de energía, los puntos estarían sobre la diagonal. Las casas arriba a la izquierda ganaron energía sin mejorar el pico: la ganancia vino de menos recorte o de más consumo.</p>
+<div class="legend"><span><i style="background:var(--pos);border-radius:50%"></i>Inversor Livoltek</span><span><i style="background:var(--neg);border-radius:50%"></i>Inversor DEYE</span><span>- - - Mismo % en pico y energía</span></div>
+<svg id="sc" role="img" aria-label="Dispersión de ganancia de pico contra ganancia de energía por casa"></svg>
+<p class="meta">Casa 446p no se grafica: su energía subió +186 % porque antes la batería estuvo llena el 97 % del mediodía, no por la limpieza.</p>
+</div></section>
+
+<section id="recorte"><div class="w">
+<h2>El recorte se lleva 105 kWh al día en estas 36 casas</h2>
+<p>Generación real y energía recortada, promedio diario del 17/11 al 16/12. El recorte se estima solo en los momentos con batería a 95 % o más: lo que la casa habría producido con el sol de ese momento menos lo que produjo.</p>
+<div class="legend"><span><i style="background:var(--pos)"></i>Generación real</span><span><i style="background:var(--neg)"></i>Recortada</span></div>
+<div class="rows" id="curtbars"></div>
+</div></section>
+
+<section id="hallazgos"><div class="w">
+<h2>Hallazgos que cambian las cifras de la flota</h2>
+<div class="cards">
+<div class="c"><span class="tag red">Datos</span><h3>Generación dividida por 10</h3><p>En 10 inversores DEYE, Metrum muestra la generación diaria dividida por 10 frente a DeyeCloud: Casas 99, 111, 55p, 93p, 230, 412p, 425p, 37, 86p y 86 CR. En Casa 48PC el error está en el contador del propio inversor.</p><p class="lab">Impacto: esas casas parecían averiadas (1–5 kWh/día) y generan 14–45 kWh/día. Los reportes de flota subestiman su generación.</p></div>
+<div class="c"><span class="tag yel">Equipo</span><h3>Casas 10 y 11: suciedad real</h3><p>Su potencia pico subió +12,8 % y +20,7 % con el lavado.</p><p class="lab">Impacto: candidatas a una frecuencia de lavado mayor; revisar la fuente de polvo cerca.</p></div>
+<div class="c"><span class="tag yel">Operación</span><h3>Casa 446p cambió de régimen</h3><p>Pasó de 4,7 a 15,4 kWh/día. Antes del lavado tenía la batería llena el 97 % del mediodía; después, el 27 %.</p><p class="lab">Impacto: algo distinto al lavado cambió el consumo o la configuración. Confirmar con el técnico.</p></div>
+<div class="c"><span class="tag yel">Datos</span><h3>Casa 104: contador inconsistente</h3><p>La potencia FV integrada da 10,2 kWh/día y el contador de Metrum, 3,7.</p><p class="lab">Impacto: su ganancia de energía (+44 %) no es confiable. Revisar el contador.</p></div>
+</div>
+</div></section>
+
+<section id="acciones"><div class="w">
+<h2>Acciones recomendadas</h2>
+<ol>
+<li><b>Corregir la escala de generación</b> de los 10 inversores DEYE en Metrum y del contador de Casa 48PC. <span class="meta">Responsable: integración Metrum · Plazo: esta semana</span></li>
+<li><b>Revisar la configuración de exportación y de carga</b> en las casas con más recorte (Casas 10, 76, 155, 99, 15, 12 y 48PC). Si la regulación lo permite, habilitar excedentes o desplazar cargas al mediodía. <span class="meta">Responsable: ingeniería O&amp;M · Plazo: 2 semanas</span></li>
+<li><b>Lavar por condición, no por calendario:</b> usar la potencia pico ajustada por clima para decidir el próximo lavado. Priorizar Casas 10 y 11. <span class="meta">Responsable: planeación de mantenimiento · Plazo: próximo ciclo</span></li>
+<li><b>Confirmar en campo</b> qué se cambió en Casa 446p y revisar el contador de Casa 104. <span class="meta">Responsable: técnico de zona · Plazo: próxima visita</span></li>
+</ol>
+</div></section>
+
+<section id="tabla"><div class="w">
+<h2>Detalle por casa</h2>
+<p class="meta">Energía en kWh/día, corregida en las casas con error de escala. Pico en W. "Llena" = % del tiempo de 10:00 a 14:00 con batería a 95 % o más.</p>
+<div class="scroll"><table id="tb"><thead><tr><th>Casa</th><th>Conjunto</th><th>Lavado</th><th>Energía antes</th><th>Después</th><th>Energía aj. %</th><th>Pico antes</th><th>Después</th><th>Pico aj. %</th><th>Llena antes</th><th>Llena después</th><th>Gen. 30 d</th><th>Recorte</th><th>Recorte %</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer><div class="w">
+<p><b>Método.</b> Energía: contador diario del inversor (cierre a las 00:00), promedio de 6 días antes y 6 después; el día del lavado no entra. Clima: mediana de las casas de la misma ciudad que no se lavaron en esa ventana de 13 días. Pico FV: Metrum (Livoltek, cada 15 min) y DeyeCloud (DEYE, cada 5 min). Recorte: techo por horario (percentil 90 sin recorte) por índice de sol de las casas sin recorte en ese cuarto de hora.</p>
+<p><b>Limitaciones.</b> Sin irradiancia medida en sitio ni corrección por temperatura. Con 6 días por ventana el ruido es de unos ±5 %. En Cali, del 23 al 26/11, el control fue de 2 a 4 casas. Casas 435p y 446p tienen 5 días después del lavado. El recorte es conservador donde faltan datos de SOC.</p>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+const D={"S":{"n":36,"e_antes":603.6,"e_desp":628.2,"e_bruto":4.1,"e_aj_kwh":21.8,"e_aj_pct":3.6,"pk_med":1.2,"pk_mean":1.9,"pk_n":34,"pk_pos":7,"wash_kwh":10.5,"gen":630.6,"rec":105.0,"sat_avg":36,"rec_pct":14.3,"rec_mes":3150},"rows":[{"casa":"Casa 12","conj":"Abedules","ciudad":"Cali","lav":"2026-11-18","inv":"HP315K2HWC290025","marca":"Livoltek","ea":43.9,"ed":41.7,"eaj":1.6,"ekwh":0.7,"pka":12733,"pkd":11723,"pkaj":-1.0,"sata":22,"satd":42,"gen":41.4,"rec":6.0,"recp":12.6,"hsat":2.0,"fix":null},{"casa":"Casa 104","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-18","inv":"HP310K2HWC290005","marca":"Livoltek","ea":3.7,"ed":5.0,"eaj":43.8,"ekwh":1.6,"pka":null,"pkd":null,"pkaj":null,"sata":99,"satd":79,"gen":10.2,"rec":3.1,"recp":23.4,"hsat":2.0,"fix":null},{"casa":"Casa 99","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-18","inv":"2412240064","marca":"DEYE","ea":14.3,"ed":16.2,"eaj":20.6,"ekwh":2.9,"pka":5033,"pkd":4990,"pkaj":6.6,"sata":66,"satd":63,"gen":15.4,"rec":6.6,"recp":30.0,"hsat":3.8,"fix":"Metrum"},{"casa":"Casa 2","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-19","inv":"2412240071","marca":"DEYE","ea":26.0,"ed":26.8,"eaj":-1.3,"ekwh":-0.3,"pka":7157,"pkd":6227,"pkaj":-9.2,"sata":24,"satd":56,"gen":25.2,"rec":3.8,"recp":13.2,"hsat":3.1,"fix":null},{"casa":"Casa 10","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-19","inv":"2412240078","marca":"DEYE","ea":12.2,"ed":19.7,"eaj":53.7,"ekwh":6.6,"pka":5810,"pkd":6277,"pkaj":12.8,"sata":72,"satd":65,"gen":18.3,"rec":9.5,"recp":34.1,"hsat":4.1,"fix":null},{"casa":"Casa 11","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-19","inv":"HP315K2HWC290016","marca":"Livoltek","ea":10.2,"ed":15.3,"eaj":42.6,"ekwh":4.4,"pka":3540,"pkd":4093,"pkaj":20.7,"sata":56,"satd":31,"gen":14.5,"rec":1.6,"recp":10.0,"hsat":2.4,"fix":null},{"casa":"Casa 23","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-20","inv":"HP310K2HWC290007","marca":"Livoltek","ea":16.5,"ed":23.4,"eaj":35.4,"ekwh":5.8,"pka":5833,"pkd":5720,"pkaj":0.6,"sata":36,"satd":31,"gen":19.0,"rec":4.8,"recp":20.3,"hsat":2.7,"fix":null},{"casa":"Casa 18","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-20","inv":"HP310K2HWC290004","marca":"Livoltek","ea":13.4,"ed":13.9,"eaj":-0.7,"ekwh":-0.1,"pka":3963,"pkd":3920,"pkaj":1.5,"sata":31,"satd":39,"gen":14.4,"rec":2.4,"recp":14.4,"hsat":2.1,"fix":null},{"casa":"Casa 15","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-20","inv":"HP315K2HWC290037","marca":"Livoltek","ea":26.8,"ed":27.1,"eaj":-3.4,"ekwh":-0.9,"pka":7653,"pkd":7433,"pkaj":-0.3,"sata":51,"satd":53,"gen":25.9,"rec":6.1,"recp":19.1,"hsat":2.6,"fix":null},{"casa":"Casa 30","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-23","inv":"HP310K2HWC290036","marca":"Livoltek","ea":12.3,"ed":15.3,"eaj":5.5,"ekwh":0.7,"pka":3547,"pkd":3490,"pkaj":2.5,"sata":28,"satd":39,"gen":13.2,"rec":3.1,"recp":18.8,"hsat":2.7,"fix":null},{"casa":"Casa 29","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-23","inv":"HP310K2HWC290029","marca":"Livoltek","ea":15.9,"ed":16.7,"eaj":-10.5,"ekwh":-1.7,"pka":4267,"pkd":4157,"pkaj":1.5,"sata":15,"satd":38,"gen":17.3,"rec":1.8,"recp":9.6,"hsat":1.9,"fix":null},{"casa":"Casa 35","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-23","inv":"HP310K2HWC290020","marca":"Livoltek","ea":12.4,"ed":14.1,"eaj":-3.3,"ekwh":-0.4,"pka":3300,"pkd":3197,"pkaj":0.9,"sata":7,"satd":19,"gen":13.3,"rec":1.0,"recp":6.7,"hsat":1.5,"fix":null},{"casa":"Casa 56","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-24","inv":"HP310K2HWC290012","marca":"Livoltek","ea":13.3,"ed":14.8,"eaj":-4.6,"ekwh":-0.6,"pka":3717,"pkd":3533,"pkaj":-0.6,"sata":9,"satd":14,"gen":13.9,"rec":0.9,"recp":5.8,"hsat":1.4,"fix":null},{"casa":"Casa 42","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-24","inv":"HP310K2HWC290014","marca":"Livoltek","ea":11.8,"ed":12.0,"eaj":-12.5,"ekwh":-1.5,"pka":3733,"pkd":3520,"pkaj":-1.4,"sata":26,"satd":39,"gen":12.9,"rec":2.3,"recp":14.9,"hsat":2.7,"fix":null},{"casa":"Casa 48","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-24","inv":"HP310K2HWC290010","marca":"Livoltek","ea":11.2,"ed":12.5,"eaj":-3.6,"ekwh":-0.4,"pka":4320,"pkd":3957,"pkaj":-4.2,"sata":29,"satd":38,"gen":12.0,"rec":1.2,"recp":9.0,"hsat":1.2,"fix":null},{"casa":"Casa 57","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-25","inv":"HP310K2HWC290032","marca":"Livoltek","ea":15.9,"ed":15.4,"eaj":-4.7,"ekwh":-0.7,"pka":4140,"pkd":4350,"pkaj":8.3,"sata":23,"satd":27,"gen":15.1,"rec":1.9,"recp":11.0,"hsat":2.1,"fix":null},{"casa":"Casa 63","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-25","inv":"2504093125","marca":"DEYE","ea":13.8,"ed":13.4,"eaj":-5.4,"ekwh":-0.7,"pka":3100,"pkd":3064,"pkaj":1.9,"sata":21,"satd":21,"gen":13.5,"rec":0.8,"recp":5.7,"hsat":1.3,"fix":null},{"casa":"Casa 70","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-25","inv":"2412240077","marca":"DEYE","ea":14.7,"ed":17.1,"eaj":13.8,"ekwh":2.0,"pka":4597,"pkd":4523,"pkaj":1.4,"sata":65,"satd":49,"gen":16.1,"rec":1.2,"recp":6.7,"hsat":1.4,"fix":null},{"casa":"Casa 77","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-26","inv":"HP310K2HWC290003","marca":"Livoltek","ea":14.5,"ed":14.6,"eaj":9.2,"ekwh":1.3,"pka":4153,"pkd":3720,"pkaj":-7.3,"sata":30,"satd":21,"gen":14.8,"rec":1.4,"recp":8.8,"hsat":1.8,"fix":null},{"casa":"Casa 76","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-26","inv":"HP315K2HWC290018","marca":"Livoltek","ea":17.3,"ed":25.6,"eaj":61.1,"ekwh":10.6,"pka":6257,"pkd":6370,"pkaj":5.4,"sata":53,"satd":16,"gen":20.7,"rec":7.2,"recp":25.8,"hsat":3.2,"fix":null},{"casa":"Casa 74","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-26","inv":"2412240050","marca":"DEYE","ea":13.5,"ed":15.4,"eaj":23.8,"ekwh":3.2,"pka":4530,"pkd":4347,"pkaj":-0.7,"sata":74,"satd":55,"gen":13.6,"rec":1.9,"recp":12.1,"hsat":1.0,"fix":null},{"casa":"Casa 108","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-11-26","inv":"HP310K2HWC290027","marca":"Livoltek","ea":13.3,"ed":12.0,"eaj":-1.9,"ekwh":-0.3,"pka":3893,"pkd":3703,"pkaj":-1.5,"sata":43,"satd":24,"gen":12.4,"rec":3.8,"recp":23.7,"hsat":2.9,"fix":null},{"casa":"Casa 111","conj":"Reserva de Pance","ciudad":"Cali","lav":"2026-12-02","inv":"2412240067","marca":"DEYE","ea":22.5,"ed":22.2,"eaj":-0.0,"ekwh":-0.0,"pka":7307,"pkd":8370,"pkaj":-0.0,"sata":63,"satd":74,"gen":22.6,"rec":2.2,"recp":8.7,"hsat":1.0,"fix":"Metrum"},{"casa":"Casa 18PR","conj":"Portón de la Rivera","ciudad":"Cali","lav":"2026-12-01","inv":"2412240075","marca":"DEYE","ea":12.9,"ed":11.7,"eaj":-10.4,"ekwh":-1.3,"pka":3593,"pkd":4207,"pkaj":1.8,"sata":47,"satd":38,"gen":12.5,"rec":2.2,"recp":14.9,"hsat":3.2,"fix":null},{"casa":"Casa 48PC","conj":"Pance Campestre","ciudad":"Cali","lav":"2026-11-30","inv":"2412240062","marca":"DEYE","ea":45.0,"ed":37.3,"eaj":-9.6,"ekwh":-4.3,"pka":9967,"pkd":11430,"pkaj":2.2,"sata":47,"satd":40,"gen":42.3,"rec":5.4,"recp":11.4,"hsat":2.5,"fix":"contador del inversor"},{"casa":"Casa 73","conj":"Llanos de Pance","ciudad":"Cali","lav":"2026-12-01","inv":"HP315K2HWC290038","marca":"Livoltek","ea":8.9,"ed":11.0,"eaj":22.6,"ekwh":2.0,"pka":3190,"pkd":3877,"pkaj":5.7,"sata":56,"satd":32,"gen":10.1,"rec":3.3,"recp":24.6,"hsat":3.5,"fix":null},{"casa":"Casa 24","conj":"Terra","ciudad":"Barranquilla","lav":"2026-11-30","inv":"HP315K2HWC290046","marca":"Livoltek","ea":40.2,"ed":35.0,"eaj":-10.7,"ekwh":-4.3,"pka":7667,"pkd":8063,"pkaj":3.2,"sata":0,"satd":17,"gen":38.2,"rec":0.9,"recp":2.3,"hsat":0.6,"fix":null},{"casa":"Casa 287","conj":"Terra","ciudad":"Barranquilla","lav":"2026-11-30","inv":"HP310K2HWC290033","marca":"Livoltek","ea":11.7,"ed":10.4,"eaj":-8.4,"ekwh":-1.0,"pka":2443,"pkd":2607,"pkaj":4.7,"sata":25,"satd":31,"gen":11.0,"rec":1.0,"recp":8.0,"hsat":1.0,"fix":null},{"casa":"Casa 155","conj":"Terra","ciudad":"Barranquilla","lav":"2026-11-30","inv":"HP315K2HWC290021","marca":"Livoltek","ea":28.7,"ed":25.4,"eaj":-9.5,"ekwh":-2.7,"pka":5797,"pkd":6307,"pkaj":6.8,"sata":15,"satd":23,"gen":25.2,"rec":6.7,"recp":20.9,"hsat":3.2,"fix":null},{"casa":"Casa 102p","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-01","inv":"HP310K2HWC290023","marca":"Livoltek","ea":13.8,"ed":10.1,"eaj":-15.3,"ekwh":-2.1,"pka":2877,"pkd":2800,"pkaj":0.9,"sata":1,"satd":16,"gen":10.6,"rec":2.3,"recp":17.8,"hsat":1.8,"fix":null},{"casa":"Casa 23p","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-10","inv":"HP310K2HWC290016","marca":"Livoltek","ea":12.2,"ed":14.0,"eaj":0.5,"ekwh":0.1,"pka":2980,"pkd":2987,"pkaj":-0.5,"sata":6,"satd":5,"gen":13.5,"rec":0.3,"recp":1.8,"hsat":0.3,"fix":null},{"casa":"Casa 18Ap","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-02","inv":"HP310K2HWC290034","marca":"Livoltek","ea":14.4,"ed":15.5,"eaj":25.0,"ekwh":3.6,"pka":3163,"pkd":3223,"pkaj":0.2,"sata":5,"satd":0,"gen":13.9,"rec":0.4,"recp":2.8,"hsat":1.0,"fix":null},{"casa":"Casa 55p","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-02","inv":"2605041689","marca":"DEYE","ea":18.0,"ed":15.7,"eaj":1.0,"ekwh":0.2,"pka":4527,"pkd":4653,"pkaj":1.0,"sata":43,"satd":38,"gen":16.2,"rec":3.3,"recp":17.1,"hsat":1.8,"fix":"Metrum"},{"casa":"Casa 435p","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-11","inv":"HP310K2HWC290015","marca":"Livoltek","ea":12.2,"ed":15.0,"eaj":6.2,"ekwh":0.8,"pka":3030,"pkd":2980,"pkaj":3.4,"sata":1,"satd":5,"gen":13.9,"rec":0.2,"recp":1.4,"hsat":1.1,"fix":null},{"casa":"Casa 446p","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-11","inv":"2412240070","marca":"DEYE","ea":4.7,"ed":15.4,"eaj":186.2,"ekwh":8.7,"pka":null,"pkd":3317,"pkaj":null,"sata":97,"satd":27,"gen":11.3,"rec":2.9,"recp":20.5,"hsat":1.8,"fix":null},{"casa":"Casa 382p","conj":"Primavera","ciudad":"Turbaco","lav":"2026-12-10","inv":"2412240060","marca":"DEYE","ea":16.2,"ed":16.9,"eaj":-8.7,"ekwh":-1.4,"pka":4077,"pkd":3943,"pkaj":-4.0,"sata":12,"satd":15,"gen":16.2,"rec":1.5,"recp":8.2,"hsat":1.3,"fix":null}]};
+{
+const S=D.S,R=D.rows,$=i=>document.getElementById(i),tip=$('tip');
+const nf=(x,d=1)=>x==null?'—':x.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(x,d=1)=>{if(x==null)return '—';const r=+x.toFixed(d);return (r>0?'+':'')+nf(r===0?0:r,d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('k1').textContent=sg(S.e_aj_pct)+' %';
+$('k2').textContent=sg(S.pk_med)+' %';
+$('k3').textContent=S.pk_pos+' de '+S.pk_n;
+$('k4').textContent=nf(S.rec_pct)+' %';
+const show=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'};
+const hide=()=>tip.style.display='none';
+const bind=(el,f)=>{el.addEventListener('pointermove',e=>show(e,f()));el.addEventListener('pointerleave',hide)};
+// hero
+const mx=S.rec;
+$('hero').innerHTML=[['Ganancia atribuible al lavado',S.wash_kwh,'var(--pos)'],['Pérdida por recorte con batería llena',S.rec,'var(--neg)']].map(([t,v,c])=>`<div class="hb"><div class="t">${t}</div><div class="bar" style="width:max(${v/mx*100}%,9em);background:${c}">${nf(v)} kWh/día</div></div>`).join('')+`<p class="meta">Suma de las 36 casas. Recorte ≈ ${nf(S.rec_mes,0)} kWh al mes.</p>`;
+// peak diverging
+const pk=R.filter(r=>r.pkaj!=null).sort((a,b)=>b.pkaj-a.pkaj),L=25;
+const pos=v=>50+Math.max(-L,Math.min(L,v))/L*50;
+$('peakbars').innerHTML=pk.map((r,i)=>{const a=pos(Math.min(0,r.pkaj)),b=pos(Math.max(0,r.pkaj)),c=Math.abs(r.pkaj)<=5?'var(--gray)':r.pkaj>0?'var(--pos)':'var(--neg)';return `<div class="r" data-i="${i}"><span class="n">${esc(r.casa)}</span><div class="trk"><div class="nb" style="left:${pos(-5)}%;width:${pos(5)-pos(-5)}%"></div><div class="b" style="left:${a}%;width:${Math.max(b-a,.6)}%;background:${c}"></div><div class="z" style="left:50%"></div></div><span class="v">${sg(r.pkaj)} %</span></div>`}).join('');
+$('peakbars').querySelectorAll('.r').forEach(el=>{const r=pk[+el.dataset.i];bind(el,()=>`<b>${esc(r.casa)}</b> · ${esc(r.conj)}<br>Lavado ${esc(r.lav)}<br>Pico ${nf(r.pka,0)} → ${nf(r.pkd,0)} W<br>Ajustado por clima: ${sg(r.pkaj)} %<br>Energía ajustada: ${sg(r.eaj)} %`)});
+// scatter
+const sc=$('sc'),pts=R.filter(r=>r.pkaj!=null&&r.eaj!=null&&r.casa!=='Casa 446p');
+const lab=new Set(['Casa 10','Casa 11','Casa 23','Casa 74','Casa 76','Casa 155','Casa 2','Casa 99']);
+const draw=()=>{const W=sc.clientWidth,H=sc.clientHeight,m={l:44,r:16,t:14,b:40},x0=-15,x1=25,y0=-20,y1=65;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+let s='';for(const v of[-10,0,10,20])s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${v?'#1c1c1c':'#555'}"/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${v>0?'+':''}${v} %</text>`;
+for(const v of[-20,0,20,40,60])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#1c1c1c':'#555'}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v>0?'+':''}${v}</text>`;
+s+=`<line x1="${X(Math.max(x0,y0))}" y1="${Y(Math.max(x0,y0))}" x2="${X(x1)}" y2="${Y(x1)}" stroke="#777" stroke-dasharray="4 4"/>`;
+s+=`<text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle">Cambio de potencia pico, ajustado (%)</text><text transform="translate(12 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle">Cambio de energía, ajustado (%)</text>`;
+pts.forEach((r,i)=>{const cx=X(Math.max(x0,Math.min(x1,r.pkaj))),cy=Y(Math.max(y0,Math.min(y1,r.eaj)));s+=`<circle cx="${cx}" cy="${cy}" r="5.5" fill="${r.marca==='DEYE'?'var(--neg)':'var(--pos)'}" stroke="#000" stroke-width="2"/><circle data-i="${i}" cx="${cx}" cy="${cy}" r="12" fill="transparent"/>`;if(lab.has(r.casa))s+=`<text x="${cx+8}" y="${cy-8}" style="fill:var(--ink)">${esc(r.casa.replace('Casa ',''))}</text>`});
+sc.innerHTML=s;sc.querySelectorAll('circle[data-i]').forEach(c=>{const r=pts[+c.dataset.i];bind(c,()=>`<b>${esc(r.casa)}</b> · ${esc(r.marca)}<br>Pico ajustado: ${sg(r.pkaj)} %<br>Energía ajustada: ${sg(r.eaj)} %<br>Batería llena al mediodía: ${r.sata} % → ${r.satd} %`)})};
+const ro=new ResizeObserver(draw);ro.observe(sc);
+// curtailment stacked
+const cu=[...R].sort((a,b)=>b.rec-a.rec),cm=Math.max(...cu.map(r=>r.gen+r.rec));
+$('curtbars').innerHTML=cu.map((r,i)=>`<div class="r" data-i="${i}"><span class="n">${esc(r.casa)}</span><div class="stk" style="width:${(r.gen+r.rec)/cm*100}%"><div style="flex:${r.gen};background:var(--pos)"></div><div style="flex:${r.rec};background:var(--neg)"></div></div><span class="v">${nf(r.recp,0)} %</span></div>`).join('');
+$('curtbars').querySelectorAll('.r').forEach(el=>{const r=cu[+el.dataset.i];bind(el,()=>`<b>${esc(r.casa)}</b> · ${esc(r.inv)}<br>Generación real: ${nf(r.gen)} kWh/día<br>Recortada: ${nf(r.rec)} kWh/día (${nf(r.recp)} %)<br>Horas con batería llena: ${nf(r.hsat)} h/día`)});
+// table
+const cl=v=>v==null?'':v>5?'pos':v<-5?'neg':'';
+$('tb').tBodies[0].innerHTML=R.map(r=>`<tr><td>${esc(r.casa)}${r.fix?' *':''}</td><td>${esc(r.conj)}</td><td>${esc(r.lav.slice(8)+'/'+r.lav.slice(5,7))}</td><td>${nf(r.ea)}</td><td>${nf(r.ed)}</td><td class="${cl(r.eaj)}">${sg(r.eaj)}</td><td>${nf(r.pka,0)}</td><td>${nf(r.pkd,0)}</td><td class="${cl(r.pkaj)}">${sg(r.pkaj)}</td><td>${r.sata} %</td><td>${r.satd} %</td><td>${nf(r.gen)}</td><td>${nf(r.rec)}</td><td>${nf(r.recp,0)} %</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
