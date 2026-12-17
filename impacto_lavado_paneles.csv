@@ -1,0 +1,37 @@
+Casa;Conjunto;Ciudad;Fecha lavado;Inversor;Dias validos antes;Dias validos despues;Prom antes kWh/dia;Prom despues kWh/dia;Ganancia kWh/dia;Ganancia bruta %;Variacion clima control %;Casas control;Ganancia ajustada %;Ganancia ajustada kWh/dia
+Casa 12;Abedules;Cali;2026-11-18;HP315K2HWC290025;6;5;43.9;41.7;-2.2;-5.0;-6.4;11;1.6;0.7
+Casa 104;Reserva de Pance;Cali;2026-11-18;HP310K2HWC290005;6;5;3.7;5.0;1.3;34.5;-6.4;11;43.8;1.6
+Casa 99;Reserva de Pance;Cali;2026-11-18;2412240064;6;6;1.4;1.6;0.2;12.8;-6.4;11;20.6;0.3
+Casa 2;Reserva de Pance;Cali;2026-11-19;2412240071;6;6;26.0;26.8;0.8;3.2;4.5;8;-1.3;-0.3
+Casa 10;Reserva de Pance;Cali;2026-11-19;2412240078;6;6;12.2;19.7;7.4;60.7;4.5;8;53.7;6.6
+Casa 11;Reserva de Pance;Cali;2026-11-19;HP315K2HWC290016;6;6;10.2;15.3;5.0;49.1;4.5;8;42.6;4.4
+Casa 23;Reserva de Pance;Cali;2026-11-20;HP310K2HWC290007;6;6;16.5;23.4;6.9;41.8;4.7;4;35.4;5.8
+Casa 18;Reserva de Pance;Cali;2026-11-20;HP310K2HWC290004;6;5;13.4;13.9;0.5;4.0;4.7;4;-0.7;-0.1
+Casa 15;Reserva de Pance;Cali;2026-11-20;HP315K2HWC290037;6;6;26.8;27.1;0.3;1.1;4.7;4;-3.4;-0.9
+Casa 30;Reserva de Pance;Cali;2026-11-23;HP310K2HWC290036;6;6;12.3;15.3;3.0;24.0;17.5;4;5.5;0.7
+Casa 29;Reserva de Pance;Cali;2026-11-23;HP310K2HWC290029;6;6;15.9;16.7;0.8;5.1;17.5;4;-10.5;-1.7
+Casa 35;Reserva de Pance;Cali;2026-11-23;HP310K2HWC290020;6;6;12.4;14.1;1.7;13.6;17.5;4;-3.3;-0.4
+Casa 56;Reserva de Pance;Cali;2026-11-24;HP310K2HWC290012;6;6;13.3;14.8;1.5;11.0;16.4;3;-4.6;-0.6
+Casa 42;Reserva de Pance;Cali;2026-11-24;HP310K2HWC290014;6;6;11.8;12.0;0.2;1.8;16.4;3;-12.5;-1.5
+Casa 48;Reserva de Pance;Cali;2026-11-24;HP310K2HWC290010;6;6;11.2;12.5;1.4;12.3;16.4;3;-3.6;-0.4
+Casa 57;Reserva de Pance;Cali;2026-11-25;HP310K2HWC290032;6;6;15.9;15.4;-0.4;-2.8;2.0;4;-4.7;-0.7
+Casa 63;Reserva de Pance;Cali;2026-11-25;2504093125;6;6;13.8;13.4;-0.5;-3.5;2.0;4;-5.4;-0.7
+Casa 70;Reserva de Pance;Cali;2026-11-25;2412240077;6;6;14.7;17.1;2.4;16.1;2.0;4;13.8;2.0
+Casa 77;Reserva de Pance;Cali;2026-11-26;HP310K2HWC290003;6;6;14.5;14.6;0.1;0.3;-8.1;6;9.2;1.3
+Casa 76;Reserva de Pance;Cali;2026-11-26;HP315K2HWC290018;6;6;17.3;25.6;8.3;48.0;-8.1;6;61.1;10.6
+Casa 74;Reserva de Pance;Cali;2026-11-26;2412240050;6;6;13.5;15.4;1.9;13.8;-8.1;6;23.8;3.2
+Casa 108;Reserva de Pance;Cali;2026-11-26;HP310K2HWC290027;6;5;13.3;12.0;-1.3;-9.8;-8.1;6;-1.9;-0.3
+Casa 111;Reserva de Pance;Cali;2026-12-02;2412240067;6;6;2.2;2.2;-0.0;-1.5;-1.5;18;-0.0;-0.0
+Casa 18PR;Portón de la Rivera;Cali;2026-12-01;2412240075;6;6;12.9;11.7;-1.3;-10.0;0.4;15;-10.4;-1.3
+Casa 48PC;Pance Campestre;Cali;2026-11-30;2412240062;6;6;4.5;3.7;-0.8;-17.0;-8.2;12;-9.6;-0.4
+Casa 73;Llanos de Pance;Cali;2026-12-01;HP315K2HWC290038;6;6;8.9;11.0;2.1;23.1;0.4;15;22.6;2.0
+Casa 24;Terra;Barranquilla;2026-11-30;HP315K2HWC290046;6;6;40.2;35.0;-5.2;-12.8;-2.4;8;-10.7;-4.3
+Casa 287;Terra;Barranquilla;2026-11-30;HP310K2HWC290033;6;6;11.7;10.4;-1.2;-10.6;-2.4;8;-8.4;-1.0
+Casa 155;Terra;Barranquilla;2026-11-30;HP315K2HWC290021;6;6;28.7;25.4;-3.3;-11.6;-2.4;8;-9.5;-2.7
+Casa 102p;Primavera;Turbaco;2026-12-01;HP310K2HWC290023;6;6;13.8;10.1;-3.7;-27.0;-13.8;12;-15.3;-2.1
+Casa 23p;Primavera;Turbaco;2026-12-10;HP310K2HWC290016;6;6;12.2;14.0;1.8;14.5;13.9;11;0.5;0.1
+Casa 18Ap;Primavera;Turbaco;2026-12-02;HP310K2HWC290034;6;3;14.4;15.5;1.1;7.7;-13.8;12;25.0;3.6
+Casa 55p;Primavera;Turbaco;2026-12-02;2605041689;6;6;1.8;1.6;-0.2;-13.0;-13.8;12;1.0;0.0
+Casa 435p;Primavera;Turbaco;2026-12-11;HP310K2HWC290015;6;5;12.2;15.0;2.8;23.3;16.0;11;6.2;0.8
+Casa 446p;Primavera;Turbaco;2026-12-11;2412240070;6;5;4.7;15.4;10.8;232.0;16.0;11;186.2;8.7
+Casa 382p;Primavera;Turbaco;2026-12-10;2412240060;6;6;16.2;16.9;0.7;4.0;13.9;11;-8.7;-1.4
