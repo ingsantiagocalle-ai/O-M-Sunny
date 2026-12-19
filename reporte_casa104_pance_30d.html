@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa 104 · Reservas de Pance · últimos 30 días</title>
+<meta name="claude:search" content="Reporte operativo de 30 días de un sistema solar con batería residencial, en fondo negro. Muestra cobertura solar, importación de red, uso de batería y yield específico con gráficos de barras y líneas interactivos, hallazgos y tabla diaria. Tipo dashboard de O&amp;M fotovoltaico.">
+<style>
+:root{--bg:#000;--card:#0d0d0d;--line:#262626;--grid:#1f1f1f;--t1:#efefef;--t2:#9c9c9c;
+--solar:#d28e05;--red:#338ced;--chg:#00a888;--dis:#9887ef;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t1);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px;font-weight:650}h2{font-size:17px;margin:0 0 2px;font-weight:600}
+.sub{color:var(--t2);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .l{color:var(--t2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tile .v{font-size:28px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:14px;color:var(--t2);font-weight:500}
+.tile .n{color:var(--t2);font-size:12px;margin-top:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.grid2 .card{margin:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--t2);font-size:12px;margin:8px 0 2px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--t2);font-size:11px;font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--t1);display:none;z-index:9;min-width:150px;box-shadow:0 6px 20px #000}
+.tip b{display:block;margin-bottom:3px}.tip .r{display:flex;justify-content:space-between;gap:14px;color:var(--t2)}.tip .r span:last-child{color:var(--t1)}
+.find{display:grid;gap:10px;margin-top:8px}.f{display:flex;gap:10px;align-items:flex-start;background:#0a0a0a;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.badge{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap;margin-top:1px}
+.b-c{background:#3a1212;color:#ff8d8d}.b-w{background:#3a2c06;color:var(--warn)}.b-i{background:#0f2238;color:#84b9f3}.b-g{background:#0b2a10;color:#5fd36f}
+details{margin-top:14px}summary{cursor:pointer;color:var(--t2)}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--t2);font-weight:500}
+.foot{color:var(--t2);font-size:12px;margin-top:22px;line-height:1.6}
+</style></head><body><div class="wrap">
+<div class="sub">REPORTE OPERATIVO · O&amp;M</div>
+<h1>Casa 104 · Reservas de Pance (Cali)</h1>
+<div class="sub">19 nov – 18 dic 2026 (30 días) · Inversor Livoltek HP3-10KL2 (S/N HP310K2HWC290005) · Gateway 1006 · Fuente: telemetría cruda Metrum</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="card"><h2>Energía diaria: de dónde sale la demanda</h2>
+<div class="sub">Barras apiladas = demanda de la casa (kWh/día). La exportación a red es prácticamente cero (0,95 kWh en 30 días).</div>
+<div class="legend"><span><i class="dot" style="background:var(--solar)"></i>Solar consumida</span><span><i class="dot" style="background:var(--red)"></i>Importada de la red</span></div>
+<div id="c_energy"></div></div>
+
+<div class="grid2">
+<div class="card"><h2>Cobertura solar diaria</h2><div class="sub">Generación ÷ demanda. Línea punteada = promedio del período.</div><div id="c_cov"></div></div>
+<div class="card"><h2>Yield específico</h2><div class="sub">kWh/kWp/día, con 5 kWp <b style="color:var(--warn)">supuesto</b>. Punteada = referencia teórica Cali 4,5.</div><div id="c_yield"></div></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h2>¿A qué hora se importa de la red?</h2><div class="sub">Importación promedio por hora del día (kWh) — 30 días</div><div id="c_hourimp"></div></div>
+<div class="card"><h2>Estado de carga promedio por hora</h2><div class="sub">SOC % promedio. Reserva mínima de la batería = 20 %.</div><div id="c_hoursoc"></div></div>
+</div>
+
+<div class="card"><h2>Batería: energía cargada y descargada por día</h2>
+<div class="sub">kWh/día, integrando BattPower (muestreo 1 min; signo Livoltek verificado: + = carga).</div>
+<div class="legend"><span><i class="dot" style="background:var(--chg)"></i>Carga</span><span><i class="dot" style="background:var(--dis)"></i>Descarga</span></div>
+<div id="c_batt"></div></div>
+
+<div class="card"><h2>Batería: horas al 100 % vs. horas en reserva (20 %)</h2>
+<div class="sub">Al 100 % sin exportación el inversor recorta la generación solar; en el 20 % la casa toma todo de la red.</div>
+<div class="legend"><span><i class="dot" style="background:var(--solar)"></i>Horas con SOC ≥ 99 % (solar recortada)</span><span><i class="dot" style="background:var(--red)"></i>Horas con SOC ≤ 20 % (red)</span></div>
+<div id="c_socH"></div></div>
+
+<div class="card"><h2>Hallazgos</h2><div class="find" id="find"></div>
+<details><summary>Ver tabla diaria</summary><div id="tbl"></div></details></div>
+
+<div class="foot"><b>Método.</b> Generación = delta del cierre diario (00:00 local) de <code>CenergyAE</code> del inversor; importación y excedentes = deltas de <code>CenergyAI</code>/<code>CenergyAE</code> del medidor de red 2223005607; demanda = generación + importación − excedentes; cobertura = generación ÷ demanda (total del período = Σgen ÷ Σdem). Contadores diarios del inversor (<code>energyPD</code>) coinciden con <code>CenergyAE</code> los 30 días. Batería: integración de <code>BattPower</code> (Δt ≤ 5 min), SOC de <code>BattSOC</code>. Perfil horario de importación: deltas de <code>energyAI</code> del medidor de red.<br>
+<b>Supuestos.</b> El kWp real no está en Metrum: se asumió <b>5 kWp</b> (atributo <code>invarray</code>=5 y pico DC observado de 5,1 kW); confirmar con el CRM de kits — el yield escala inversamente. Referencia de 4,5 kWh/kWp/día es genérica para Cali, no meta de diseño del conjunto. Generado 19 dic 2026.</div>
+</div><div class="tip" id="tip"></div>
+<script>
+const K={"days": [{"day": "2026-11-19", "gen": 3.4, "imp": 0.848, "exc": 0.715, "dem": 3.5330000000000004, "cov": 96.23549391452022, "pv_counter": 3.4, "ch": 1.42, "dis": 1.25, "socmin": 85.0, "socmax": 100.0, "socavg": 94.3, "soc_low_h": 0.0, "soc_full_h": 7.9, "outage_min": 0, "imax": 3.84}, {"day": "2026-11-20", "gen": 3.5, "imp": 0.442, "exc": 0.001, "dem": 3.9410000000000003, "cov": 88.80994671403197, "pv_counter": 3.5, "ch": 2.94, "dis": 1.98, "socmin": 76.0, "socmax": 100.0, "socavg": 89.0, "soc_low_h": 0.0, "soc_full_h": 6.7, "outage_min": 0, "imax": 2.95}, {"day": "2026-11-21", "gen": 3.9, "imp": 0.488, "exc": 0.002, "dem": 4.386, "cov": 88.91928864569083, "pv_counter": 3.9, "ch": 3.15, "dis": 0.73, "socmin": 74.0, "socmax": 100.0, "socavg": 90.6, "soc_low_h": 0.0, "soc_full_h": 9.7, "outage_min": 0, "imax": 0.67}, {"day": "2026-11-22", "gen": 0.0, "imp": 0.074, "exc": 0.0, "dem": 0.074, "cov": 0.0, "pv_counter": 0.0, "ch": 0, "dis": 0.0, "socmin": 91.0, "socmax": 93.0, "socavg": 92.1, "soc_low_h": 0.0, "soc_full_h": 0.0, "outage_min": 0, "imax": 0.06}, {"day": "2026-11-23", "gen": 6.0, "imp": 0.641, "exc": 0.111, "dem": 6.53, "cov": 91.88361408882082, "pv_counter": 6.0, "ch": 1.86, "dis": 4.12, "socmin": 58.0, "socmax": 100.0, "socavg": 88.6, "soc_low_h": 0.0, "soc_full_h": 7.4, "outage_min": 0, "imax": 10.13}, {"day": "2026-11-24", "gen": 8.2, "imp": 0.763, "exc": 0.001, "dem": 8.962, "cov": 91.49743360856951, "pv_counter": 8.2, "ch": 6.14, "dis": 6.0, "socmin": 46.0, "socmax": 100.0, "socavg": 70.2, "soc_low_h": 0.0, "soc_full_h": 6.0, "outage_min": 0, "imax": 7.14}, {"day": "2026-11-25", "gen": 12.9, "imp": 0.899, "exc": 0.005, "dem": 13.793999999999999, "cov": 93.51892127011745, "pv_counter": 12.9, "ch": 7.93, "dis": 3.46, "socmin": 32.0, "socmax": 100.0, "socavg": 73.0, "soc_low_h": 0.0, "soc_full_h": 5.9, "outage_min": 0, "imax": 8.71}, {"day": "2026-11-26", "gen": 7.4, "imp": 0.888, "exc": 0.009, "dem": 8.279, "cov": 89.38277569754803, "pv_counter": 7.4, "ch": 4.08, "dis": 6.02, "socmin": 50.0, "socmax": 100.0, "socavg": 82.5, "soc_low_h": 0.0, "soc_full_h": 6.0, "outage_min": 0, "imax": 6.7}, {"day": "2026-11-27", "gen": 14.6, "imp": 4.954, "exc": 0.002, "dem": 19.552, "cov": 74.67266775777414, "pv_counter": 14.6, "ch": 9.65, "dis": 7.51, "socmin": 20.0, "socmax": 100.0, "socavg": 61.2, "soc_low_h": 4.6, "soc_full_h": 2.3, "outage_min": 0, "imax": 20.54}, {"day": "2026-11-28", "gen": 15.4, "imp": 4.257, "exc": 0.009, "dem": 19.648, "cov": 78.37947882736157, "pv_counter": 15.4, "ch": 8.85, "dis": 10.59, "socmin": 20.0, "socmax": 100.0, "socavg": 58.6, "soc_low_h": 4.8, "soc_full_h": 4.7, "outage_min": 0, "imax": 15.56}, {"day": "2026-11-29", "gen": 14.5, "imp": 6.284, "exc": 0.002, "dem": 20.782, "cov": 69.77191800596671, "pv_counter": 14.5, "ch": 9.16, "dis": 6.36, "socmin": 20.0, "socmax": 100.0, "socavg": 59.6, "soc_low_h": 7.1, "soc_full_h": 5.0, "outage_min": 0, "imax": 6.21}, {"day": "2026-11-30", "gen": 8.3, "imp": 4.178, "exc": 0.006, "dem": 12.472000000000001, "cov": 66.5490699166132, "pv_counter": 8.3, "ch": 6.29, "dis": 8.41, "socmin": 20.0, "socmax": 75.0, "socavg": 39.4, "soc_low_h": 6.8, "soc_full_h": 0.0, "outage_min": 0, "imax": 17.29}, {"day": "2026-12-01", "gen": 11.8, "imp": 5.251, "exc": 0.004, "dem": 17.047, "cov": 69.22039068457794, "pv_counter": 11.8, "ch": 9.69, "dis": 7.11, "socmin": 20.0, "socmax": 100.0, "socavg": 55.7, "soc_low_h": 7.2, "soc_full_h": 3.8, "outage_min": 0, "imax": 17.14}, {"day": "2026-12-02", "gen": 11.4, "imp": 4.628, "exc": 0.003, "dem": 16.025, "cov": 71.13884555382216, "pv_counter": 11.4, "ch": 9.43, "dis": 5.53, "socmin": 20.0, "socmax": 100.0, "socavg": 55.4, "soc_low_h": 6.2, "soc_full_h": 3.3, "outage_min": 0, "imax": 16.17}, {"day": "2026-12-03", "gen": 11.6, "imp": 1.02, "exc": 0.004, "dem": 12.616, "cov": 91.94673430564363, "pv_counter": 11.6, "ch": 9.24, "dis": 9.97, "socmin": 20.0, "socmax": 100.0, "socavg": 63.8, "soc_low_h": 0.9, "soc_full_h": 5.0, "outage_min": 0, "imax": 13.04}, {"day": "2026-12-04", "gen": 14.4, "imp": 4.228, "exc": 0.009, "dem": 18.619, "cov": 77.34035125409528, "pv_counter": 14.4, "ch": 8.45, "dis": 7.43, "socmin": 20.0, "socmax": 100.0, "socavg": 62.2, "soc_low_h": 4.5, "soc_full_h": 3.7, "outage_min": 4, "imax": 14.9}, {"day": "2026-12-05", "gen": 13.9, "imp": 4.97, "exc": 0.007, "dem": 18.863, "cov": 73.68923288978424, "pv_counter": 13.9, "ch": 9.7, "dis": 7.0, "socmin": 20.0, "socmax": 100.0, "socavg": 58.9, "soc_low_h": 6.1, "soc_full_h": 3.3, "outage_min": 0, "imax": 17.64}, {"day": "2026-12-06", "gen": 12.3, "imp": 2.313, "exc": 0.002, "dem": 14.611, "cov": 84.18314968174663, "pv_counter": 12.3, "ch": 9.15, "dis": 9.35, "socmin": 20.0, "socmax": 100.0, "socavg": 56.4, "soc_low_h": 2.9, "soc_full_h": 2.4, "outage_min": 1, "imax": 10.33}, {"day": "2026-12-07", "gen": 11.2, "imp": 3.425, "exc": 0.003, "dem": 14.622, "cov": 76.59690876761044, "pv_counter": 11.2, "ch": 9.32, "dis": 6.56, "socmin": 20.0, "socmax": 100.0, "socavg": 61.0, "soc_low_h": 4.3, "soc_full_h": 4.9, "outage_min": 0, "imax": 13.97}, {"day": "2026-12-08", "gen": 14.6, "imp": 2.59, "exc": 0.019, "dem": 17.171, "cov": 85.02708054277561, "pv_counter": 14.6, "ch": 9.42, "dis": 11.91, "socmin": 20.0, "socmax": 100.0, "socavg": 57.7, "soc_low_h": 3.2, "soc_full_h": 5.2, "outage_min": 0, "imax": 6.28}, {"day": "2026-12-09", "gen": 11.5, "imp": 4.848, "exc": 0.002, "dem": 16.346, "cov": 70.35360332803133, "pv_counter": 11.5, "ch": 9.51, "dis": 6.24, "socmin": 20.0, "socmax": 100.0, "socavg": 57.8, "soc_low_h": 6.8, "soc_full_h": 4.7, "outage_min": 0, "imax": 8.95}, {"day": "2026-12-10", "gen": 12.4, "imp": 3.967, "exc": 0.01, "dem": 16.357, "cov": 75.80852234517333, "pv_counter": 12.4, "ch": 9.51, "dis": 8.22, "socmin": 20.0, "socmax": 100.0, "socavg": 58.0, "soc_low_h": 4.5, "soc_full_h": 2.3, "outage_min": 1, "imax": 12.63}, {"day": "2026-12-11", "gen": 12.1, "imp": 3.025, "exc": 0.005, "dem": 15.12, "cov": 80.02645502645503, "pv_counter": 12.1, "ch": 9.19, "dis": 8.87, "socmin": 20.0, "socmax": 100.0, "socavg": 57.6, "soc_low_h": 3.5, "soc_full_h": 1.7, "outage_min": 0, "imax": 13.67}, {"day": "2026-12-12", "gen": 11.9, "imp": 5.21, "exc": 0.002, "dem": 17.108, "cov": 69.55810147299509, "pv_counter": 11.9, "ch": 9.45, "dis": 4.82, "socmin": 20.0, "socmax": 100.0, "socavg": 62.2, "soc_low_h": 5.6, "soc_full_h": 5.3, "outage_min": 0, "imax": 13.89}, {"day": "2026-12-13", "gen": 13.4, "imp": 2.797, "exc": 0.002, "dem": 16.195, "cov": 82.74158690953998, "pv_counter": 13.4, "ch": 9.32, "dis": 8.73, "socmin": 20.0, "socmax": 100.0, "socavg": 66.3, "soc_low_h": 2.8, "soc_full_h": 5.7, "outage_min": 0, "imax": 5.51}, {"day": "2026-12-14", "gen": 11.8, "imp": 2.566, "exc": 0.003, "dem": 14.363, "cov": 82.15553853651744, "pv_counter": 11.8, "ch": 9.32, "dis": 12.37, "socmin": 20.0, "socmax": 100.0, "socavg": 59.6, "soc_low_h": 2.9, "soc_full_h": 5.7, "outage_min": 0, "imax": 12.47}, {"day": "2026-12-15", "gen": 12.8, "imp": 9.096, "exc": 0.003, "dem": 21.893, "cov": 58.46617640341661, "pv_counter": 12.8, "ch": 9.6, "dis": 8.11, "socmin": 20.0, "socmax": 100.0, "socavg": 53.1, "soc_low_h": 8.4, "soc_full_h": 3.4, "outage_min": 0, "imax": 14.53}, {"day": "2026-12-16", "gen": 13.4, "imp": 9.624, "exc": 0.004, "dem": 23.02, "cov": 58.2102519548219, "pv_counter": 13.4, "ch": 8.99, "dis": 8.13, "socmin": 20.0, "socmax": 100.0, "socavg": 53.1, "soc_low_h": 7.8, "soc_full_h": 3.7, "outage_min": 0, "imax": 14.12}, {"day": "2026-12-17", "gen": 17.1, "imp": 14.419, "exc": 0.001, "dem": 31.518, "cov": 54.25471159337521, "pv_counter": 17.1, "ch": 9.47, "dis": 8.38, "socmin": 20.0, "socmax": 100.0, "socavg": 35.4, "soc_low_h": 13.4, "soc_full_h": 1.2, "outage_min": 0, "imax": 19.62}, {"day": "2026-12-18", "gen": 14.1, "imp": 12.827, "exc": 0.004, "dem": 26.923, "cov": 52.37157820450916, "pv_counter": 14.1, "ch": 9.25, "dis": 7.97, "socmin": 20.0, "socmax": 100.0, "socavg": 36.6, "soc_low_h": 12.4, "soc_full_h": 1.4, "outage_min": 0, "imax": 15.9}], "hour_imp": {"0": 0.326, "1": 0.314, "2": 0.39, "3": 0.462, "4": 0.5, "5": 0.532, "6": 0.37, "7": 0.134, "8": 0.052, "9": 0.044, "10": 0.036, "11": 0.035, "12": 0.034, "13": 0.039, "14": 0.034, "15": 0.034, "16": 0.037, "17": 0.037, "18": 0.048, "19": 0.053, "20": 0.083, "21": 0.082, "22": 0.134, "23": 0.293}, "hour_bp": {"0": -510, "1": -364, "2": -258, "3": -137, "4": -65, "5": -25, "6": -22, "7": 265, "8": 843, "9": 1316, "10": 1684, "11": 1644, "12": 890, "13": 225, "14": 4, "15": -253, "16": -163, "17": -281, "18": -393, "19": -526, "20": -584, "21": -726, "22": -837, "23": -692}, "hour_soc": {"0": 49.0, "1": 44.7, "2": 41.5, "3": 39.3, "4": 38.0, "5": 37.7, "6": 36.9, "7": 38.6, "8": 43.6, "9": 53.0, "10": 66.4, "11": 81.2, "12": 92.4, "13": 96.0, "14": 96.5, "15": 95.1, "16": 92.8, "17": 90.8, "18": 86.9, "19": 82.6, "20": 76.8, "21": 70.5, "22": 62.4, "23": 54.9}};const D=K.days;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=(v,d=1)=>v==null?'—':v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dlab=s=>{const[y,m,d]=s.split('-');return +d+' '+['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m]};
+const tip=document.getElementById('tip');
+function showTip(e,title,rows){tip.innerHTML='<b>'+title+'</b>'+rows.map(r=>`<div class="r"><span>${r[2]?`<i class="dot" style="background:${r[2]}"></i>`:''}${r[0]}</span><span>${r[1]}</span></div>`).join('');tip.style.display='block';
+ const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none'}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,2,4,5,8,10])if(m*p>=v)return m*p}
+// generic bar chart: cats, series[{key,color,name}], stacked/grouped, refs
+function chart(id,o){
+ const W=o.w||1100,H=o.h||280,m={l:42,r:o.r||14,t:14,b:o.labs===false?10:30};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||''},document.getElementById(id));
+ const n=o.cats.length;o.series=o.series||o.line;const tot=o.cats.map((_,i)=>o.stacked?o.series.reduce((s,se)=>s+(se.vals[i]||0),0):Math.max(...o.series.map(se=>se.vals[i]||0)));
+ const ymax=o.ymax||niceMax(Math.max(...tot,...(o.refs||[]).map(r=>r.v))*1.05);const y=v=>m.t+ih-v/ymax*ih;
+ for(let k=0;k<=4;k++){const v=ymax*k/4;el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:k?css('--grid'):'#3a3a3a','stroke-width':1},svg);
+  const t=el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=(o.yfmt||(v=>fmt(v,0)))(v)}
+ const bw=iw/n;const gap=2;
+ o.cats.forEach((c,i)=>{const x0=m.l+i*bw;
+  if(o.line){}else if(o.stacked){let acc=0;const segs=o.series.filter(se=>(se.vals[i]||0)>0);segs.forEach((se,j)=>{const v=se.vals[i];const top=j===segs.length-1;const yy=y(acc+v),hh=Math.max(0,y(acc)-y(acc+v)-(j?gap:0));
+     barPath(svg,x0+bw*.18,yy,bw*.64,hh,top?4:0,se.color);acc+=v})}
+  else{const k=o.series.length,w=(bw*.7)/k;o.series.forEach((se,j)=>{const v=se.vals[i]||0;const c2=se.colorFn?se.colorFn(v,i):se.color;barPath(svg,x0+bw*.15+j*w+(j?1:0),y(v),w-(k>1?1:0),y(0)-y(v),Math.min(4,w/2),c2)})}
+  if(o.labs!==false&&(n<=24?i%(o.every||1)===0:i%3===0)){const t=el('text',{x:x0+bw/2,y:H-10,'text-anchor':'middle'},svg);t.textContent=o.xlab?o.xlab(c,i):c}
+  const hit=el('rect',{x:x0,y:m.t,width:bw,height:ih,fill:'transparent'},svg);
+  const hl=el('rect',{x:x0,y:m.t,width:bw,height:ih,fill:'#ffffff',opacity:0},svg);svg.insertBefore(hl,svg.firstChild.nextSibling);
+  hit.addEventListener('mousemove',e=>{hl.setAttribute('opacity',.05);showTip(e,o.ttTitle?o.ttTitle(c,i):c,o.tt(i))});
+  hit.addEventListener('mouseleave',()=>{hl.setAttribute('opacity',0);hideTip()})});
+ if(o.line){o.line.forEach(L=>{const pts=L.vals.map((v,i)=>v==null?null:[m.l+i*bw+bw/2,y(v)]);
+   el('path',{d:pts.filter(Boolean).map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(''),fill:'none',stroke:L.color,'stroke-width':2,'stroke-linejoin':'round'},svg);
+   pts.forEach((p,i)=>{if(p)el('circle',{cx:p[0],cy:p[1],r:4,fill:L.dotFn?L.dotFn(L.vals[i]):L.color,stroke:css('--card'),'stroke-width':2,'pointer-events':'none'},svg)})})}
+ (o.refs||[]).forEach(r=>{el('line',{x1:m.l,x2:W-m.r,y1:y(r.v),y2:y(r.v),stroke:r.color||'#bbb','stroke-dasharray':'5 4','stroke-width':1.5,'pointer-events':'none'},svg);
+  const t=el('text',{x:W-m.r,y:y(r.v)-6,'text-anchor':'end','pointer-events':'none'},svg);t.textContent=r.label;t.style.fill='#cfcfcf'});
+ (o.bands||[]).forEach(b=>{const r=el('rect',{x:m.l+b.i0*bw,y:m.t,width:(b.i1-b.i0+1)*bw,height:ih,fill:b.color,opacity:.14,'pointer-events':'none'},svg);svg.insertBefore(r,svg.firstChild);
+  const t=el('text',{x:m.l+b.i0*bw+4,y:m.t+12,'pointer-events':'none'},svg);t.textContent=b.label;t.style.fill=b.tc||'#ff8d8d'});
+}
+function barPath(svg,x,y,w,h,r,fill){if(h<=0)return;r=Math.min(r,h,w/2);
+ el('path',{d:`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`,fill},svg)}
+const cats=D.map(d=>d.day);const xl=c=>dlab(c);
+const G=D.reduce((s,d)=>s+d.gen,0),I=D.reduce((s,d)=>s+d.imp,0),E=D.reduce((s,d)=>s+d.exc,0),DM=G+I-E;
+const CH=D.reduce((s,d)=>s+d.ch,0),DS=D.reduce((s,d)=>s+d.dis,0);const KWP=5;
+const covT=G/DM*100,yld=G/30/KWP;
+const w0=D.slice(-14,-7),w1=D.slice(-7);const avg=(a,k)=>a.reduce((s,d)=>s+d[k],0)/a.length;
+const tiles=[
+ ['Cobertura solar',fmt(covT,1)+'<small> %</small>',`Últimos 7 días: ${fmt(avg(w1,'cov'),0)} % (antes ${fmt(avg(w0,'cov'),0)} %)`,'--solar'],
+ ['Importado de la red',fmt(I,0)+'<small> kWh</small>',`${fmt(I/30,1)} kWh/día · ${fmt(I/DM*100,0)} % de la demanda`,'--red'],
+ ['Generación solar',fmt(G,0)+'<small> kWh</small>',`${fmt(G/30,1)} kWh/día · exportado ${fmt(E,1)} kWh`,'--solar'],
+ ['Demanda de la casa',fmt(DM,0)+'<small> kWh</small>',`Últimos 7 días: ${fmt(avg(w1,'dem'),1)} kWh/día (+${fmt((avg(w1,'dem')/avg(w0,'dem')-1)*100,0)} %)`,null],
+ ['Yield específico',fmt(yld,2)+'<small> kWh/kWp·d</small>',`${fmt(yld/4.5*100,0)} % de 4,5 ref. · kWp supuesto = 5`,'--warn'],
+ ['Batería descargada',fmt(DS,0)+'<small> kWh</small>',`≈ ${fmt(DS/9.5,0)} ciclos equiv. · cargada ${fmt(CH,0)} kWh · SOH 98 %`,'--dis'],
+];
+document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile"><div class="l">${t[3]?`<i class="dot" style="background:var(${t[3]})"></i>`:''}${t[0]}</div><div class="v">${t[1]}</div><div class="n">${t[2]}</div></div>`).join('');
+const solarUsed=D.map(d=>Math.max(0,d.gen-d.exc));
+chart('c_energy',{cats,xlab:xl,stacked:true,h:300,aria:'Demanda diaria apilada: solar y red',
+ series:[{color:css('--solar'),vals:solarUsed},{color:css('--red'),vals:D.map(d=>d.imp)}],
+ bands:[{i0:2,i1:3,color:css('--crit'),label:'Falla inversor (igf)'}],
+ ttTitle:c=>dlab(c),tt:i=>[['Solar consumida',fmt(solarUsed[i])+' kWh',css('--solar')],['Red',fmt(D[i].imp)+' kWh',css('--red')],['Demanda',fmt(D[i].dem)+' kWh'],['Cobertura',fmt(D[i].cov,0)+' %']]});
+chart('c_cov',{cats,xlab:xl,w:540,h:250,ymax:100,yfmt:v=>v+'%',line:[{color:css('--solar'),vals:D.map(d=>d.cov)}],refs:[{v:covT,label:'prom. '+fmt(covT,0)+'%'}],
+ ttTitle:c=>dlab(c),tt:i=>[['Cobertura',fmt(D[i].cov,1)+' %'],['Generación',fmt(D[i].gen)+' kWh'],['Demanda',fmt(D[i].dem)+' kWh']]});
+chart('c_yield',{cats,xlab:xl,w:540,h:250,ymax:5,yfmt:v=>fmt(v,1),series:[{color:css('--solar'),vals:D.map(d=>d.gen/KWP)}],refs:[{v:4.5,label:'ref. 4,5'},{v:yld,label:'prom. '+fmt(yld,2),color:css('--solar')}],
+ ttTitle:c=>dlab(c),tt:i=>[['Yield',fmt(D[i].gen/KWP,2)+' kWh/kWp'],['Generación',fmt(D[i].gen)+' kWh'],['Horas batería llena',fmt(D[i].soc_full_h)+' h']]});
+const hrs=[...Array(24).keys()];
+chart('c_hourimp',{every:3,cats:hrs,xlab:h=>h+'h',w:540,h:240,yfmt:v=>fmt(v,1),series:[{color:css('--red'),vals:hrs.map(h=>K.hour_imp[h])}],
+ ttTitle:h=>`${h}:00 – ${h}:59`,tt:h=>[['Importación prom.',fmt(K.hour_imp[h],2)+' kWh'],['SOC prom.',fmt(K.hour_soc[h],0)+' %']]});
+chart('c_hoursoc',{every:3,cats:hrs,xlab:h=>h+'h',w:540,h:240,ymax:100,yfmt:v=>v+'%',line:[{color:css('--chg'),vals:hrs.map(h=>K.hour_soc[h])}],refs:[{v:20,label:'reserva 20%'}],
+ ttTitle:h=>`${h}:00 – ${h}:59`,tt:h=>[['SOC prom.',fmt(K.hour_soc[h],0)+' %'],['Batería prom.',fmt(K.hour_bp[h]/1000,2)+' kW']]});
+chart('c_batt',{cats,xlab:xl,h:260,series:[{color:css('--chg'),vals:D.map(d=>d.ch)},{color:css('--dis'),vals:D.map(d=>d.dis)}],
+ ttTitle:c=>dlab(c),tt:i=>[['Carga',fmt(D[i].ch)+' kWh',css('--chg')],['Descarga',fmt(D[i].dis)+' kWh',css('--dis')],['SOC mín / máx',D[i].socmin+' / '+D[i].socmax+' %'],['SOC prom.',fmt(D[i].socavg,0)+' %']]});
+chart('c_socH',{cats,xlab:xl,h:240,series:[{color:css('--solar'),vals:D.map(d=>d.soc_full_h)},{color:css('--red'),vals:D.map(d=>d.soc_low_h)}],
+ ttTitle:c=>dlab(c),tt:i=>[['SOC ≥ 99 %',fmt(D[i].soc_full_h)+' h',css('--solar')],['SOC ≤ 20 %',fmt(D[i].soc_low_h)+' h',css('--red')],['Importación',fmt(D[i].imp)+' kWh']]});
+const F=[
+ ['b-c','Falla','Inversor en <b>falla “igf”</b> del 21-nov 23:10 al 23-nov 06:49 (~31,7 h) y dos eventos cortos el 26-nov (00:55 y 04:01). El 22-nov la generación fue 0. Por el código, probable falla de aislamiento/tierra del lado DC: pasar a diagnóstico (revisar aislamiento de strings, conectores MC4 y humedad tras lluvia). Desde el 26-nov no se repite.'],
+ ['b-w','Demanda','La demanda subió de forma sostenida: <b>'+fmt(avg(w0,'dem'),1)+' → '+fmt(avg(w1,'dem'),1)+' kWh/día</b> semana contra semana (pico 31,5 kWh el 17-dic). La importación pasó de '+fmt(avg(w0,'imp'),1)+' a '+fmt(avg(w1,'imp'),1)+' kWh/día y la cobertura cayó a ~52-58 %. Del 19 al 26-nov la demanda fue muy baja (casa con poca ocupación).'],
+ ['b-i','Red','El <b>'+fmt(hrs.filter(h=>h>=22||h<=7).reduce((s,h)=>s+K.hour_imp[h],0)/hrs.reduce((s,h)=>s+K.hour_imp[h],0)*100,0)+' %</b> de la importación ocurre entre 22:00 y 07:59: la batería llega a la reserva de 20 % de madrugada (prom. '+fmt(D.reduce((s,d)=>s+d.soc_low_h,0)/30,1)+' h/día en reserva; 12-13 h/día los últimos dos días) y la casa pasa a la red. De día casi no se importa.'],
+ ['b-w','Solar recortada','La batería pasa en promedio <b>'+fmt(D.reduce((s,d)=>s+d.soc_full_h,0)/30,1)+' h/día al 100 %</b> y la exportación es ≈ 0 (inversor casi siempre en estado “throttled”): en esas horas la producción solar se limita a lo que consume la casa. Por eso el yield ('+fmt(yld,2)+' kWh/kWp·d, '+fmt(yld/4.5*100,0)+' % de la referencia) refleja recorte, no falta de sol: el pico DC llega a 4-5 kW a diario.'],
+ ['b-g','Batería','Batería sana: SOH 98 %, ciclo diario completo 20→100 % desde el 27-nov, ~9,5 kWh útiles por ciclo, ≈ '+fmt(DS/9.5,0)+' ciclos equivalentes en el período, temperatura 27-31 °C. Eficiencia aparente carga→descarga ≈ '+fmt(DS/CH*100,0)+' % (estimada por integración).'],
+ ['b-i','Oportunidad','Mover cargas grandes (lavadora, secadora, A/C, bomba, cargador EV) a 11:00–16:00 aprovecha la energía que hoy se recorta y reduce la importación nocturna. Si la casa tiene contrato AGPE, evaluar habilitar exportación (hoy cero exportación). Revisar con el cliente el aumento de consumo de diciembre.'],
+];
+document.getElementById('find').innerHTML=F.map(f=>`<div class="f"><span class="badge ${f[0]}">${f[1]}</span><div>${f[2]}</div></div>`).join('');
+document.getElementById('tbl').innerHTML='<table><tr><th>Día</th><th>Gen kWh</th><th>Red kWh</th><th>Export kWh</th><th>Demanda kWh</th><th>Cobertura %</th><th>Yield</th><th>Carga kWh</th><th>Descarga kWh</th><th>SOC mín–máx</th><th>h SOC≥99</th><th>h SOC≤20</th><th>I máx red A</th></tr>'+
+ D.map(d=>`<tr><td>${dlab(d.day)}</td><td>${fmt(d.gen)}</td><td>${fmt(d.imp,2)}</td><td>${fmt(d.exc,2)}</td><td>${fmt(d.dem)}</td><td>${fmt(d.cov,0)}</td><td>${fmt(d.gen/KWP,2)}</td><td>${fmt(d.ch)}</td><td>${fmt(d.dis)}</td><td>${d.socmin}–${d.socmax}</td><td>${fmt(d.soc_full_h)}</td><td>${fmt(d.soc_low_h)}</td><td>${fmt(d.imax)}</td></tr>`).join('')+'</table>';
+</script></body></html>
